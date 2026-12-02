@@ -1,7 +1,7 @@
 {
-    "versionCode":  11,
-    "versionName":  "0.5.2",
+    "versionCode":  12,
+    "versionName":  "0.5.3",
     "apkUrl":  "https://github.com/ilyasM6/CortinaZone/releases/latest/download/CortinaZone.apk",
-    "changelog":  "• Bouton Exit pour fermer l\u0027application\n• « Plus tard » ne réapparaît plus à chaque démarrage (rappel après 24 h)\n• Contrôle de l\u0027APK téléchargé pour éviter les mises à jour en boucle",
+    "changelog":  "• Ajout des traductions Français, English, Español, العربية\n• Sélecteur de langue dans Ajustes (interface en arabe de droite à gauche)\n• Menus et écrans traduits, mises à jour et erreurs incluses",
     "mandatory":  false
 }
