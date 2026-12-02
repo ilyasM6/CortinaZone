@@ -1,0 +1,6 @@
+-keepattributes *Annotation*, InnerClasses
+-dontnote kotlinx.serialization.**
+-keepclassmembers class kotlinx.serialization.json.** { *** Companion; }
+-keep,includedescriptorclasses class com.cortinazone.app.**$$serializer { *; }
+-keepclassmembers class com.cortinazone.app.** { *** Companion; }
+-keepclasseswithmembers class com.cortinazone.app.** { kotlinx.serialization.KSerializer serializer(...); }

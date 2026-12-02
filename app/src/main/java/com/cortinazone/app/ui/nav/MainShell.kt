@@ -1,0 +1,290 @@
+package com.cortinazone.app.ui.nav
+
+import androidx.compose.foundation.background
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ExitToApp
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.cortinazone.app.domain.model.Channel
+import com.cortinazone.app.domain.model.Episode
+import com.cortinazone.app.domain.model.SeriesItem
+import com.cortinazone.app.domain.model.VodItem
+import com.cortinazone.app.ui.catalog.CatalogViewModel
+import com.cortinazone.app.ui.favorites.FavoritesScreen
+import com.cortinazone.app.ui.home.InicioScreen
+import com.cortinazone.app.ui.i18n.t
+import com.cortinazone.app.ui.settings.SettingsScreen
+import com.cortinazone.app.ui.sports.SportsScreen
+import com.cortinazone.app.ui.theme.AccentOrange
+import com.cortinazone.app.ui.theme.NightBlue
+import com.cortinazone.app.ui.theme.Surface1
+import com.cortinazone.app.ui.theme.TextSoft
+import com.cortinazone.app.ui.tv.TvScreen
+import com.cortinazone.app.ui.upcoming.UpcomingScreen
+import com.cortinazone.app.ui.vod.VodScreen
+import com.cortinazone.app.util.exitApplication
+
+/**
+ * Coquille principale : rail vertical sur tablette/TV, barre inférieure sur téléphone.
+ * Le catalogue est chargé une seule fois et partagé entre tous les écrans.
+ */
+@Composable
+fun MainShell(
+    widthClass: WindowWidthSizeClass,
+    onPlayChannel: (Channel) -> Unit,
+    onPlayMovie: (VodItem) -> Unit,
+    onPlaySeriesEpisode: (SeriesItem, Episode) -> Unit,
+    onOpenServers: () -> Unit,
+    vm: CatalogViewModel = viewModel(factory = CatalogViewModel.Factory),
+) {
+    val state by vm.ui.collectAsStateWithLifecycle()
+    val episodes by vm.episodes.collectAsStateWithLifecycle()
+    var selectedName by rememberSaveable { mutableStateOf(AppDestination.HOME.name) }
+    var showExitDialog by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    val selected = AppDestination.valueOf(selectedName)
+    val compact = widthClass == WindowWidthSizeClass.Compact
+
+    val select: (AppDestination) -> Unit = { selectedName = it.name }
+
+    BackHandler(enabled = selected != AppDestination.HOME) {
+        selectedName = AppDestination.HOME.name
+    }
+
+    val content: @Composable () -> Unit = {
+        when (selected) {
+            AppDestination.HOME -> InicioScreen(
+                state = state,
+                onPlayChannel = onPlayChannel,
+                onOpenTv = { select(AppDestination.TV) },
+                onOpenVod = { select(AppDestination.VOD) },
+                onOpenSports = { select(AppDestination.SPORTS) },
+            )
+
+            AppDestination.SPORTS -> SportsScreen(
+                events = state.sports,
+                onPlayChannel = onPlayChannel,
+            )
+
+            AppDestination.TV -> TvScreen(
+                state = state,
+                onPlayChannel = onPlayChannel,
+                onToggleFavorite = vm::toggleFavorite,
+            )
+
+            AppDestination.UPCOMING -> UpcomingScreen(
+                state = state,
+                onPlayChannel = onPlayChannel,
+            )
+
+            AppDestination.VOD -> VodScreen(
+                state = state,
+                episodes = episodes,
+                onPlayMovie = onPlayMovie,
+                onPlayEpisode = onPlaySeriesEpisode,
+                onOpenSeries = vm::openSeries,
+                onCloseSeries = vm::closeSeries,
+                onEnsureVod = vm::ensureVod,
+                onSelectVodCategory = vm::selectVodCategory,
+                onEnsureSeries = vm::ensureSeries,
+                onSelectSeriesCategory = vm::selectSeriesCategory,
+            )
+
+            AppDestination.FAVORITES -> FavoritesScreen(
+                state = state,
+                onPlayChannel = onPlayChannel,
+                onPlayMovie = onPlayMovie,
+                onOpenVod = { select(AppDestination.VOD) },
+                onToggleFavorite = vm::toggleFavorite,
+            )
+
+            AppDestination.SETTINGS -> SettingsScreen(
+                state = state,
+                onOpenServers = onOpenServers,
+                onRefresh = vm::refresh,
+                onRequestExit = { showExitDialog = true },
+            )
+        }
+    }
+
+    if (compact) {
+        Column(Modifier.fillMaxSize().background(NightBlue).statusBarsPadding()) {
+            Box(Modifier.weight(1f).fillMaxWidth()) { content() }
+            NavigationBar(
+                containerColor = Surface1,
+                modifier = Modifier.navigationBarsPadding(),
+            ) {
+                AppDestination.entries.forEach { dest ->
+                    NavigationBarItem(
+                        selected = dest == selected,
+                        onClick = { select(dest) },
+                        icon = { Icon(dest.icon, contentDescription = dest.label()) },
+                        label = { Text(dest.shortLabel(), fontSize = 9.sp, maxLines = 1) },
+                    )
+                }
+            }
+        }
+    } else {
+        Row(
+            Modifier
+                .fillMaxSize()
+                .background(NightBlue)
+                .statusBarsPadding()
+                .navigationBarsPadding(),
+        ) {
+            NavigationRailMenu(
+                selected = selected,
+                onSelect = select,
+                onExit = { showExitDialog = true },
+            )
+            Box(Modifier.weight(1f).fillMaxHeight()) { content() }
+        }
+    }
+
+    if (showExitDialog) {
+        AlertDialog(
+            onDismissRequest = { showExitDialog = false },
+            title = { Text(t("Quitter CortinaZone ?")) },
+            text = { Text(t("L'application va se fermer.")) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showExitDialog = false
+                        context.exitApplication()
+                    },
+                ) {
+                    Text(t("Quitter"), color = Color(0xFFFF8A8A))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showExitDialog = false }) {
+                    Text(t("Annuler"))
+                }
+            },
+        )
+    }
+}
+
+@Composable
+private fun NavigationRailMenu(
+    selected: AppDestination,
+    onSelect: (AppDestination) -> Unit,
+    onExit: () -> Unit,
+) {
+    Column(
+        Modifier
+            .width(224.dp)
+            .fillMaxHeight()
+            .background(Color(0xFF0C1424))
+            .padding(horizontal = 12.dp, vertical = 18.dp),
+    ) {
+        Text(
+            "CortinaZone",
+            color = AccentOrange,
+            fontSize = 22.sp,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(start = 8.dp, bottom = 18.dp),
+        )
+        Column(
+            Modifier.weight(1f).verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            AppDestination.entries.forEach { dest ->
+                RailItem(dest = dest, selected = dest == selected, onClick = { onSelect(dest) })
+            }
+        }
+        Spacer(Modifier.height(8.dp))
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(10.dp))
+                .background(Color(0x22FF5A5A))
+                .clickable(onClick = onExit)
+                .padding(horizontal = 12.dp, vertical = 11.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                Icons.AutoMirrored.Filled.ExitToApp,
+                contentDescription = t("Exit"),
+                tint = Color(0xFFFF8A8A),
+            )
+            Spacer(Modifier.width(12.dp))
+            Text(
+                t("Exit"),
+                color = Color(0xFFFF8A8A),
+                fontSize = 14.sp,
+                fontWeight = FontWeight.SemiBold,
+            )
+        }
+        Spacer(Modifier.height(8.dp))
+        Text(
+            "v0.5.3",
+            color = TextSoft.copy(alpha = 0.6f),
+            fontSize = 11.sp,
+            modifier = Modifier.padding(start = 8.dp),
+        )
+    }
+}
+
+@Composable
+private fun RailItem(dest: AppDestination, selected: Boolean, onClick: () -> Unit) {
+    val tint = if (selected) AccentOrange else TextSoft
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(10.dp))
+            .background(if (selected) AccentOrange.copy(alpha = 0.16f) else Color.Transparent)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 11.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(dest.icon, contentDescription = null, tint = tint)
+        Spacer(Modifier.width(12.dp))
+        Text(
+            dest.label(),
+            color = if (selected) AccentOrange else Color.White,
+            fontSize = 14.sp,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+            maxLines = 2,
+        )
+    }
+}

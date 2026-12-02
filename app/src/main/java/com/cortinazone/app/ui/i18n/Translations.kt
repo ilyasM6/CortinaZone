@@ -1,0 +1,617 @@
+package com.cortinazone.app.ui.i18n
+
+/*
+ * Table de traduction : clé = texte français d'origine, valeur = traduction.
+ * Les jetons %s / %d sont remplacés par tf(...).
+ */
+
+internal val EN: Map<String, String> = mapOf(
+    // Navigation
+    "Inicio" to "Home",
+    "Deporte en directo" to "Live Sports",
+    "Televisión" to "Television",
+    "Próximamente" to "Upcoming",
+    "A la carte" to "On demand",
+    "Favoris" to "Favorites",
+    "Ajustes" to "Settings",
+    "Deporte" to "Sports",
+    "Próx." to "Soon",
+    "Exit" to "Exit",
+
+    // MainShell
+    "Quitter CortinaZone ?" to "Quit CortinaZone?",
+    "L'application va se fermer." to "The app will close.",
+    "Quitter" to "Quit",
+    "Annuler" to "Cancel",
+
+    // Ajustes
+    "Serveur, catalogue et application" to "Server, catalog and app",
+    "Serveur actif" to "Active server",
+    "Aucun serveur — mode démonstration" to "No server — demo mode",
+    "Gérer les serveurs" to "Manage servers",
+    "Actualiser" to "Refresh",
+    "Catalogue" to "Catalog",
+    "Bouquets" to "Bouquets",
+    "Chaînes" to "Channels",
+    "Películas" to "Movies",
+    "Series" to "Series",
+    "Événements sportifs" to "Sports events",
+    "Application" to "Application",
+    "Lecteur IPTV · Xtream, Stalker, M3U" to "IPTV player · Xtream, Stalker, M3U",
+    "Mode démonstration : ajoutez un serveur dans Ajustes pour afficher vos chaînes." to
+        "Demo mode: add a server in Settings to show your channels.",
+    "Quitter l'application" to "Quit the app",
+    "Langue" to "Language",
+    "Langue de l'application" to "App language",
+
+    // Inicio
+    "Aucun programme en direct pour le moment." to "No live programme at the moment.",
+    "En directo ahora" to "Live now",
+    "Tout voir" to "See all",
+    "Mode démonstration" to "Demo mode",
+    "DÉMO" to "DEMO",
+
+    // Favoris
+    "%d élément(s) enregistré(s)" to "%d saved item(s)",
+    "Aucun favori pour l'instant.\nAppuyez sur ★ dans Televisión ou A la carte." to
+        "No favorites yet.\nTap ★ in Television or On demand.",
+    "Chaînes en direct" to "Live channels",
+    "Retirer des favoris" to "Remove from favorites",
+
+    // Deporte
+    "Aucun match détecté dans les chaînes." to "No match detected in the channels.",
+    "%d affiche(s) · appuyez pour regarder" to "%d match(es) · tap to watch",
+    "Les matchs apparaissent ici dès qu'une chaîne\ncontient « Équipe A vs Équipe B »." to
+        "Matches appear here as soon as a channel\ncontains “Team A vs Team B”.",
+
+    // Televisión
+    "Toutes les chaînes" to "All channels",
+    "%d chaîne(s)" to "%d channel(s)",
+    "Aucune chaîne dans ce bouquet." to "No channel in this bouquet.",
+
+    // Próximamente
+    "Programme TV" to "TV guide",
+    "Aucun guide des programmes disponible." to "No programme guide available.",
+    "En directo" to "Live",
+    "À venir" to "Upcoming",
+
+    // A la carte
+    "Films et séries du catalogue (chargés par catégorie)" to
+        "Movies and series from the catalog (loaded by category)",
+    "Aucun film dans cette catégorie." to "No movie in this category.",
+    "Aucune série dans cette catégorie." to "No series in this category.",
+    "Fermer" to "Close",
+    "Impossible de charger cette catégorie :\n%s" to "Unable to load this category:\n%s",
+    "Erreur : %s" to "Error: %s",
+    "Aucun épisode disponible." to "No episode available.",
+
+    // Lecteur
+    "Réessayer" to "Retry",
+    "Retour" to "Back",
+    "Le serveur a répondu HTTP %s" to "The server returned HTTP %s",
+    "Lecture impossible (%s)" to "Playback failed (%s)",
+
+    // Serveurs
+    "← Retour" to "← Back",
+    "Serveurs" to "Servers",
+    "▣ Code QR" to "▣ QR code",
+    "+ Ajouter" to "+ Add",
+    "Aucun serveur. Ajoutez un serveur Xtream, Stalker ou M3U." to
+        "No server. Add an Xtream, Stalker or M3U server.",
+    "+ Ajouter manuellement" to "+ Add manually",
+    "▣ Scanner un code QR" to "▣ Scan a QR code",
+    "Modifier" to "Edit",
+    "Supprimer" to "Delete",
+
+    // Édition serveur
+    "Ajouter un serveur" to "Add a server",
+    "Modifier le serveur" to "Edit server",
+    "Type : %s" to "Type: %s",
+    "Nom du serveur" to "Server name",
+    "Hôte (ex: http://exemple.tv:8080)" to "Host (e.g. http://example.tv:8080)",
+    "Nom d'utilisateur" to "Username",
+    "Mot de passe" to "Password",
+    "URL du portail (ex: http://portail.tv/c/)" to "Portal URL (e.g. http://portal.tv/c/)",
+    "Adresse MAC (00:1A:79:XX:XX:XX)" to "MAC address (00:1A:79:XX:XX:XX)",
+    "URL de la playlist M3U" to "M3U playlist URL",
+    "URL EPG XMLTV (optionnel)" to "XMLTV EPG URL (optional)",
+    "Connexion OK" to "Connection OK",
+    "Champs incomplets ou invalides" to "Incomplete or invalid fields",
+    "Test en cours…" to "Testing…",
+    " · expire le %s" to " · expires on %s",
+    " · %s entrées" to " · %s entries",
+    " · %s connexion(s) max" to " · %s max connection(s)",
+    "Échec : %s" to "Failed: %s",
+    "Tester la connexion" to "Test connection",
+    "Enregistrer" to "Save",
+
+    // Code QR
+    "Ajouter par code QR" to "Add via QR code",
+    "Scannez le QR fourni par votre fournisseur IPTV" to
+        "Scan the QR provided by your IPTV provider",
+    "Placez le code QR dans le cadre" to "Place the QR code in the frame",
+    "Aucune caméra détectée sur cet appareil." to "No camera detected on this device.",
+    "Autorisez la caméra pour scanner un code QR." to "Allow camera access to scan a QR code.",
+    "Vous pouvez aussi importer une capture d'écran ou une photo du code." to
+        "You can also import a screenshot or a photo of the code.",
+    "Autoriser la caméra" to "Allow camera",
+    "Analyse…" to "Analyzing…",
+    "Choisir une image" to "Choose an image",
+    "Analyse de l'image…" to "Analyzing image…",
+    "Saisir manuellement" to "Enter manually",
+    "Serveur détecté" to "Server detected",
+    "Ajouter" to "Add",
+    "Scanner à nouveau" to "Scan again",
+    "Accès caméra refusé. Utilisez « Choisir une image »." to
+        "Camera access denied. Use “Choose an image”.",
+    "Code QR illisible." to "Unreadable QR code.",
+    "Aucun code QR détecté dans cette image." to "No QR code detected in this image.",
+    "Image illisible : %s" to "Unreadable image: %s",
+    "Caméra indisponible : %s" to "Camera unavailable: %s",
+    "Hôte : %s" to "Host: %s",
+    "Utilisateur : %s" to "Username: %s",
+    "Mot de passe : ••••" to "Password: ••••",
+    "Portail : %s" to "Portal: %s",
+    "MAC : %s" to "MAC: %s",
+    "Playlist : %s" to "Playlist: %s",
+    "EPG : %s" to "EPG: %s",
+
+    // Portail web
+    "Ajouter des serveurs" to "Add servers",
+    "Scannez le code avec un téléphone, une tablette ou une TV Android" to
+        "Scan the code with a phone, tablet or Android TV",
+    "Lien copié" to "Link copied",
+    "Scanner un QR de fournisseur" to "Scan a provider QR",
+    "Réseau local indisponible" to "Local network unavailable",
+    "Connectez cet appareil au Wi-Fi ou à Ethernet, puis réessayez. Le téléphone qui scanne le code doit être sur le même réseau." to
+        "Connect this device to Wi-Fi or Ethernet, then try again. The phone scanning the code must be on the same network.",
+    "Vous pouvez aussi utiliser « Saisir manuellement »." to
+        "You can also use “Enter manually”.",
+    "Portail actif sur le réseau local" to "Portal active on the local network",
+    "Scannez ce code QR puis remplissez le formulaire depuis l'autre appareil." to
+        "Scan this QR code, then fill in the form from the other device.",
+    "Copier le lien" to "Copy link",
+    "1. Scannez le QR avec un téléphone, une tablette ou une TV Android.\n2. Choisissez Xtream, Stalker ou M3U et saisissez vos identifiants.\n3. Validez : le serveur apparaît ici et devient actif." to
+        "1. Scan the QR with a phone, tablet or Android TV.\n2. Choose Xtream, Stalker or M3U and enter your credentials.\n3. Confirm: the server appears here and becomes active.",
+    "Code QR du portail d'ajout de serveurs" to "QR code of the add-server portal",
+
+    // Splash
+    "Lecteur IPTV — Xtream · Stalker · M3U" to "IPTV player — Xtream · Stalker · M3U",
+
+    // Mise à jour
+    "Installer la mise à jour" to "Install update",
+    "Cette mise à jour est obligatoire pour continuer." to "This update is required to continue.",
+    "Plus tard (24 h)" to "Later (24 h)",
+    "Ignorer cette version" to "Ignore this version",
+    "Téléchargement de l'APK…" to "Downloading the APK…",
+    "Connexion au serveur…" to "Connecting to the server…",
+    "Ne fermez pas l'application pendant le téléchargement." to
+        "Do not close the app during the download.",
+    "Le fichier est téléchargé et vérifié. Android va afficher sa propre confirmation d'installation." to
+        "The file has been downloaded and verified. Android will show its own install confirmation.",
+    "Installer maintenant" to "Install now",
+    "Mise à jour prête" to "Update ready",
+    "Mise à jour interrompue" to "Update interrupted",
+    "Mise à jour disponible" to "Update available",
+    "CortinaZone %s · installée : v%s" to "CortinaZone %s · installed: v%s",
+    "NOUVEAUTÉS" to "WHAT'S NEW",
+    "Améliorations et corrections diverses." to "Various improvements and fixes.",
+    "Mo" to "MB",
+    "Ko" to "KB",
+    "Ouvrez les réglages et autorisez l'installation pour CortinaZone." to
+        "Open the settings and allow installation for CortinaZone.",
+    "Impossible d'ouvrir l'installateur Android." to "Unable to open the Android installer.",
+    "Autorisez « Installer des applis inconnues » pour CortinaZone, puis réessayez." to
+        "Allow “Install unknown apps” for CortinaZone, then try again.",
+    "Téléchargement impossible." to "Download failed.",
+    "nouvelle version" to "new version",
+
+    // Direct / lecture
+    "● EN DIRECT" to "● LIVE NOW",
+    "▶  Regarder" to "▶  Watch",
+    "● LIVE" to "● LIVE",
+
+    // Erreurs de mise à jour
+    "Impossible de remplacer l'ancien fichier téléchargé." to "Unable to replace the previously downloaded file.",
+    "Téléchargement refusé (%s)." to "Download refused (%s).",
+    "Réponse vide." to "Empty response.",
+    "Fichier corrompu (contrôle SHA-256 échoué)." to "Corrupted file (SHA-256 check failed).",
+    "Le fichier publié ne correspond pas à la version annoncée (APK : %s, attendu : %s). Vérifiez l'APK sur GitHub, puis réessayez." to
+        "The published file does not match the announced version (APK: %s, expected: %s). Check the APK on GitHub, then try again.",
+)
+
+internal val ES: Map<String, String> = mapOf(
+    // Navegación
+    "Inicio" to "Inicio",
+    "Deporte en directo" to "Deporte en directo",
+    "Televisión" to "Televisión",
+    "Próximamente" to "Próximamente",
+    "A la carte" to "A la carta",
+    "Favoris" to "Favoritos",
+    "Ajustes" to "Ajustes",
+    "Deporte" to "Deporte",
+    "Próx." to "Próx.",
+    "Exit" to "Salir",
+
+    "Quitter CortinaZone ?" to "¿Salir de CortinaZone?",
+    "L'application va se fermer." to "La aplicación se cerrará.",
+    "Quitter" to "Salir",
+    "Annuler" to "Cancelar",
+
+    "Serveur, catalogue et application" to "Servidor, catálogo y aplicación",
+    "Serveur actif" to "Servidor activo",
+    "Aucun serveur — mode démonstration" to "Ningún servidor — modo demo",
+    "Gérer les serveurs" to "Gestionar servidores",
+    "Actualiser" to "Actualizar",
+    "Catalogue" to "Catálogo",
+    "Bouquets" to "Paquetes",
+    "Chaînes" to "Canales",
+    "Películas" to "Películas",
+    "Series" to "Series",
+    "Événements sportifs" to "Eventos deportivos",
+    "Application" to "Aplicación",
+    "Lecteur IPTV · Xtream, Stalker, M3U" to "Reproductor IPTV · Xtream, Stalker, M3U",
+    "Mode démonstration : ajoutez un serveur dans Ajustes pour afficher vos chaînes." to
+        "Modo demo: añade un servidor en Ajustes para mostrar tus canales.",
+    "Quitter l'application" to "Salir de la aplicación",
+    "Langue" to "Idioma",
+    "Langue de l'application" to "Idioma de la aplicación",
+
+    "Aucun programme en direct pour le moment." to "No hay ningún programa en directo por el momento.",
+    "En directo ahora" to "En directo ahora",
+    "Tout voir" to "Ver todo",
+    "Mode démonstration" to "Modo demo",
+    "DÉMO" to "DEMO",
+
+    "%d élément(s) enregistré(s)" to "%d elemento(s) guardado(s)",
+    "Aucun favori pour l'instant.\nAppuyez sur ★ dans Televisión ou A la carte." to
+        "Aún no hay favoritos.\nPulsa ★ en Televisión o A la carta.",
+    "Chaînes en direct" to "Canales en directo",
+    "Retirer des favoris" to "Quitar de favoritos",
+
+    "Aucun match détecté dans les chaînes." to "No se ha detectado ningún partido en los canales.",
+    "%d affiche(s) · appuyez pour regarder" to "%d partido(s) · pulsa para ver",
+    "Les matchs apparaissent ici dès qu'une chaîne\ncontient « Équipe A vs Équipe B »." to
+        "Los partidos aparecen aquí en cuanto un canal\ncontiene «Equipo A vs Equipo B».",
+
+    "Toutes les chaînes" to "Todos los canales",
+    "%d chaîne(s)" to "%d canal(es)",
+    "Aucune chaîne dans ce bouquet." to "Ningún canal en este paquete.",
+
+    "Programme TV" to "Programa TV",
+    "Aucun guide des programmes disponible." to "No hay guía de programas disponible.",
+    "En directo" to "En directo",
+    "À venir" to "A continuación",
+
+    "Films et séries du catalogue (chargés par catégorie)" to
+        "Películas y series del catálogo (cargadas por categoría)",
+    "Aucun film dans cette catégorie." to "Ninguna película en esta categoría.",
+    "Aucune série dans cette catégorie." to "Ninguna serie en esta categoría.",
+    "Fermer" to "Cerrar",
+    "Impossible de charger cette catégorie :\n%s" to "No se puede cargar esta categoría:\n%s",
+    "Erreur : %s" to "Error: %s",
+    "Aucun épisode disponible." to "Ningún episodio disponible.",
+
+    "Réessayer" to "Reintentar",
+    "Retour" to "Volver",
+    "Le serveur a répondu HTTP %s" to "El servidor respondió HTTP %s",
+    "Lecture impossible (%s)" to "Reproducción imposible (%s)",
+
+    "← Retour" to "← Volver",
+    "Serveurs" to "Servidores",
+    "▣ Code QR" to "▣ Código QR",
+    "+ Ajouter" to "+ Añadir",
+    "Aucun serveur. Ajoutez un serveur Xtream, Stalker ou M3U." to
+        "Ningún servidor. Añade un servidor Xtream, Stalker o M3U.",
+    "+ Ajouter manuellement" to "+ Añadir manualmente",
+    "▣ Scanner un code QR" to "▣ Escanear un código QR",
+    "Modifier" to "Editar",
+    "Supprimer" to "Eliminar",
+
+    "Ajouter un serveur" to "Añadir un servidor",
+    "Modifier le serveur" to "Editar servidor",
+    "Type : %s" to "Tipo: %s",
+    "Nom du serveur" to "Nombre del servidor",
+    "Hôte (ex: http://exemple.tv:8080)" to "Host (ej: http://ejemplo.tv:8080)",
+    "Nom d'utilisateur" to "Nombre de usuario",
+    "Mot de passe" to "Contraseña",
+    "URL du portail (ex: http://portail.tv/c/)" to "URL del portal (ej: http://portal.tv/c/)",
+    "Adresse MAC (00:1A:79:XX:XX:XX)" to "Dirección MAC (00:1A:79:XX:XX:XX)",
+    "URL de la playlist M3U" to "URL de la lista M3U",
+    "URL EPG XMLTV (optionnel)" to "URL EPG XMLTV (opcional)",
+    "Connexion OK" to "Conexión OK",
+    "Champs incomplets ou invalides" to "Campos incompletos o no válidos",
+    "Test en cours…" to "Prueba en curso…",
+    " · expire le %s" to " · caduca el %s",
+    " · %s entrées" to " · %s entradas",
+    " · %s connexion(s) max" to " · %s conexión(es) máx.",
+    "Échec : %s" to "Error: %s",
+    "Tester la connexion" to "Probar conexión",
+    "Enregistrer" to "Guardar",
+
+    "Ajouter par code QR" to "Añadir por código QR",
+    "Scannez le QR fourni par votre fournisseur IPTV" to
+        "Escanea el QR facilitado por tu proveedor IPTV",
+    "Placez le code QR dans le cadre" to "Coloca el código QR en el marco",
+    "Aucune caméra détectée sur cet appareil." to "No se ha detectado ninguna cámara en este dispositivo.",
+    "Autorisez la caméra pour scanner un code QR." to "Permite la cámara para escanear un código QR.",
+    "Vous pouvez aussi importer une capture d'écran ou une photo du code." to
+        "También puedes importar una captura de pantalla o una foto del código.",
+    "Autoriser la caméra" to "Permitir cámara",
+    "Analyse…" to "Analizando…",
+    "Choisir une image" to "Elegir una imagen",
+    "Analyse de l'image…" to "Analizando la imagen…",
+    "Saisir manuellement" to "Introducir manualmente",
+    "Serveur détecté" to "Servidor detectado",
+    "Ajouter" to "Añadir",
+    "Scanner à nouveau" to "Escanear de nuevo",
+    "Accès caméra refusé. Utilisez « Choisir une image »." to
+        "Acceso a la cámara denegado. Usa «Elegir una imagen».",
+    "Code QR illisible." to "Código QR ilegible.",
+    "Aucun code QR détecté dans cette image." to "No se ha detectado ningún código QR en esta imagen.",
+    "Image illisible : %s" to "Imagen ilegible: %s",
+    "Caméra indisponible : %s" to "Cámara no disponible: %s",
+    "Hôte : %s" to "Host: %s",
+    "Utilisateur : %s" to "Usuario: %s",
+    "Mot de passe : ••••" to "Contraseña: ••••",
+    "Portail : %s" to "Portal: %s",
+    "MAC : %s" to "MAC: %s",
+    "Playlist : %s" to "Lista: %s",
+    "EPG : %s" to "EPG: %s",
+
+    "Ajouter des serveurs" to "Añadir servidores",
+    "Scannez le code avec un téléphone, une tablette ou une TV Android" to
+        "Escanea el código con un teléfono, una tablet o una TV Android",
+    "Lien copié" to "Enlace copiado",
+    "Scanner un QR de fournisseur" to "Escanear un QR del proveedor",
+    "Réseau local indisponible" to "Red local no disponible",
+    "Connectez cet appareil au Wi-Fi ou à Ethernet, puis réessayez. Le téléphone qui scanne le code doit être sur le même réseau." to
+        "Conecta este dispositivo a Wi-Fi o Ethernet y vuelve a intentarlo. El teléfono que escanea el código debe estar en la misma red.",
+    "Vous pouvez aussi utiliser « Saisir manuellement »." to
+        "También puedes usar «Introducir manualmente».",
+    "Portail actif sur le réseau local" to "Portal activo en la red local",
+    "Scannez ce code QR puis remplissez le formulaire depuis l'autre appareil." to
+        "Escanea este código QR y rellena el formulario desde el otro dispositivo.",
+    "Copier le lien" to "Copiar enlace",
+    "1. Scannez le QR avec un téléphone, une tablette ou une TV Android.\n2. Choisissez Xtream, Stalker ou M3U et saisissez vos identifiants.\n3. Validez : le serveur apparaît ici et devient actif." to
+        "1. Escanea el QR con un teléfono, una tablet o una TV Android.\n2. Elige Xtream, Stalker o M3U e introduce tus credenciales.\n3. Confirma: el servidor aparece aquí y se activa.",
+    "Code QR du portail d'ajout de serveurs" to "Código QR del portal para añadir servidores",
+
+    "Lecteur IPTV — Xtream · Stalker · M3U" to "Reproductor IPTV — Xtream · Stalker · M3U",
+
+    "Installer la mise à jour" to "Instalar la actualización",
+    "Cette mise à jour est obligatoire pour continuer." to "Esta actualización es obligatoria para continuar.",
+    "Plus tard (24 h)" to "Más tarde (24 h)",
+    "Ignorer cette version" to "Ignorar esta versión",
+    "Téléchargement de l'APK…" to "Descargando el APK…",
+    "Connexion au serveur…" to "Conectando al servidor…",
+    "Ne fermez pas l'application pendant le téléchargement." to
+        "No cierres la aplicación durante la descarga.",
+    "Le fichier est téléchargé et vérifié. Android va afficher sa propre confirmation d'installation." to
+        "El archivo se ha descargado y verificado. Android mostrará su propia confirmación de instalación.",
+    "Installer maintenant" to "Instalar ahora",
+    "Mise à jour prête" to "Actualización lista",
+    "Mise à jour interrompue" to "Actualización interrumpida",
+    "Mise à jour disponible" to "Actualización disponible",
+    "CortinaZone %s · installée : v%s" to "CortinaZone %s · instalada: v%s",
+    "NOUVEAUTÉS" to "NOVEDADES",
+    "Améliorations et corrections diverses." to "Mejoras y correcciones varias.",
+    "Mo" to "MB",
+    "Ko" to "KB",
+    "Ouvrez les réglages et autorisez l'installation pour CortinaZone." to
+        "Abre los ajustes y permite la instalación para CortinaZone.",
+    "Impossible d'ouvrir l'installateur Android." to "No se puede abrir el instalador de Android.",
+    "Autorisez « Installer des applis inconnues » pour CortinaZone, puis réessayez." to
+        "Permite «Instalar apps desconocidas» para CortinaZone y vuelve a intentarlo.",
+    "Téléchargement impossible." to "Descarga imposible.",
+    "nouvelle version" to "nueva versión",
+
+    "● EN DIRECT" to "● EN DIRECTO",
+    "▶  Regarder" to "▶  Ver",
+    "● LIVE" to "● EN VIVO",
+
+    "Impossible de remplacer l'ancien fichier téléchargé." to "No se puede reemplazar el archivo descargado anteriormente.",
+    "Téléchargement refusé (%s)." to "Descarga rechazada (%s).",
+    "Réponse vide." to "Respuesta vacía.",
+    "Fichier corrompu (contrôle SHA-256 échoué)." to "Archivo dañado (falló la verificación SHA-256).",
+    "Le fichier publié ne correspond pas à la version annoncée (APK : %s, attendu : %s). Vérifiez l'APK sur GitHub, puis réessayez." to
+        "El archivo publicado no coincide con la versión anunciada (APK: %s, esperado: %s). Verifica el APK en GitHub e inténtalo de nuevo.",
+)
+
+internal val AR: Map<String, String> = mapOf(
+    // التنقل
+    "Inicio" to "الرئيسية",
+    "Deporte en directo" to "رياضة مباشرة",
+    "Televisión" to "التلفزيون",
+    "Próximamente" to "قريباً",
+    "A la carte" to "حسب الطلب",
+    "Favoris" to "المفضلة",
+    "Ajustes" to "الإعدادات",
+    "Deporte" to "رياضة",
+    "Próx." to "قريباً",
+    "Exit" to "خروج",
+
+    "Quitter CortinaZone ?" to "الخروج من CortinaZone؟",
+    "L'application va se fermer." to "سيتم إغلاق التطبيق.",
+    "Quitter" to "خروج",
+    "Annuler" to "إلغاء",
+
+    "Serveur, catalogue et application" to "الخادم والكتالوج والتطبيق",
+    "Serveur actif" to "الخادم النشط",
+    "Aucun serveur — mode démonstration" to "لا يوجد خادم — وضع العرض",
+    "Gérer les serveurs" to "إدارة الخوادم",
+    "Actualiser" to "تحديث",
+    "Catalogue" to "الكتالوج",
+    "Bouquets" to "الباقات",
+    "Chaînes" to "القنوات",
+    "Películas" to "أفلام",
+    "Series" to "مسلسلات",
+    "Événements sportifs" to "أحداث رياضية",
+    "Application" to "التطبيق",
+    "Lecteur IPTV · Xtream, Stalker, M3U" to "مشغل IPTV · Xtream, Stalker, M3U",
+    "Mode démonstration : ajoutez un serveur dans Ajustes pour afficher vos chaînes." to
+        "وضع العرض: أضف خادماً في الإعدادات لعرض قنواتك.",
+    "Quitter l'application" to "الخروج من التطبيق",
+    "Langue" to "اللغة",
+    "Langue de l'application" to "لغة التطبيق",
+
+    "Aucun programme en direct pour le moment." to "لا يوجد برنامج مباشر حالياً.",
+    "En directo ahora" to "مباشر الآن",
+    "Tout voir" to "عرض الكل",
+    "Mode démonstration" to "وضع العرض",
+    "DÉMO" to "عرض",
+
+    "%d élément(s) enregistré(s)" to "%d عنصر محفوظ",
+    "Aucun favori pour l'instant.\nAppuyez sur ★ dans Televisión ou A la carte." to
+        "لا توجد مفضلات بعد.\nاضغط ★ في التلفزيون أو حسب الطلب.",
+    "Chaînes en direct" to "قنوات مباشرة",
+    "Retirer des favoris" to "إزالة من المفضلة",
+
+    "Aucun match détecté dans les chaînes." to "لم يتم العثور على أي مباراة في القنوات.",
+    "%d affiche(s) · appuyez pour regarder" to "%d مباراة · اضغط للمشاهدة",
+    "Les matchs apparaissent ici dès qu'une chaîne\ncontient « Équipe A vs Équipe B »." to
+        "تظهر المباريات هنا بمجرد أن تحتوي قناة\nعلى «فريق أ ضد فريق ب».",
+
+    "Toutes les chaînes" to "كل القنوات",
+    "%d chaîne(s)" to "%d قناة",
+    "Aucune chaîne dans ce bouquet." to "لا توجد قناة في هذه الباقة.",
+
+    "Programme TV" to "دليل التلفزيون",
+    "Aucun guide des programmes disponible." to "لا يوجد دليل برامج متاح.",
+    "En directo" to "مباشر",
+    "À venir" to "قادم",
+
+    "Films et séries du catalogue (chargés par catégorie)" to
+        "أفلام ومسلسلات من الكتالوج (تُحمَّل حسب الفئة)",
+    "Aucun film dans cette catégorie." to "لا يوجد فيلم في هذه الفئة.",
+    "Aucune série dans cette catégorie." to "لا يوجد مسلسل في هذه الفئة.",
+    "Fermer" to "إغلاق",
+    "Impossible de charger cette catégorie :\n%s" to "تعذر تحميل هذه الفئة:\n%s",
+    "Erreur : %s" to "خطأ: %s",
+    "Aucun épisode disponible." to "لا توجد حلقة متاحة.",
+
+    "Réessayer" to "إعادة المحاولة",
+    "Retour" to "رجوع",
+    "Le serveur a répondu HTTP %s" to "أعاد الخادم HTTP %s",
+    "Lecture impossible (%s)" to "تعذر التشغيل (%s)",
+
+    "← Retour" to "← رجوع",
+    "Serveurs" to "الخوادم",
+    "▣ Code QR" to "▣ رمز QR",
+    "+ Ajouter" to "+ إضافة",
+    "Aucun serveur. Ajoutez un serveur Xtream, Stalker ou M3U." to
+        "لا يوجد خادم. أضف خادم Xtream أو Stalker أو M3U.",
+    "+ Ajouter manuellement" to "+ إضافة يدوياً",
+    "▣ Scanner un code QR" to "▣ مسح رمز QR",
+    "Modifier" to "تعديل",
+    "Supprimer" to "حذف",
+
+    "Ajouter un serveur" to "إضافة خادم",
+    "Modifier le serveur" to "تعديل الخادم",
+    "Type : %s" to "النوع: %s",
+    "Nom du serveur" to "اسم الخادم",
+    "Hôte (ex: http://exemple.tv:8080)" to "المضيف (مثال: http://example.tv:8080)",
+    "Nom d'utilisateur" to "اسم المستخدم",
+    "Mot de passe" to "كلمة المرور",
+    "URL du portail (ex: http://portail.tv/c/)" to "رابط البوابة (مثال: http://portal.tv/c/)",
+    "Adresse MAC (00:1A:79:XX:XX:XX)" to "عنوان MAC (00:1A:79:XX:XX:XX)",
+    "URL de la playlist M3U" to "رابط قائمة M3U",
+    "URL EPG XMLTV (optionnel)" to "رابط EPG XMLTV (اختياري)",
+    "Connexion OK" to "الاتصال ناجح",
+    "Champs incomplets ou invalides" to "حقول غير مكتملة أو غير صالحة",
+    "Test en cours…" to "جارٍ الاختبار…",
+    " · expire le %s" to " · ينتهي في %s",
+    " · %s entrées" to " · %s مدخلات",
+    " · %s connexion(s) max" to " · %s اتصال أقصى",
+    "Échec : %s" to "فشل: %s",
+    "Tester la connexion" to "اختبار الاتصال",
+    "Enregistrer" to "حفظ",
+
+    "Ajouter par code QR" to "إضافة عبر رمز QR",
+    "Scannez le QR fourni par votre fournisseur IPTV" to
+        "امسح رمز QR الذي يقدمه مزود IPTV",
+    "Placez le code QR dans le cadre" to "ضع رمز QR داخل الإطار",
+    "Aucune caméra détectée sur cet appareil." to "لم يتم العثور على كاميرا في هذا الجهاز.",
+    "Autorisez la caméra pour scanner un code QR." to "اسمح بالوصول إلى الكاميرا لمسح رمز QR.",
+    "Vous pouvez aussi importer une capture d'écran ou une photo du code." to
+        "يمكنك أيضاً استيراد لقطة شاشة أو صورة للرمز.",
+    "Autoriser la caméra" to "السماح بالكاميرا",
+    "Analyse…" to "جارٍ التحليل…",
+    "Choisir une image" to "اختيار صورة",
+    "Analyse de l'image…" to "جارٍ تحليل الصورة…",
+    "Saisir manuellement" to "إدخال يدوي",
+    "Serveur détecté" to "تم العثور على خادم",
+    "Ajouter" to "إضافة",
+    "Scanner à nouveau" to "مسح مرة أخرى",
+    "Accès caméra refusé. Utilisez « Choisir une image »." to
+        "تم رفض الوصول إلى الكاميرا. استخدم «اختيار صورة».",
+    "Code QR illisible." to "رمز QR غير مقروء.",
+    "Aucun code QR détecté dans cette image." to "لم يتم العثور على رمز QR في هذه الصورة.",
+    "Image illisible : %s" to "صورة غير مقروءة: %s",
+    "Caméra indisponible : %s" to "الكاميرا غير متاحة: %s",
+    "Hôte : %s" to "المضيف: %s",
+    "Utilisateur : %s" to "المستخدم: %s",
+    "Mot de passe : ••••" to "كلمة المرور: ••••",
+    "Portail : %s" to "البوابة: %s",
+    "MAC : %s" to "MAC: %s",
+    "Playlist : %s" to "قائمة التشغيل: %s",
+    "EPG : %s" to "EPG: %s",
+
+    "Ajouter des serveurs" to "إضافة خوادم",
+    "Scannez le code avec un téléphone, une tablette ou une TV Android" to
+        "امسح الرمز باستخدام هاتف أو جهاز لوحي أو تلفزيون أندرويد",
+    "Lien copié" to "تم نسخ الرابط",
+    "Scanner un QR de fournisseur" to "مسح رمز QR للمزود",
+    "Réseau local indisponible" to "الشبكة المحلية غير متاحة",
+    "Connectez cet appareil au Wi-Fi ou à Ethernet, puis réessayez. Le téléphone qui scanne le code doit être sur le même réseau." to
+        "وصّل هذا الجهاز بشبكة Wi-Fi أو Ethernet ثم أعد المحاولة. يجب أن يكون الهاتف الذي يمسح الرمز على نفس الشبكة.",
+    "Vous pouvez aussi utiliser « Saisir manuellement »." to
+        "يمكنك أيضاً استخدام «إدخال يدوي».",
+    "Portail actif sur le réseau local" to "البوابة نشطة على الشبكة المحلية",
+    "Scannez ce code QR puis remplissez le formulaire depuis l'autre appareil." to
+        "امسح رمز QR هذا ثم املأ النموذج من الجهاز الآخر.",
+    "Copier le lien" to "نسخ الرابط",
+    "1. Scannez le QR avec un téléphone, une tablette ou une TV Android.\n2. Choisissez Xtream, Stalker ou M3U et saisissez vos identifiants.\n3. Validez : le serveur apparaît ici et devient actif." to
+        "1. امسح رمز QR بهاتف أو جهاز لوحي أو تلفزيون أندرويد.\n2. اختر Xtream أو Stalker أو M3U وأدخل بياناتك.\n3. أكّد: يظهر الخادم هنا ويصبح نشطاً.",
+    "Code QR du portail d'ajout de serveurs" to "رمز QR لبوابة إضافة الخوادم",
+
+    "Lecteur IPTV — Xtream · Stalker · M3U" to "مشغل IPTV — Xtream · Stalker · M3U",
+
+    "Installer la mise à jour" to "تثبيت التحديث",
+    "Cette mise à jour est obligatoire pour continuer." to "هذا التحديث مطلوب للمتابعة.",
+    "Plus tard (24 h)" to "لاحقاً (24 ساعة)",
+    "Ignorer cette version" to "تجاهل هذا الإصدار",
+    "Téléchargement de l'APK…" to "جارٍ تنزيل APK…",
+    "Connexion au serveur…" to "جارٍ الاتصال بالخادم…",
+    "Ne fermez pas l'application pendant le téléchargement." to
+        "لا تغلق التطبيق أثناء التنزيل.",
+    "Le fichier est téléchargé et vérifié. Android va afficher sa propre confirmation d'installation." to
+        "تم تنزيل الملف والتحقق منه. سيعرض أندرويد تأكيد التثبيت الخاص به.",
+    "Installer maintenant" to "تثبيت الآن",
+    "Mise à jour prête" to "التحديث جاهز",
+    "Mise à jour interrompue" to "تمت مقاطعة التحديث",
+    "Mise à jour disponible" to "تحديث متاح",
+    "CortinaZone %s · installée : v%s" to "CortinaZone %s · المثبت: v%s",
+    "NOUVEAUTÉS" to "الجديد",
+    "Améliorations et corrections diverses." to "تحسينات وإصلاحات متنوعة.",
+    "Mo" to "ميغابايت",
+    "Ko" to "كيلوبايت",
+    "Ouvrez les réglages et autorisez l'installation pour CortinaZone." to
+        "افتح الإعدادات واسمح بالتثبيت لـ CortinaZone.",
+    "Impossible d'ouvrir l'installateur Android." to "تعذر فتح مثبّت أندرويد.",
+    "Autorisez « Installer des applis inconnues » pour CortinaZone, puis réessayez." to
+        "اسمح بـ «تثبيت تطبيقات غير معروفة» لـ CortinaZone ثم أعد المحاولة.",
+    "Téléchargement impossible." to "تعذر التنزيل.",
+    "nouvelle version" to "إصدار جديد",
+
+    "● EN DIRECT" to "● مباشر الآن",
+    "▶  Regarder" to "▶  مشاهدة",
+    "● LIVE" to "● مباشر",
+
+    "Impossible de remplacer l'ancien fichier téléchargé." to "تعذر استبدال الملف الذي تم تنزيله سابقاً.",
+    "Téléchargement refusé (%s)." to "تم رفض التنزيل (%s).",
+    "Réponse vide." to "استجابة فارغة.",
+    "Fichier corrompu (contrôle SHA-256 échoué)." to "ملف تالف (فشل التحقق من SHA-256).",
+    "Le fichier publié ne correspond pas à la version annoncée (APK : %s, attendu : %s). Vérifiez l'APK sur GitHub, puis réessayez." to
+        "الملف المنشور لا يطابق الإصدار المعلن (APK: %s، المتوقع: %s). تحقق من APK على GitHub ثم أعد المحاولة.",
+)

@@ -1,0 +1,112 @@
+package com.cortinazone.app.ui.components
+
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
+import com.cortinazone.app.ui.i18n.t
+import com.cortinazone.app.ui.theme.AccentOrange
+import com.cortinazone.app.ui.theme.LiveRed
+import com.cortinazone.app.ui.theme.Surface1
+import com.cortinazone.app.ui.theme.TextSoft
+
+/**
+ * Tuile générique (chaîne, film, série) : image de fond, dégradé lisible,
+ * bordure orange au focus D-pad (TV) et agrandissement léger.
+ */
+@Composable
+fun TileCard(
+    title: String,
+    modifier: Modifier = Modifier,
+    subtitle: String? = null,
+    imageUrl: String? = null,
+    isLive: Boolean = false,
+    badge: String? = null,
+    aspectRatio: Float = 16f / 9f,
+    onClick: () -> Unit,
+) {
+    var focused by remember { mutableStateOf(false) }
+    val scale by animateFloatAsState(if (focused) 1.06f else 1f, label = "tileScale")
+    val shape = RoundedCornerShape(10.dp)
+
+    Box(
+        modifier
+            .aspectRatio(aspectRatio)
+            .graphicsLayer { scaleX = scale; scaleY = scale }
+            .onFocusChanged { focused = it.isFocused }
+            .border(if (focused) 3.dp else 0.dp, AccentOrange, shape)
+            .clip(shape)
+            .background(Surface1)
+            .clickable(onClick = onClick),
+    ) {
+        if (imageUrl != null) {
+            AsyncImage(
+                model = imageUrl,
+                contentDescription = title,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize(),
+            )
+        } else {
+            Box(
+                Modifier.fillMaxSize().background(
+                    Brush.linearGradient(listOf(Color(0xFF213A63), Color(0xFF0E1B33)))
+                )
+            )
+        }
+        Box(
+            Modifier.fillMaxSize().background(
+                Brush.verticalGradient(listOf(Color.Transparent, Color(0xD9000000)))
+            )
+        )
+        Column(Modifier.align(Alignment.BottomStart).padding(8.dp)) {
+            if (isLive) {
+                Text(t("● LIVE"), color = LiveRed, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            }
+            badge?.let {
+                Text(it, color = AccentOrange, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+            }
+            Text(
+                title,
+                color = Color.White,
+                fontSize = 12.sp,
+                lineHeight = 15.sp,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            subtitle?.let {
+                Text(
+                    it,
+                    color = TextSoft,
+                    fontSize = 10.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+    }
+}

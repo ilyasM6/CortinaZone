@@ -1,0 +1,185 @@
+package com.cortinazone.app.ui.tv
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.cortinazone.app.domain.model.Category
+import com.cortinazone.app.domain.model.Channel
+import com.cortinazone.app.domain.model.favoriteKey
+import com.cortinazone.app.ui.catalog.CatalogUiState
+import com.cortinazone.app.ui.components.TileCard
+import com.cortinazone.app.ui.i18n.t
+import com.cortinazone.app.ui.i18n.tf
+import com.cortinazone.app.ui.theme.AccentOrange
+import com.cortinazone.app.ui.theme.Surface1
+import com.cortinazone.app.ui.theme.TextSoft
+
+/**
+ * « Televisión » : liste des bouquets à gauche, chaînes du bouquet à droite.
+ */
+@Composable
+fun TvScreen(
+    state: CatalogUiState,
+    onPlayChannel: (Channel) -> Unit,
+    onToggleFavorite: (String) -> Unit,
+) {
+    var selectedCat by rememberSaveable { mutableStateOf<String?>(null) }
+    val categories = state.categories
+    val visible = state.channels.filter { selectedCat == null || it.categoryId == selectedCat }
+    val activeName = categories.firstOrNull { it.id == selectedCat }?.name ?: t("Toutes les chaînes")
+
+    Row(Modifier.fillMaxSize()) {
+        Column(
+            Modifier
+                .width(238.dp)
+                .fillMaxHeight()
+                .background(Surface1.copy(alpha = 0.30f))
+                .padding(vertical = 14.dp),
+        ) {
+            Text(
+                t("Bouquets"),
+                color = Color.White,
+                fontSize = 19.sp,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+            )
+            LazyColumn(Modifier.fillMaxHeight()) {
+                item(key = "all") {
+                    BouquetRow(
+                        name = t("Toutes les chaînes"),
+                        count = state.channels.size,
+                        selected = selectedCat == null,
+                        onClick = { selectedCat = null },
+                    )
+                }
+                items(categories, key = { it.id }) { cat ->
+                    BouquetRow(
+                        name = cat.name,
+                        count = state.channels.count { it.categoryId == cat.id },
+                        selected = selectedCat == cat.id,
+                        onClick = { selectedCat = cat.id },
+                    )
+                }
+            }
+        }
+
+        Box(Modifier.width(1.dp).fillMaxHeight().background(Color(0xFF223252)))
+
+        Column(Modifier.weight(1f).fillMaxHeight()) {
+            Row(
+                Modifier.fillMaxWidth().padding(start = 22.dp, end = 22.dp, top = 14.dp, bottom = 10.dp),
+                verticalAlignment = Alignment.Bottom,
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text(activeName, color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                    Text(tf("%d chaîne(s)", visible.size), color = TextSoft, fontSize = 12.sp)
+                }
+            }
+
+            if (visible.isEmpty()) {
+                Box(Modifier.weight(1f).fillMaxWidth(), Alignment.Center) {
+                    Text(t("Aucune chaîne dans ce bouquet."), color = TextSoft)
+                }
+            } else {
+                LazyVerticalGrid(
+                    columns = GridCells.Adaptive(180.dp),
+                    modifier = Modifier.fillMaxWidth().weight(1f),
+                    contentPadding = PaddingValues(start = 22.dp, end = 22.dp, bottom = 26.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    items(visible, key = { it.id }) { ch ->
+                        Column {
+                            TileCard(
+                                title = ch.name,
+                                imageUrl = ch.logoUrl,
+                                isLive = true,
+                                modifier = Modifier.fillMaxWidth(),
+                                onClick = { onPlayChannel(ch) },
+                            )
+                            Row(Modifier.fillMaxWidth().padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+                                ch.number?.let {
+                                    Text(
+                                        "n° $it",
+                                        color = TextSoft,
+                                        fontSize = 10.sp,
+                                        modifier = Modifier.weight(1f),
+                                    )
+                                } ?: Spacer(Modifier.weight(1f))
+                                Text(
+                                    "★",
+                                    color = AccentOrange,
+                                    fontSize = 16.sp,
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(6.dp))
+                                        .clickable { onToggleFavorite(ch.favoriteKey()) }
+                                        .padding(horizontal = 6.dp, vertical = 2.dp),
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun BouquetRow(
+    name: String,
+    count: Int,
+    selected: Boolean,
+    onClick: () -> Unit,
+) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 10.dp, vertical = 2.dp)
+            .clip(RoundedCornerShape(8.dp))
+            .background(if (selected) AccentOrange.copy(alpha = 0.18f) else Color.Transparent)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 10.dp, vertical = 9.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            name,
+            color = if (selected) AccentOrange else Color.White,
+            fontSize = 13.sp,
+            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+        Text(count.toString(), color = TextSoft, fontSize = 11.sp)
+    }
+}

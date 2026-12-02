@@ -1,0 +1,427 @@
+package com.cortinazone.app.ui.catalog
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.cortinazone.app.CortinaApp
+import com.cortinazone.app.data.FavoritesRepository
+import com.cortinazone.app.data.ServerRepository
+import com.cortinazone.app.domain.model.Category
+import com.cortinazone.app.domain.model.Channel
+import com.cortinazone.app.domain.model.ContentType
+import com.cortinazone.app.domain.model.EpgEntry
+import com.cortinazone.app.domain.model.Episode
+import com.cortinazone.app.domain.model.HeroContent
+import com.cortinazone.app.domain.model.SeriesItem
+import com.cortinazone.app.domain.model.ServerProfile
+import com.cortinazone.app.domain.model.SportEvent
+import com.cortinazone.app.domain.model.VodItem
+import com.cortinazone.app.domain.model.splitMatchName
+import com.cortinazone.app.domain.provider.ProviderFactory
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+data class CatalogUiState(
+    val loading: Boolean = true,
+    val server: ServerProfile? = null,
+    val message: String? = null,
+    val demo: Boolean = false,
+    val categories: List<Category> = emptyList(),
+    val channels: List<Channel> = emptyList(),
+    val sports: List<SportEvent> = emptyList(),
+    val hero: HeroContent? = null,
+    val epg: List<EpgEntry> = emptyList(),
+    val epgChannel: Channel? = null,
+    val favorites: Set<String> = emptySet(),
+    // VOD/séries : chargés à la demande, une catégorie à la fois (évite les OOM sur gros catalogues).
+    val vodCategories: List<Category> = emptyList(),
+    val vodCategoryId: String? = null,
+    val vodLoading: Boolean = false,
+    val vodError: String? = null,
+    val movies: List<VodItem> = emptyList(),
+    val seriesCategories: List<Category> = emptyList(),
+    val seriesCategoryId: String? = null,
+    val seriesLoading: Boolean = false,
+    val seriesError: String? = null,
+    val series: List<SeriesItem> = emptyList(),
+)
+
+data class EpisodesState(
+    val seriesId: String,
+    val loading: Boolean = true,
+    val items: List<Episode> = emptyList(),
+    val error: String? = null,
+)
+
+class CatalogViewModel(
+    private val servers: ServerRepository,
+    private val providers: ProviderFactory,
+    private val favorites: FavoritesRepository,
+) : ViewModel() {
+
+    private val _ui = MutableStateFlow(CatalogUiState())
+    val ui: StateFlow<CatalogUiState> = _ui.asStateFlow()
+
+    private val _episodes = MutableStateFlow<EpisodesState?>(null)
+    val episodes: StateFlow<EpisodesState?> = _episodes.asStateFlow()
+
+    private var vodJob: Job? = null
+    private var seriesJob: Job? = null
+
+    init {
+        viewModelScope.launch {
+            servers.activeServer.collectLatest { load(it) }
+        }
+        viewModelScope.launch {
+            favorites.ids.collectLatest { ids -> _ui.update { it.copy(favorites = ids) } }
+        }
+    }
+
+    fun refresh() {
+        viewModelScope.launch { load(servers.activeServer.first()) }
+    }
+
+    fun toggleFavorite(key: String) = favorites.toggle(key)
+
+    /** Charge les catégories VOD puis la première catégorie seulement. */
+    fun ensureVod() {
+        val s = _ui.value
+        if (s.demo || s.vodLoading || s.vodCategories.isNotEmpty() || s.movies.isNotEmpty()) return
+        startVod(null)
+    }
+
+    fun selectVodCategory(categoryId: String) {
+        if (_ui.value.vodCategoryId == categoryId && !_ui.value.vodLoading) return
+        startVod(categoryId)
+    }
+
+    /** Charge les catégories de séries puis la première catégorie seulement. */
+    fun ensureSeries() {
+        val s = _ui.value
+        if (s.demo || s.seriesLoading || s.seriesCategories.isNotEmpty() || s.series.isNotEmpty()) return
+        startSeries(null)
+    }
+
+    fun selectSeriesCategory(categoryId: String) {
+        if (_ui.value.seriesCategoryId == categoryId && !_ui.value.seriesLoading) return
+        startSeries(categoryId)
+    }
+
+    private fun startVod(categoryId: String?) {
+        vodJob?.cancel()
+        vodJob = viewModelScope.launch {
+            _ui.update { it.copy(vodLoading = true, vodError = null) }
+            val server = servers.activeServer.first()
+            if (server == null) {
+                _ui.update { it.copy(vodLoading = false, vodError = "Aucun serveur actif") }
+                return@launch
+            }
+            val provider = providers.create(server)
+            val cats = _ui.value.vodCategories.ifEmpty {
+                provider.categories(ContentType.VOD).getOrDefault(emptyList())
+            }
+            if (cats.isEmpty()) {
+                _ui.update {
+                    it.copy(
+                        vodLoading = false,
+                        vodCategories = emptyList(),
+                        vodCategoryId = null,
+                        movies = emptyList(),
+                        vodError = "Aucune catégorie VOD disponible.",
+                    )
+                }
+                return@launch
+            }
+            val target = categoryId?.takeIf { id -> cats.any { it.id == id } } ?: cats.first().id
+            val result = provider.movies(target)
+            _ui.update {
+                it.copy(
+                    vodLoading = false,
+                    vodCategories = cats,
+                    vodCategoryId = target,
+                    movies = result.getOrDefault(emptyList()),
+                    vodError = result.exceptionOrNull()?.message,
+                )
+            }
+        }
+    }
+
+    private fun startSeries(categoryId: String?) {
+        seriesJob?.cancel()
+        seriesJob = viewModelScope.launch {
+            _ui.update { it.copy(seriesLoading = true, seriesError = null) }
+            val server = servers.activeServer.first()
+            if (server == null) {
+                _ui.update { it.copy(seriesLoading = false, seriesError = "Aucun serveur actif") }
+                return@launch
+            }
+            val provider = providers.create(server)
+            val cats = _ui.value.seriesCategories.ifEmpty {
+                provider.categories(ContentType.SERIES).getOrDefault(emptyList())
+            }
+            if (cats.isEmpty()) {
+                _ui.update {
+                    it.copy(
+                        seriesLoading = false,
+                        seriesCategories = emptyList(),
+                        seriesCategoryId = null,
+                        series = emptyList(),
+                        seriesError = "Aucune série disponible sur ce serveur.",
+                    )
+                }
+                return@launch
+            }
+            val target = categoryId?.takeIf { id -> cats.any { it.id == id } } ?: cats.first().id
+            val result = provider.series(target)
+            _ui.update {
+                it.copy(
+                    seriesLoading = false,
+                    seriesCategories = cats,
+                    seriesCategoryId = target,
+                    series = result.getOrDefault(emptyList()),
+                    seriesError = result.exceptionOrNull()?.message,
+                )
+            }
+        }
+    }
+
+    fun openSeries(series: SeriesItem) {
+        viewModelScope.launch {
+            _episodes.value = EpisodesState(series.id, loading = true)
+            val server = servers.activeServer.first()
+            if (server == null) {
+                _episodes.value = EpisodesState(series.id, loading = false, error = "Aucun serveur actif")
+                return@launch
+            }
+            val result = providers.create(server).episodes(series.id)
+            _episodes.value = EpisodesState(
+                seriesId = series.id,
+                loading = false,
+                items = result.getOrDefault(emptyList()).sortedWith(compareBy({ it.season }, { it.number })),
+                error = result.exceptionOrNull()?.message,
+            )
+        }
+    }
+
+    fun closeSeries() {
+        _episodes.value = null
+    }
+
+    private suspend fun load(server: ServerProfile?) {
+        vodJob?.cancel()
+        seriesJob?.cancel()
+        _ui.update {
+            it.copy(
+                loading = true,
+                server = server,
+                message = null,
+                demo = false,
+                vodCategories = emptyList(),
+                vodCategoryId = null,
+                vodLoading = false,
+                vodError = null,
+                movies = emptyList(),
+                seriesCategories = emptyList(),
+                seriesCategoryId = null,
+                seriesLoading = false,
+                seriesError = null,
+                series = emptyList(),
+            )
+        }
+
+        if (server == null) {
+            showDemo("Mode démonstration — ajoutez un serveur dans Ajustes.")
+            return
+        }
+
+        val provider = providers.create(server)
+        val cats = provider.categories(ContentType.LIVE).getOrDefault(emptyList())
+        val chansResult = provider.channels()
+        val chans = chansResult.getOrDefault(emptyList())
+
+        if (chans.isEmpty()) {
+            val error = chansResult.exceptionOrNull()?.message ?: "aucune chaîne reçue"
+            showDemo("Serveur « ${server.name} » : $error")
+            return
+        }
+
+        val catsWithOther = if (chans.any { it.categoryId == null }) {
+            cats + Category(OTHER_CATEGORY, "Autres", ContentType.LIVE)
+        } else {
+            cats
+        }
+        val sports = buildSports(chans, catsWithOther)
+        val top = pickHeroChannel(chans, sports)
+        val epg = top?.let { provider.epg(it.id).getOrDefault(emptyList()) }.orEmpty()
+        val hero = buildHero(top, catsWithOther, epg)
+
+        _ui.update {
+            it.copy(
+                loading = false,
+                message = null,
+                demo = false,
+                categories = catsWithOther,
+                channels = chans,
+                sports = sports,
+                hero = hero,
+                epg = epg,
+                epgChannel = hero?.channel,
+            )
+        }
+    }
+
+    private fun pickHeroChannel(channels: List<Channel>, sports: List<SportEvent>): Channel? =
+        channels.firstOrNull { splitMatchName(it.name).first != null }
+            ?: sports.firstOrNull()?.channels?.firstOrNull()
+            ?: channels.firstOrNull()
+
+    private fun buildHero(
+        top: Channel?,
+        categories: List<Category>,
+        epg: List<EpgEntry>,
+    ): HeroContent? {
+        if (top == null) return null
+        val catNames = categories.associate { it.id to it.name }
+        val now = System.currentTimeMillis()
+        val current = epg.firstOrNull { it.isLiveAt(now) }
+        val channelNameIsMatch = splitMatchName(top.name).first != null
+        val title = if (channelNameIsMatch) top.name else (current?.title ?: top.name)
+
+        return HeroContent(
+            channel = top,
+            title = title,
+            subtitle = catNames[top.categoryId],
+            league = catNames[top.categoryId],
+            imageUrl = top.logoUrl,
+            isLive = true,
+            epg = current,
+        )
+    }
+
+    private fun buildSports(channels: List<Channel>, categories: List<Category>): List<SportEvent> {
+        val catNames = categories.associate { it.id to it.name }
+        val words = listOf(
+            "sport", "deporte", "foot", "fútbol", "futbol", "liga", "champions", "copa", "uefa",
+            "nba", "nfl", "tennis", "tenis", "basket", "baloncesto", "formula", "motogp", "ufc",
+            "boxe", "boxeo", "golf", "rugby", "bein", "dazn", "eurosport", "espn", "sky sport",
+            "canal+ sport", "match", "vs",
+        )
+        val seen = mutableSetOf<String>()
+        val out = mutableListOf<SportEvent>()
+        for (ch in channels) {
+            val haystack = (ch.name + " " + (ch.categoryId?.let { catNames[it] } ?: "")).lowercase()
+            if (words.none { haystack.contains(it) }) continue
+            val (home, away) = splitMatchName(ch.name)
+            val key = (home ?: ch.name) + "|" + (away ?: "")
+            if (!seen.add(key)) continue
+            out += SportEvent(
+                id = ch.id,
+                league = ch.categoryId?.let { catNames[it] },
+                home = home ?: ch.name,
+                away = away,
+                startMillis = null,
+                isLive = true,
+                channels = listOf(ch),
+            )
+        }
+        return out
+            .sortedByDescending { if (it.away != null) 1 else 0 }
+            .take(60)
+    }
+
+    private fun showDemo(message: String) {
+        val now = System.currentTimeMillis()
+        val categories = listOf("Deportes", "Cine", "Documentales", "Música")
+            .mapIndexed { i, name -> Category("demo-cat-$i", name, ContentType.LIVE) }
+
+        val names = listOf(
+            "Vissel Kobe vs Newcastle Jets" to "demo-cat-0",
+            "Real Madrid vs Barcelona" to "demo-cat-0",
+            "PSG vs Marseille" to "demo-cat-0",
+            "Canal+ Sport" to "demo-cat-0",
+            "Canal+ Cinéma" to "demo-cat-1",
+            "OCS Max" to "demo-cat-1",
+            "Discovery Channel" to "demo-cat-2",
+            "National Geographic" to "demo-cat-2",
+            "MTV Live" to "demo-cat-3",
+            "Trace Urban" to "demo-cat-3",
+        )
+        val channels = names.mapIndexed { i, (name, cat) ->
+            Channel(id = "demo-ch-$i", serverId = "demo", name = name, categoryId = cat, number = i + 1)
+        }
+        val sports = buildSports(channels, categories)
+        val movies = (1..12).map {
+            VodItem(id = "demo-m-$it", serverId = "demo", title = "Film $it", year = "2026", rating = 6.5f + (it % 4))
+        }
+        val series = (1..8).map {
+            SeriesItem(id = "demo-s-$it", serverId = "demo", title = "Série $it", year = "2025")
+        }
+        val vodCategories = listOf(Category("demo-vod-0", "Películas", ContentType.VOD))
+        val seriesCategories = listOf(Category("demo-series-0", "Series", ContentType.SERIES))
+        val epg = buildList {
+            add(EpgEntry("demo-ch-0", "Vissel Kobe vs Newcastle Jets", "AFC Champions", now - 25 * 60_000, now + 65 * 60_000))
+            add(EpgEntry("demo-ch-0", "Real Madrid vs Barcelona", "La Liga", now + 70 * 60_000, now + 190 * 60_000))
+            add(EpgEntry("demo-ch-0", "PSG vs Marseille", "Ligue 1", now + 200 * 60_000, now + 320 * 60_000))
+            channels.drop(1).take(6).forEachIndexed { i, ch ->
+                val start = now + (i + 1) * 30 * 60_000
+                add(
+                    EpgEntry(
+                        channelId = ch.id,
+                        title = "${ch.name} — programme ${i + 1}",
+                        description = null,
+                        startMillis = start,
+                        endMillis = start + 90 * 60_000,
+                    )
+                )
+            }
+        }
+        val hero = HeroContent(
+            channel = channels.first(),
+            title = channels.first().name,
+            subtitle = "AFC Champions",
+            league = "Deportes",
+            imageUrl = null,
+            isLive = true,
+            epg = epg.first(),
+        )
+
+        _ui.update {
+            it.copy(
+                loading = false,
+                demo = true,
+                message = message,
+                categories = categories,
+                channels = channels,
+                sports = sports,
+                hero = hero,
+                epg = epg,
+                epgChannel = channels.first(),
+                vodCategories = vodCategories,
+                vodCategoryId = vodCategories.first().id,
+                movies = movies,
+                seriesCategories = seriesCategories,
+                seriesCategoryId = seriesCategories.first().id,
+                series = series,
+            )
+        }
+    }
+
+    companion object {
+        const val OTHER_CATEGORY = "__other"
+
+        val Factory = viewModelFactory {
+            initializer {
+                val app = this[APPLICATION_KEY] as CortinaApp
+                CatalogViewModel(app.container.servers, app.container.providers, app.container.favorites)
+            }
+        }
+    }
+}

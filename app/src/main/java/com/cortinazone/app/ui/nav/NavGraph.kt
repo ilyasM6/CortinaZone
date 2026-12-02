@@ -1,0 +1,100 @@
+package com.cortinazone.app.ui.nav
+
+import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.cortinazone.app.CortinaApp
+import com.cortinazone.app.domain.model.NowPlaying
+import com.cortinazone.app.domain.model.PlayableRef
+import com.cortinazone.app.domain.model.ContentType
+import com.cortinazone.app.domain.model.playableRef
+import com.cortinazone.app.ui.player.PlayerScreen
+import com.cortinazone.app.ui.servers.QrScanScreen
+import com.cortinazone.app.ui.servers.ServerEditScreen
+import com.cortinazone.app.ui.servers.ServersScreen
+import com.cortinazone.app.ui.servers.WebAddScreen
+
+object Routes {
+    const val MAIN = "main"
+    const val SERVERS = "servers"
+    const val SERVERS_WEB = "servers/web"
+    const val SERVERS_QR = "servers/qr"
+    const val SERVER_EDIT = "server_edit/{id}"
+    const val PLAYER = "player"
+    fun serverEdit(id: String?) = "server_edit/${id ?: "new"}"
+}
+
+@Composable
+fun CortinaNavHost(widthClass: WindowWidthSizeClass) {
+    val nav = rememberNavController()
+    val container = (LocalContext.current.applicationContext as CortinaApp).container
+
+    NavHost(navController = nav, startDestination = Routes.MAIN) {
+        composable(Routes.MAIN) {
+            MainShell(
+                widthClass = widthClass,
+                onPlayChannel = { channel ->
+                    container.nowPlaying = NowPlaying(channel.playableRef(), channel.name)
+                    nav.navigate(Routes.PLAYER)
+                },
+                onPlayMovie = { movie ->
+                    container.nowPlaying = NowPlaying(movie.playableRef(), movie.title)
+                    nav.navigate(Routes.PLAYER)
+                },
+                onPlaySeriesEpisode = { series, episode ->
+                    val ref = PlayableRef(
+                        serverId = series.serverId,
+                        kind = ContentType.SERIES,
+                        id = episode.id,
+                        extension = episode.containerExtension,
+                        directUrl = episode.directUrl,
+                        cmd = episode.cmd,
+                    )
+                    container.nowPlaying = NowPlaying(ref, "${series.title} · ${episode.title}")
+                    nav.navigate(Routes.PLAYER)
+                },
+                onOpenServers = { nav.navigate(Routes.SERVERS) },
+            )
+        }
+        composable(Routes.SERVERS) {
+            ServersScreen(
+                onBack = { nav.popBackStack() },
+                onAdd = { nav.navigate(Routes.serverEdit(null)) },
+                onQr = { nav.navigate(Routes.SERVERS_WEB) },
+                onEdit = { id -> nav.navigate(Routes.serverEdit(id)) },
+            )
+        }
+        composable(Routes.SERVERS_WEB) {
+            WebAddScreen(
+                onBack = { nav.popBackStack() },
+                onScanProvider = { nav.navigate(Routes.SERVERS_QR) },
+                onManual = { nav.navigate(Routes.serverEdit(null)) },
+            )
+        }
+        composable(Routes.SERVERS_QR) {
+            QrScanScreen(
+                onBack = { nav.popBackStack() },
+                onDone = { nav.popBackStack(Routes.SERVERS, false) },
+                onManual = {
+                    nav.popBackStack(Routes.SERVERS, false)
+                    nav.navigate(Routes.serverEdit(null))
+                },
+            )
+        }
+        composable(
+            route = Routes.SERVER_EDIT,
+            arguments = listOf(navArgument("id") { type = NavType.StringType }),
+        ) { entry ->
+            val id = entry.arguments?.getString("id")?.takeIf { it != "new" }
+            ServerEditScreen(serverId = id, onDone = { nav.popBackStack(Routes.SERVERS, false) })
+        }
+        composable(Routes.PLAYER) {
+            PlayerScreen(onBack = { nav.popBackStack() })
+        }
+    }
+}

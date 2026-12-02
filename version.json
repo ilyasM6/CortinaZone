@@ -1,0 +1,7 @@
+{
+    "versionCode":  12,
+    "versionName":  "0.5.3",
+    "apkUrl":  "https://github.com/ilyasM6/CortinaZone/releases/latest/download/CortinaZone.apk",
+    "changelog":  "• Ajout des traductions Français, English, Español, العربية\n• Sélecteur de langue dans Ajustes (interface en arabe de droite à gauche)\n• Menus et écrans traduits, mises à jour et erreurs incluses",
+    "mandatory":  false
+}
