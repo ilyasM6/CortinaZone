@@ -2,6 +2,6 @@
     "versionCode":  11,
     "versionName":  "0.5.2",
     "apkUrl":  "https://github.com/ilyasM6/CortinaZone/releases/latest/download/CortinaZone.apk",
-    "changelog":  "• Vérification automatique des mises à jour via GitHub\n• Ajustes simplifié : section Mises à jour retirée\n• Dialogue d\u0027installation avec barre de progression",
+    "changelog":  "• Bouton Exit pour fermer l\u0027application\n• « Plus tard » ne réapparaît plus à chaque démarrage (rappel après 24 h)\n• Contrôle de l\u0027APK téléchargé pour éviter les mises à jour en boucle",
     "mandatory":  false
 }
