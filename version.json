@@ -1,6 +1,6 @@
 {
     "versionCode":  10,
-    "versionName":  "0.5.1",
+    "versionName":  "0.5.2",
     "apkUrl":  "https://github.com/ilyasM6/CortinaZone/releases/latest/download/CortinaZone.apk",
     "changelog":  "• Vérification automatique des mises à jour via GitHub\n• Ajustes simplifié : section Mises à jour retirée\n• Dialogue d\u0027installation avec barre de progression",
     "mandatory":  false
