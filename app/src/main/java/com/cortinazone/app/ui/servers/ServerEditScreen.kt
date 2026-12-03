@@ -3,6 +3,7 @@ package com.cortinazone.app.ui.servers
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -15,6 +16,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.cortinazone.app.CortinaApp
 import com.cortinazone.app.domain.model.*
+import com.cortinazone.app.ui.components.tvFocusBorder
 import com.cortinazone.app.ui.i18n.t
 import com.cortinazone.app.ui.i18n.tf
 import com.cortinazone.app.ui.theme.AccentOrange
@@ -85,6 +87,7 @@ fun ServerEditScreen(serverId: String?, onDone: () -> Unit) {
                         selected = type == st,
                         onClick = { type = st; testMsg = null },
                         label = { Text(st.label()) },
+                        modifier = Modifier.tvFocusBorder(shape = RoundedCornerShape(8.dp)),
                     )
                 }
             }
@@ -113,7 +116,7 @@ fun ServerEditScreen(serverId: String?, onDone: () -> Unit) {
         testMsg?.let { Text(it, color = if (testOk) AccentOrange else Color(0xFFFF6B6B)) }
 
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            OutlinedButton(enabled = !testing, onClick = {
+            OutlinedButton(enabled = !testing, modifier = Modifier.tvFocusBorder(), onClick = {
                 val srv = build()
                 if (srv == null) {
                     testOk = false
@@ -148,9 +151,9 @@ fun ServerEditScreen(serverId: String?, onDone: () -> Unit) {
                 val srv = build()
                 if (srv == null) testMsg = t("Champs incomplets ou invalides")
                 else { container.servers.upsert(srv); onDone() }
-            }) { Text(t("Enregistrer")) }
+            }, modifier = Modifier.tvFocusBorder()) { Text(t("Enregistrer")) }
 
-            TextButton(onClick = onDone) { Text(t("Annuler")) }
+            TextButton(onClick = onDone, modifier = Modifier.tvFocusBorder()) { Text(t("Annuler")) }
         }
     }
 }

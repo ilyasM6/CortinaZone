@@ -38,6 +38,7 @@ import com.cortinazone.app.domain.model.Channel
 import com.cortinazone.app.domain.model.favoriteKey
 import com.cortinazone.app.ui.catalog.CatalogUiState
 import com.cortinazone.app.ui.components.TileCard
+import com.cortinazone.app.ui.components.tvFocusBorder
 import com.cortinazone.app.ui.i18n.t
 import com.cortinazone.app.ui.i18n.tf
 import com.cortinazone.app.ui.theme.AccentOrange
@@ -142,6 +143,7 @@ fun TvScreen(
                                     fontSize = 16.sp,
                                     modifier = Modifier
                                         .clip(RoundedCornerShape(6.dp))
+                                        .tvFocusBorder(shape = RoundedCornerShape(6.dp))
                                         .clickable { onToggleFavorite(ch.favoriteKey()) }
                                         .padding(horizontal = 6.dp, vertical = 2.dp),
                                 )
@@ -167,6 +169,7 @@ private fun BouquetRow(
             .padding(horizontal = 10.dp, vertical = 2.dp)
             .clip(RoundedCornerShape(8.dp))
             .background(if (selected) AccentOrange.copy(alpha = 0.18f) else Color.Transparent)
+            .tvFocusBorder(shape = RoundedCornerShape(8.dp))
             .clickable(onClick = onClick)
             .padding(horizontal = 10.dp, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically,

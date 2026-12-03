@@ -62,7 +62,7 @@ fun TileCard(
             .onFocusChanged { focused = it.isFocused }
             .border(if (focused) 3.dp else 0.dp, AccentOrange, shape)
             .clip(shape)
-            .background(Surface1)
+            .background(if (focused) AccentOrange.copy(alpha = 0.28f) else Surface1)
             .clickable(onClick = onClick),
     ) {
         if (imageUrl != null) {

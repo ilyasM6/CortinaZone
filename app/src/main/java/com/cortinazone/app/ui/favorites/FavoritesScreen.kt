@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material3.Icon
@@ -30,6 +31,7 @@ import com.cortinazone.app.domain.model.VodItem
 import com.cortinazone.app.domain.model.favoriteKey
 import com.cortinazone.app.ui.catalog.CatalogUiState
 import com.cortinazone.app.ui.components.TileCard
+import com.cortinazone.app.ui.components.tvFocusBorder
 import com.cortinazone.app.ui.i18n.t
 import com.cortinazone.app.ui.i18n.tf
 import com.cortinazone.app.ui.theme.LiveRed
@@ -155,7 +157,10 @@ private fun FavTitle(title: String) {
 
 @Composable
 private fun RemoveFavoriteButton(onClick: () -> Unit) {
-    IconButton(onClick = onClick, modifier = Modifier.padding(2.dp)) {
+    IconButton(
+        onClick = onClick,
+        modifier = Modifier.padding(2.dp).tvFocusBorder(shape = RoundedCornerShape(50)),
+    ) {
         Icon(Icons.Default.Favorite, contentDescription = t("Retirer des favoris"), tint = LiveRed)
     }
 }

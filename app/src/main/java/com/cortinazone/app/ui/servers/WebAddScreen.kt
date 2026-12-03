@@ -29,6 +29,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.cortinazone.app.CortinaApp
+import com.cortinazone.app.ui.components.tvFocusBorder
 import com.cortinazone.app.ui.i18n.t
 import com.cortinazone.app.ui.theme.AccentOrange
 import com.cortinazone.app.ui.theme.NightBlue
@@ -74,7 +75,7 @@ fun WebAddScreen(
             .padding(horizontal = 22.dp, vertical = 12.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = onBack) { Text(t("← Retour")) }
+            TextButton(onClick = onBack, modifier = Modifier.tvFocusBorder()) { Text(t("← Retour")) }
             Spacer(Modifier.width(8.dp))
             Column(Modifier.weight(1f)) {
                 Text(
@@ -143,11 +144,11 @@ fun WebAddScreen(
         ) {
             OutlinedButton(
                 onClick = onScanProvider,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f).tvFocusBorder(),
             ) { Text(t("Scanner un QR de fournisseur")) }
             TextButton(
                 onClick = onManual,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f).tvFocusBorder(),
             ) { Text(t("Saisir manuellement")) }
         }
     }
@@ -196,7 +197,7 @@ private fun PortalInfo(
                 color = TextSoft,
                 fontSize = 13.sp,
             )
-            Button(onClick = onRetry) { Text(t("Réessayer")) }
+            Button(onClick = onRetry, modifier = Modifier.tvFocusBorder()) { Text(t("Réessayer")) }
             Text(
                 t("Vous pouvez aussi utiliser « Saisir manuellement »."),
                 color = TextSoft,
@@ -231,7 +232,7 @@ private fun PortalInfo(
             SelectionContainer {
                 Text(info.url, color = TextSoft, fontSize = 12.sp)
             }
-            OutlinedButton(onClick = onCopy) { Text(t("Copier le lien")) }
+            OutlinedButton(onClick = onCopy, modifier = Modifier.tvFocusBorder()) { Text(t("Copier le lien")) }
 
             Text(
                 t("1. Scannez le QR avec un téléphone, une tablette ou une TV Android.\n2. Choisissez Xtream, Stalker ou M3U et saisissez vos identifiants.\n3. Validez : le serveur apparaît ici et devient actif."),

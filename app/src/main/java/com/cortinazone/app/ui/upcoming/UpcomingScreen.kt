@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.sp
 import com.cortinazone.app.domain.model.Channel
 import com.cortinazone.app.domain.model.EpgEntry
 import com.cortinazone.app.ui.catalog.CatalogUiState
+import com.cortinazone.app.ui.components.tvFocusBorder
 import com.cortinazone.app.ui.i18n.t
 import com.cortinazone.app.ui.theme.AccentOrange
 import com.cortinazone.app.ui.theme.LiveRed
@@ -116,6 +117,7 @@ private fun ProgrammeRow(entry: EpgEntry, highlighted: Boolean, onClick: () -> U
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
             .background(if (highlighted) AccentOrange.copy(alpha = 0.14f) else Surface1.copy(alpha = 0.55f))
+            .tvFocusBorder(shape = RoundedCornerShape(10.dp))
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,

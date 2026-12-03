@@ -38,6 +38,7 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.ui.PlayerView
 import com.cortinazone.app.domain.model.StreamRequest
+import com.cortinazone.app.ui.components.tvFocusBorder
 import com.cortinazone.app.ui.i18n.t
 import com.cortinazone.app.ui.i18n.tf
 import com.cortinazone.app.ui.theme.AccentOrange
@@ -71,8 +72,8 @@ fun PlayerScreen(
                 ) {
                     Text(s.message, color = Color.White, fontSize = 18.sp)
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Button(onClick = vm::load) { Text(t("Réessayer")) }
-                        OutlinedButton(onClick = onBack) { Text(t("Retour"), color = TextSoft) }
+                        Button(onClick = vm::load, modifier = Modifier.tvFocusBorder()) { Text(t("Réessayer")) }
+                        OutlinedButton(onClick = onBack, modifier = Modifier.tvFocusBorder()) { Text(t("Retour"), color = TextSoft) }
                     }
                 }
         }

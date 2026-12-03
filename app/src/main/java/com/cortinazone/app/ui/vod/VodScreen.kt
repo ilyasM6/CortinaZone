@@ -48,6 +48,7 @@ import com.cortinazone.app.domain.model.VodItem
 import com.cortinazone.app.ui.catalog.CatalogUiState
 import com.cortinazone.app.ui.catalog.EpisodesState
 import com.cortinazone.app.ui.components.TileCard
+import com.cortinazone.app.ui.components.tvFocusBorder
 import com.cortinazone.app.ui.i18n.t
 import com.cortinazone.app.ui.i18n.tf
 import com.cortinazone.app.ui.theme.AccentOrange
@@ -89,8 +90,18 @@ fun VodScreen(
             containerColor = NightBlue,
             contentColor = AccentOrange,
         ) {
-            Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text(t("Películas")) })
-            Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text(t("Series")) })
+            Tab(
+                selected = tab == 0,
+                onClick = { tab = 0 },
+                modifier = Modifier.tvFocusBorder(),
+                text = { Text(t("Películas")) },
+            )
+            Tab(
+                selected = tab == 1,
+                onClick = { tab = 1 },
+                modifier = Modifier.tvFocusBorder(),
+                text = { Text(t("Series")) },
+            )
         }
 
         Box(Modifier.weight(1f).fillMaxWidth()) {
@@ -177,6 +188,7 @@ private fun CategoryStrip(
                 modifier = Modifier
                     .clip(RoundedCornerShape(18.dp))
                     .background(if (selected) AccentOrange else Surface1)
+                    .tvFocusBorder(shape = RoundedCornerShape(18.dp))
                     .clickable { onSelect(cat.id) }
                     .padding(horizontal = 14.dp, vertical = 8.dp),
             )
@@ -240,6 +252,7 @@ private fun EpisodesList(episodes: EpisodesState, onPlayEpisode: (Episode) -> Un
                 Row(
                     Modifier
                         .fillMaxWidth()
+                        .tvFocusBorder()
                         .clickable { onPlayEpisode(ep) }
                         .padding(vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,

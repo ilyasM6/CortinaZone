@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.sp
 import com.cortinazone.app.BuildConfig
 import com.cortinazone.app.domain.model.type
 import com.cortinazone.app.ui.catalog.CatalogUiState
+import com.cortinazone.app.ui.components.tvFocusBorder
 import com.cortinazone.app.ui.i18n.I18n
 import com.cortinazone.app.ui.i18n.Lang
 import com.cortinazone.app.ui.i18n.t
@@ -76,8 +77,8 @@ fun SettingsScreen(
             }
             Spacer(Modifier.height(12.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Button(onClick = onOpenServers) { Text(t("Gérer les serveurs")) }
-                OutlinedButton(onClick = onRefresh) { Text(t("Actualiser")) }
+                Button(onClick = onOpenServers, modifier = Modifier.tvFocusBorder()) { Text(t("Gérer les serveurs")) }
+                OutlinedButton(onClick = onRefresh, modifier = Modifier.tvFocusBorder()) { Text(t("Actualiser")) }
             }
         }
 
@@ -137,7 +138,7 @@ fun SettingsScreen(
             Spacer(Modifier.height(14.dp))
             OutlinedButton(
                 onClick = onRequestExit,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().tvFocusBorder(),
             ) {
                 Text(t("Quitter l'application"), color = Color(0xFFFF8A8A))
             }
@@ -180,6 +181,7 @@ private fun LanguageChips() {
                 modifier = Modifier
                     .clip(RoundedCornerShape(18.dp))
                     .background(if (on) AccentOrange else Surface1)
+                    .tvFocusBorder(shape = RoundedCornerShape(18.dp))
                     .clickable { I18n.set(context, lang) }
                     .padding(horizontal = 16.dp, vertical = 9.dp),
             )

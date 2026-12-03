@@ -34,6 +34,7 @@ import com.cortinazone.app.domain.model.Channel
 import com.cortinazone.app.ui.catalog.CatalogUiState
 import com.cortinazone.app.ui.components.MatchHero
 import com.cortinazone.app.ui.components.TileCard
+import com.cortinazone.app.ui.components.tvFocusBorder
 import com.cortinazone.app.ui.i18n.t
 import com.cortinazone.app.ui.theme.AccentOrange
 import com.cortinazone.app.ui.theme.Surface1
@@ -253,6 +254,7 @@ private fun BouquetChip(name: String, count: Int, onClick: () -> Unit) {
         Modifier
             .clip(RoundedCornerShape(20.dp))
             .background(Surface1)
+            .tvFocusBorder(shape = RoundedCornerShape(20.dp))
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -274,7 +276,7 @@ private fun SectionHeader(title: String, actionLabel: String?, onAction: (() -> 
         Text(title, color = Color.White, fontSize = 19.sp, fontWeight = FontWeight.SemiBold)
         Spacer(Modifier.weight(1f))
         if (actionLabel != null && onAction != null) {
-            TextButton(onClick = onAction) {
+            TextButton(onClick = onAction, modifier = Modifier.tvFocusBorder()) {
                 Text(actionLabel, color = AccentOrange, fontSize = 13.sp)
             }
         }

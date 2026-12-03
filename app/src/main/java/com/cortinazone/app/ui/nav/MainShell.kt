@@ -2,6 +2,7 @@ package com.cortinazone.app.ui.nav
 
 import androidx.compose.foundation.background
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -37,6 +38,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -50,6 +52,7 @@ import com.cortinazone.app.domain.model.Episode
 import com.cortinazone.app.domain.model.SeriesItem
 import com.cortinazone.app.domain.model.VodItem
 import com.cortinazone.app.ui.catalog.CatalogViewModel
+import com.cortinazone.app.ui.components.tvFocusBorder
 import com.cortinazone.app.ui.favorites.FavoritesScreen
 import com.cortinazone.app.ui.home.InicioScreen
 import com.cortinazone.app.ui.i18n.t
@@ -192,12 +195,13 @@ fun MainShell(
                         showExitDialog = false
                         context.exitApplication()
                     },
+                    modifier = Modifier.tvFocusBorder(),
                 ) {
                     Text(t("Quitter"), color = Color(0xFFFF8A8A))
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showExitDialog = false }) {
+                TextButton(onClick = { showExitDialog = false }, modifier = Modifier.tvFocusBorder()) {
                     Text(t("Annuler"))
                 }
             },
@@ -234,11 +238,19 @@ private fun NavigationRailMenu(
             }
         }
         Spacer(Modifier.height(8.dp))
+        var exitFocused by remember { mutableStateOf(false) }
+        val exitColor = Color(0xFFFF8A8A)
         Row(
             Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(10.dp))
-                .background(Color(0x22FF5A5A))
+                .background(if (exitFocused) exitColor.copy(alpha = 0.30f) else Color(0x22FF5A5A))
+                .border(
+                    width = if (exitFocused) 2.dp else 0.dp,
+                    color = exitColor,
+                    shape = RoundedCornerShape(10.dp),
+                )
+                .onFocusChanged { exitFocused = it.isFocused }
                 .clickable(onClick = onExit)
                 .padding(horizontal = 12.dp, vertical = 11.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -246,12 +258,12 @@ private fun NavigationRailMenu(
             Icon(
                 Icons.AutoMirrored.Filled.ExitToApp,
                 contentDescription = t("Exit"),
-                tint = Color(0xFFFF8A8A),
+                tint = exitColor,
             )
             Spacer(Modifier.width(12.dp))
             Text(
                 t("Exit"),
-                color = Color(0xFFFF8A8A),
+                color = exitColor,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -268,12 +280,26 @@ private fun NavigationRailMenu(
 
 @Composable
 private fun RailItem(dest: AppDestination, selected: Boolean, onClick: () -> Unit) {
-    val tint = if (selected) AccentOrange else TextSoft
+    var focused by remember { mutableStateOf(false) }
+    val active = selected || focused
+    val tint = if (active) AccentOrange else TextSoft
     Row(
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
-            .background(if (selected) AccentOrange.copy(alpha = 0.16f) else Color.Transparent)
+            .background(
+                when {
+                    focused -> AccentOrange.copy(alpha = 0.30f)
+                    selected -> AccentOrange.copy(alpha = 0.16f)
+                    else -> Color.Transparent
+                },
+            )
+            .border(
+                width = if (focused) 2.dp else 0.dp,
+                color = AccentOrange,
+                shape = RoundedCornerShape(10.dp),
+            )
+            .onFocusChanged { focused = it.isFocused }
             .clickable(onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 11.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -282,9 +308,9 @@ private fun RailItem(dest: AppDestination, selected: Boolean, onClick: () -> Uni
         Spacer(Modifier.width(12.dp))
         Text(
             dest.label(),
-            color = if (selected) AccentOrange else Color.White,
+            color = if (active) AccentOrange else Color.White,
             fontSize = 14.sp,
-            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+            fontWeight = if (active) FontWeight.Bold else FontWeight.Normal,
             maxLines = 2,
         )
     }

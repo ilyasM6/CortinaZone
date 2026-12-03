@@ -151,7 +151,7 @@ fun MatchHero(hero: HeroContent, onPlay: () -> Unit, modifier: Modifier = Modifi
                 Text("${formatTime(it.startMillis)} – ${formatTime(it.endMillis)}", color = TextSoft, fontSize = 13.sp)
             }
             Spacer(Modifier.height(2.dp))
-            Button(onClick = onPlay) { Text(t("▶  Regarder")) }
+            Button(onClick = onPlay, modifier = Modifier.tvFocusBorder()) { Text(t("▶  Regarder")) }
         }
     }
 }
@@ -159,7 +159,13 @@ fun MatchHero(hero: HeroContent, onPlay: () -> Unit, modifier: Modifier = Modifi
 /** Carte compacte représentant un match (écran Deporte en directo). */
 @Composable
 fun MatchPosterCard(event: SportEvent, onPlay: () -> Unit, modifier: Modifier = Modifier) {
-    Column(modifier.clip(RoundedCornerShape(14.dp)).background(Surface1).clickable(onClick = onPlay)) {
+    Column(
+        modifier
+            .clip(RoundedCornerShape(14.dp))
+            .background(Surface1)
+            .tvFocusBorder(shape = RoundedCornerShape(14.dp))
+            .clickable(onClick = onPlay),
+    ) {
         Box(Modifier.fillMaxWidth().height(150.dp)) {
             PitchBackground(Modifier.fillMaxSize())
             Box(

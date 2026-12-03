@@ -32,6 +32,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.cortinazone.app.update.UpdateInfo
 import com.cortinazone.app.update.UpdateUiState
+import com.cortinazone.app.ui.components.tvFocusBorder
 import com.cortinazone.app.ui.i18n.t
 import com.cortinazone.app.ui.i18n.tf
 import com.cortinazone.app.ui.theme.AccentOrange
@@ -86,7 +87,7 @@ fun UpdateDialog(
                         Spacer(Modifier.height(16.dp))
                         Button(
                             onClick = onInstall,
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier.fillMaxWidth().tvFocusBorder(),
                         ) { Text(t("Installer la mise à jour")) }
                         Spacer(Modifier.height(6.dp))
                         if (info.mandatory) {
@@ -100,8 +101,8 @@ fun UpdateDialog(
                                 Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                             ) {
-                                TextButton(onClick = onLater) { Text(t("Plus tard (24 h)")) }
-                                TextButton(onClick = onIgnore) { Text(t("Ignorer cette version")) }
+                                TextButton(onClick = onLater, modifier = Modifier.tvFocusBorder()) { Text(t("Plus tard (24 h)")) }
+                                TextButton(onClick = onIgnore, modifier = Modifier.tvFocusBorder()) { Text(t("Ignorer cette version")) }
                             }
                         }
                     }
@@ -156,10 +157,10 @@ fun UpdateDialog(
                         Spacer(Modifier.height(16.dp))
                         Button(
                             onClick = onInstallNow,
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier.fillMaxWidth().tvFocusBorder(),
                         ) { Text(t("Installer maintenant")) }
                         Spacer(Modifier.height(4.dp))
-                        TextButton(onClick = onLater, modifier = Modifier.fillMaxWidth()) {
+                        TextButton(onClick = onLater, modifier = Modifier.fillMaxWidth().tvFocusBorder()) {
                             Text(t("Plus tard (24 h)"))
                         }
                     }
@@ -176,10 +177,10 @@ fun UpdateDialog(
                             Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
-                            Button(onClick = onRetry, modifier = Modifier.weight(1f)) {
+                            Button(onClick = onRetry, modifier = Modifier.weight(1f).tvFocusBorder()) {
                                 Text(t("Réessayer"))
                             }
-                            OutlinedButton(onClick = onLater, modifier = Modifier.weight(1f)) {
+                            OutlinedButton(onClick = onLater, modifier = Modifier.weight(1f).tvFocusBorder()) {
                                 Text(t("Plus tard (24 h)"))
                             }
                         }
