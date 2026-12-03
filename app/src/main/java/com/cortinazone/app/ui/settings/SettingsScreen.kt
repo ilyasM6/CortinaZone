@@ -27,6 +27,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.cortinazone.app.BuildConfig
 import com.cortinazone.app.domain.model.type
 import com.cortinazone.app.ui.catalog.CatalogUiState
 import com.cortinazone.app.ui.i18n.I18n
@@ -123,7 +124,7 @@ fun SettingsScreen(
         ) {
             Text(t("Application"), color = AccentOrange, fontSize = 12.sp, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(8.dp))
-            Text("CortinaZone 0.5.3", color = Color.White, fontSize = 15.sp)
+            Text("CortinaZone ${BuildConfig.VERSION_NAME}", color = Color.White, fontSize = 15.sp)
             Text(t("Lecteur IPTV · Xtream, Stalker, M3U"), color = TextSoft, fontSize = 12.sp)
             if (state.demo) {
                 Spacer(Modifier.height(8.dp))

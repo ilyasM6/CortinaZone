@@ -44,6 +44,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.cortinazone.app.BuildConfig
 import com.cortinazone.app.domain.model.Channel
 import com.cortinazone.app.domain.model.Episode
 import com.cortinazone.app.domain.model.SeriesItem
@@ -257,7 +258,7 @@ private fun NavigationRailMenu(
         }
         Spacer(Modifier.height(8.dp))
         Text(
-            "v0.5.3",
+            "v${BuildConfig.VERSION_NAME}",
             color = TextSoft.copy(alpha = 0.6f),
             fontSize = 11.sp,
             modifier = Modifier.padding(start = 8.dp),
