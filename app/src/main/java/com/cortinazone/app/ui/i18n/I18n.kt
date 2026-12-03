@@ -47,7 +47,7 @@ object I18n {
 /** Traduit un texte source (français) dans la langue courante. */
 fun t(fr: String): String {
     val table = when (I18n.lang.value) {
-        Lang.FR -> return fr
+        Lang.FR -> FR
         Lang.EN -> EN
         Lang.ES -> ES
         Lang.AR -> AR

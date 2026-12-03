@@ -13,8 +13,8 @@ android {
         applicationId = "com.cortinazone.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 12
-        versionName = "0.5.3"
+        versionCode = 13
+        versionName = "0.5.4"
     }
 
     buildTypes {

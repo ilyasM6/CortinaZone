@@ -5,6 +5,30 @@ package com.cortinazone.app.ui.i18n
  * Les jetons %s / %d sont remplacés par tf(...).
  */
 
+/**
+ * Traductions françaises propres. La clé reste le texte source français ; on
+ * écrase ici les libellés qui étaient en espagnol côté source (ex. "Ajustes",
+ * "En directo ahora") pour que le mode FR soit correctement francophone.
+ */
+internal val FR: Map<String, String> = mapOf(
+    "Inicio" to "Accueil",
+    "Deporte en directo" to "Sport en direct",
+    "Televisión" to "Télévision",
+    "Próximamente" to "Bientôt",
+    "A la carte" to "A la carte",
+    "Favoris" to "Favoris",
+    "Ajustes" to "Réglages",
+    "Deporte" to "Sports",
+    "Próx." to "Bientôt",
+    "Exit" to "Quitter",
+    "En directo ahora" to "En direct maintenant",
+    "En directo" to "En direct",
+    "Películas" to "Films",
+    "Series" to "Séries",
+    "Mode démonstration : ajoutez un serveur dans Ajustes pour afficher vos chaînes." to
+        "Mode démonstration : ajoutez un serveur dans les réglages pour afficher vos chaînes.",
+)
+
 internal val EN: Map<String, String> = mapOf(
     // Navigation
     "Inicio" to "Home",
@@ -33,7 +57,7 @@ internal val EN: Map<String, String> = mapOf(
     "Catalogue" to "Catalog",
     "Bouquets" to "Bouquets",
     "Chaînes" to "Channels",
-    "Películas" to "Movies",
+    "Películas" to "Films",
     "Series" to "Series",
     "Événements sportifs" to "Sports events",
     "Application" to "Application",
