@@ -1,7 +1,7 @@
 {
-    "versionCode":  13,
-    "versionName":  "0.5.4",
+    "versionCode":  14,
+    "versionName":  "0.5.5",
     "apkUrl":  "https://github.com/ilyasM6/CortinaZone/releases/latest/download/CortinaZone.apk",
-    "changelog":  "• Correction des traductions françaises (menus, sport, télévision, favoris, VOD, à venir)\n• Ajout des traductions Français, English, Español, العربية\n• Sélecteur de langue dans Ajustes (interface en arabe de droite à gauche)\n• Menus et écrans traduits, mises à jour et erreurs incluses",
+    "changelog":  "• Correction de l\u0027affichage de la version (fournie dynamiquement depuis le build)\n• Correction des traductions françaises (menus, sport, télévision, favoris, VOD, à venir)\n• Ajout des traductions Français, English, Español, العربية\n• Sélecteur de langue dans Ajustes (interface en arabe de droite à gauche)\n• Menus et écrans traduits, mises à jour et erreurs incluses",
     "mandatory":  false
 }
