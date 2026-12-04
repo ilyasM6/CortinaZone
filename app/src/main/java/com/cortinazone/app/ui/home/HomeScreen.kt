@@ -1,15 +1,18 @@
 package com.cortinazone.app.ui.home
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -25,10 +28,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.cortinazone.app.R
 import com.cortinazone.app.domain.model.Category
 import com.cortinazone.app.domain.model.Channel
 import com.cortinazone.app.domain.model.SeriesItem
@@ -189,28 +197,41 @@ fun InicioScreen(
 
 @Composable
 private fun HomeHeader(serverName: String?, demo: Boolean) {
-    Row(
-        Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 14.dp, bottom = 2.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f)) {
-            Text(t("Inicio"), color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Bold)
-            Text(
-                serverName ?: t("Mode démonstration"),
-                color = TextSoft,
-                fontSize = 12.sp,
-            )
-        }
-        if (demo) {
-            Text(
-                t("DÉMO"),
-                color = AccentOrange,
-                fontSize = 11.sp,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier
-                    .clip(RoundedCornerShape(6.dp))
-                    .background(Surface1)
-                    .padding(horizontal = 8.dp, vertical = 4.dp),
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        // Signature discrète en haut à droite, plus petite sur téléphone.
+        val signatureHeight = if (maxWidth < 600.dp) 20.dp else 26.dp
+
+        Row(
+            Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 14.dp, bottom = 2.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(t("Inicio"), color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+                Text(
+                    serverName ?: t("Mode démonstration"),
+                    color = TextSoft,
+                    fontSize = 12.sp,
+                )
+            }
+            if (demo) {
+                Text(
+                    t("DÉMO"),
+                    color = AccentOrange,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(6.dp))
+                        .background(Surface1)
+                        .padding(horizontal = 8.dp, vertical = 4.dp),
+                )
+            }
+            Spacer(Modifier.width(12.dp))
+            Image(
+                bitmap = ImageBitmap.imageResource(R.drawable.signature_menu),
+                contentDescription = "Signature Said M.S",
+                contentScale = ContentScale.Fit,
+                filterQuality = FilterQuality.None,
+                modifier = Modifier.height(signatureHeight),
             )
         }
     }
