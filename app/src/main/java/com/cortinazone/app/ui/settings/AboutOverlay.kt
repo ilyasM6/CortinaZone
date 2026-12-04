@@ -1,5 +1,6 @@
 package com.cortinazone.app.ui.settings
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -7,6 +8,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -75,6 +78,9 @@ fun AboutOverlay(
         runCatching { backFocus.requestFocus() }
     }
 
+    // Touche Retour de la télécommande : ferme l'écran À propos.
+    BackHandler(enabled = true) { onClose() }
+
     Box(
         modifier
             .fillMaxSize()
@@ -101,26 +107,6 @@ fun AboutOverlay(
                     Brush.radialGradient(listOf(Color(0x222E6EB4), Color.Transparent)),
                 ),
         )
-
-        // Retour.
-        Row(
-            Modifier
-                .padding(start = 28.dp, top = 16.dp)
-                .clip(RoundedCornerShape(10.dp))
-                .focusRequester(backFocus)
-                .tvFocusBorder(shape = RoundedCornerShape(10.dp))
-                .clickable(onClick = onClose)
-                .padding(horizontal = 12.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(
-                Icons.AutoMirrored.Filled.ArrowBack,
-                contentDescription = t("Retour"),
-                tint = Color.White,
-            )
-            Spacer(Modifier.width(8.dp))
-            Text(t("Retour"), color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-        }
 
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val compact = maxWidth < 720.dp
@@ -192,15 +178,6 @@ fun AboutOverlay(
                                 fontWeight = FontWeight.ExtraBold,
                             )
                         }
-                        if (!compact) {
-                            Spacer(Modifier.height(6.dp))
-                            Text(
-                                "CODE ${BuildConfig.VERSION_CODE}",
-                                color = TextSoft,
-                                fontSize = 10.sp,
-                                letterSpacing = 1.5.sp,
-                            )
-                        }
                     }
                 }
 
@@ -212,7 +189,7 @@ fun AboutOverlay(
                             "vos films et vos séries depuis un serveur Xtream, un portail Stalker ou une liste M3U. " +
                             "Retrouvez le sport en direct, le guide des programmes, vos favoris et les fiches " +
                             "détaillées avant lecture, avec une interface pensée pour la télécommande et disponible " +
-                            "en français, anglais, espagnol et arabe.",
+                            "en français, anglais, espagnol, allemand et arabe.",
                     ),
                     color = Color(0xFFE6EBF5),
                     fontSize = if (compact) 14.sp else 16.sp,
@@ -310,6 +287,28 @@ fun AboutOverlay(
                 Spacer(Modifier.height(10.dp))
             }
         }
+
+        // Retour : placé APRÈS le contenu défilant pour recevoir les clics
+        // (sinon la colonne scrollable le recouvre et absorbe le clic).
+        Row(
+            Modifier
+                .align(Alignment.TopStart)
+                .padding(start = 28.dp, top = 16.dp)
+                .clip(RoundedCornerShape(10.dp))
+                .focusRequester(backFocus)
+                .tvFocusBorder(shape = RoundedCornerShape(10.dp))
+                .clickable(onClick = onClose)
+                .padding(horizontal = 12.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = t("Retour"),
+                tint = Color.White,
+            )
+            Spacer(Modifier.width(8.dp))
+            Text(t("Retour"), color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+        }
     }
 }
 
@@ -392,10 +391,11 @@ private fun Pillar(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun LanguageBadges() {
-    Row(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-        listOf("Français", "English", "Español", "العربية").forEach { label ->
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(7.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+        listOf("Français", "English", "Español", "Deutsch", "العربية").forEach { label ->
             Text(
                 label,
                 color = Color.White,

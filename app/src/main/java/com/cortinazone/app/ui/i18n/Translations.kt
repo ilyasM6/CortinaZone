@@ -125,8 +125,8 @@ internal val EN: Map<String, String> = mapOf(
     // About
     "À propos de CortinaZone" to "About CortinaZone",
     "Tout votre contenu IPTV, sur un seul écran." to "All your IPTV content on one screen.",
-    "CortinaZone est un lecteur IPTV complet pour Android : regardez vos chaînes en direct, vos films et vos séries depuis un serveur Xtream, un portail Stalker ou une liste M3U. Retrouvez le sport en direct, le guide des programmes, vos favoris et les fiches détaillées avant lecture, avec une interface pensée pour la télécommande et disponible en français, anglais, espagnol et arabe." to
-        "CortinaZone is a complete IPTV player for Android: watch live channels, movies and series from an Xtream server, a Stalker portal or an M3U list. Enjoy live sports, the TV guide, your favorites and detailed pages before playback, with an interface designed for the remote control and available in French, English, Spanish and Arabic.",
+    "CortinaZone est un lecteur IPTV complet pour Android : regardez vos chaînes en direct, vos films et vos séries depuis un serveur Xtream, un portail Stalker ou une liste M3U. Retrouvez le sport en direct, le guide des programmes, vos favoris et les fiches détaillées avant lecture, avec une interface pensée pour la télécommande et disponible en français, anglais, espagnol, allemand et arabe." to
+        "CortinaZone is a complete IPTV player for Android: watch live channels, movies and series from an Xtream server, a Stalker portal or an M3U list. Enjoy live sports, the TV guide, your favorites and detailed pages before playback, with an interface designed for the remote control and available in French, English, Spanish, Arabic and German.",
     "FONCTIONNALITÉS" to "FEATURES",
     "Vos bouquets et chaînes en direct" to "Your bouquets and live channels",
     "Films & Séries" to "Movies & Series",
@@ -371,8 +371,8 @@ internal val ES: Map<String, String> = mapOf(
     // Acerca de
     "À propos de CortinaZone" to "Acerca de CortinaZone",
     "Tout votre contenu IPTV, sur un seul écran." to "Todo tu contenido IPTV en una sola pantalla.",
-    "CortinaZone est un lecteur IPTV complet pour Android : regardez vos chaînes en direct, vos films et vos séries depuis un serveur Xtream, un portail Stalker ou une liste M3U. Retrouvez le sport en direct, le guide des programmes, vos favoris et les fiches détaillées avant lecture, avec une interface pensée pour la télécommande et disponible en français, anglais, espagnol et arabe." to
-        "CortinaZone es un reproductor IPTV completo para Android: mira canales en directo, películas y series desde un servidor Xtream, un portal Stalker o una lista M3U. Disfruta del deporte en directo, la guía de programas, tus favoritos y fichas detalladas antes de la reproducción, con una interfaz pensada para el mando y disponible en francés, inglés, español y árabe.",
+    "CortinaZone est un lecteur IPTV complet pour Android : regardez vos chaînes en direct, vos films et vos séries depuis un serveur Xtream, un portail Stalker ou une liste M3U. Retrouvez le sport en direct, le guide des programmes, vos favoris et les fiches détaillées avant lecture, avec une interface pensée pour la télécommande et disponible en français, anglais, espagnol, allemand et arabe." to
+        "CortinaZone es un reproductor IPTV completo para Android: mira canales en directo, películas y series desde un servidor Xtream, un portal Stalker o una lista M3U. Disfruta del deporte en directo, la guía de programas, tus favoritos y fichas detalladas antes de la reproducción, con una interfaz pensada para el mando y disponible en francés, inglés, español, árabe y alemán.",
     "FONCTIONNALITÉS" to "FUNCIONES",
     "Vos bouquets et chaînes en direct" to "Tus paquetes y canales en directo",
     "Films & Séries" to "Películas y series",
@@ -608,8 +608,8 @@ internal val AR: Map<String, String> = mapOf(
     // حول التطبيق
     "À propos de CortinaZone" to "حول CortinaZone",
     "Tout votre contenu IPTV, sur un seul écran." to "كل محتوى IPTV الخاص بك على شاشة واحدة.",
-    "CortinaZone est un lecteur IPTV complet pour Android : regardez vos chaînes en direct, vos films et vos séries depuis un serveur Xtream, un portail Stalker ou une liste M3U. Retrouvez le sport en direct, le guide des programmes, vos favoris et les fiches détaillées avant lecture, avec une interface pensée pour la télécommande et disponible en français, anglais, espagnol et arabe." to
-        "CortinaZone مشغل IPTV كامل لأندرويد: شاهد القنوات المباشرة والأفلام والمسلسلات من خادم Xtream أو بوابة Stalker أو قائمة M3U. استمتع بالرياضة المباشرة ودليل البرامج ومفضلتك وبطاقات مفصلة قبل التشغيل، بواجهة مصممة لجهاز التحكم وعن بعد ومتوفرة بالفرنسية والإنجليزية والإسبانية والعربية.",
+    "CortinaZone est un lecteur IPTV complet pour Android : regardez vos chaînes en direct, vos films et vos séries depuis un serveur Xtream, un portail Stalker ou une liste M3U. Retrouvez le sport en direct, le guide des programmes, vos favoris et les fiches détaillées avant lecture, avec une interface pensée pour la télécommande et disponible en français, anglais, espagnol, allemand et arabe." to
+        "CortinaZone مشغل IPTV كامل لأندرويد: شاهد القنوات المباشرة والأفلام والمسلسلات من خادم Xtream أو بوابة Stalker أو قائمة M3U. استمتع بالرياضة المباشرة ودليل البرامج ومفضلتك وبطاقات مفصلة قبل التشغيل، بواجهة مصممة لجهاز التحكم وعن بعد ومتوفرة بالفرنسية والإنجليزية والإسبانية والعربية والألمانية.",
     "FONCTIONNALITÉS" to "الميزات",
     "Vos bouquets et chaînes en direct" to "باقاتك وقنواتك المباشرة",
     "Films & Séries" to "أفلام ومسلسلات",
@@ -755,4 +755,258 @@ internal val AR: Map<String, String> = mapOf(
     "Fichier corrompu (contrôle SHA-256 échoué)." to "ملف تالف (فشل التحقق من SHA-256).",
     "Le fichier publié ne correspond pas à la version annoncée (APK : %s, attendu : %s). Vérifiez l'APK sur GitHub, puis réessayez." to
         "الملف المنشور لا يطابق الإصدار المعلن (APK: %s، المتوقع: %s). تحقق من APK على GitHub ثم أعد المحاولة.",
+)
+
+internal val DE: Map<String, String> = mapOf(
+    // Navigation
+    "Inicio" to "Start",
+    "Deporte en directo" to "Live-Sport",
+    "Televisión" to "Fernsehen",
+    "Próximamente" to "Demnächst",
+    "A la carte" to "Auf Abruf",
+    "Favoris" to "Favoriten",
+    "Ajustes" to "Einstellungen",
+    "Deporte" to "Sport",
+    "Próx." to "Bald",
+    "Exit" to "Beenden",
+
+    // MainShell
+    "Quitter CortinaZone ?" to "CortinaZone beenden?",
+    "L'application va se fermer." to "Die App wird geschlossen.",
+    "Quitter" to "Beenden",
+    "Annuler" to "Abbrechen",
+
+    // Einstellungen
+    "Serveur, catalogue et application" to "Server, Katalog und App",
+    "Serveur actif" to "Aktiver Server",
+    "Aucun serveur — mode démonstration" to "Kein Server — Demo-Modus",
+    "Gérer les serveurs" to "Server verwalten",
+    "Actualiser" to "Aktualisieren",
+    "Catalogue" to "Katalog",
+    "Bouquets" to "Pakete",
+    "Chaînes" to "Sender",
+    "Películas" to "Filme",
+    "Series" to "Serien",
+    "Événements sportifs" to "Sportereignisse",
+    "Application" to "App",
+    "Lecteur IPTV · Xtream, Stalker, M3U" to "IPTV-Player · Xtream, Stalker, M3U",
+    "Mode démonstration : ajoutez un serveur dans Ajustes pour afficher vos chaînes." to
+        "Demo-Modus: Fügen Sie in den Einstellungen einen Server hinzu, um Ihre Sender anzuzeigen.",
+    "Quitter l'application" to "App beenden",
+    "Langue" to "Sprache",
+    "Langue de l'application" to "App-Sprache",
+
+    // Start
+    "Aucun programme en direct pour le moment." to "Derzeit keine Live-Sendung.",
+    "En directo ahora" to "Jetzt live",
+    "Tout voir" to "Alle ansehen",
+    "Mode démonstration" to "Demo-Modus",
+    "DÉMO" to "DEMO",
+
+    // Favoriten
+    "%d élément(s) enregistré(s)" to "%d gespeicherte(s) Element(e)",
+    "Aucun favori pour l'instant.\nAppuyez sur ★ dans Televisión ou A la carte." to
+        "Noch keine Favoriten.\nTippen Sie auf ★ in Fernsehen oder Auf Abruf.",
+    "Chaînes en direct" to "Live-Sender",
+    "Retirer des favoris" to "Aus Favoriten entfernen",
+
+    // Sport
+    "Aucun match détecté dans les chaînes." to "Kein Spiel in den Sendern erkannt.",
+    "%d affiche(s) · appuyez pour regarder" to "%d Spiel(e) · zum Ansehen tippen",
+    "Les matchs apparaissent ici dès qu'une chaîne\ncontient « Équipe A vs Équipe B »." to
+        "Spiele erscheinen hier, sobald ein Sender\n„Team A vs Team B“ enthält.",
+
+    // Fernsehen
+    "Toutes les chaînes" to "Alle Sender",
+    "%d chaîne(s)" to "%d Sender",
+    "Aucune chaîne dans ce bouquet." to "Kein Sender in diesem Paket.",
+
+    // Demnächst
+    "Programme TV" to "TV-Programm",
+    "Aucun guide des programmes disponible." to "Kein Programmführer verfügbar.",
+    "En directo" to "Live",
+    "À venir" to "Demnächst",
+
+    // Auf Abruf
+    "Films et séries du catalogue (chargés par catégorie)" to
+        "Filme und Serien aus dem Katalog (nach Kategorie geladen)",
+    "Aucun film dans cette catégorie." to "Kein Film in dieser Kategorie.",
+    "Aucune série dans cette catégorie." to "Keine Serie in dieser Kategorie.",
+
+    // Filmdetail
+    "FILM" to "FILM",
+    "Chargement du résumé…" to "Zusammenfassung wird geladen…",
+    "Résumé indisponible pour ce film." to "Zusammenfassung für diesen Film nicht verfügbar.",
+    "Distribution" to "Besetzung",
+    "Réalisation" to "Regie",
+    "Ajouter aux favoris" to "Zu Favoriten hinzufügen",
+    "Regarder" to "Ansehen",
+
+    // Seriendetail
+    "SÉRIE" to "SERIE",
+    "Chargement des épisodes…" to "Episoden werden geladen…",
+    "Résumé indisponible pour cette série." to "Zusammenfassung für diese Serie nicht verfügbar.",
+    "Saison %d" to "Staffel %d",
+    "%d saison(s)" to "%d Staffel(n)",
+    "%d épisode(s)" to "%d Episode(n)",
+
+    // Über CortinaZone
+    "À propos de CortinaZone" to "Über CortinaZone",
+    "Tout votre contenu IPTV, sur un seul écran." to "Alle Ihre IPTV-Inhalte auf einem Bildschirm.",
+    "CortinaZone est un lecteur IPTV complet pour Android : regardez vos chaînes en direct, vos films et vos séries depuis un serveur Xtream, un portail Stalker ou une liste M3U. Retrouvez le sport en direct, le guide des programmes, vos favoris et les fiches détaillées avant lecture, avec une interface pensée pour la télécommande et disponible en français, anglais, espagnol, allemand et arabe." to
+        "CortinaZone ist ein vollständiger IPTV-Player für Android: Sehen Sie Live-Sender, Filme und Serien von einem Xtream-Server, einem Stalker-Portal oder einer M3U-Liste. Genießen Sie Live-Sport, den Programmführer, Ihre Favoriten und detaillierte Seiten vor der Wiedergabe – mit einer für die Fernbedienung optimierten Oberfläche, verfügbar in Französisch, Englisch, Spanisch, Arabisch und Deutsch.",
+    "FONCTIONNALITÉS" to "FUNKTIONEN",
+    "Vos bouquets et chaînes en direct" to "Ihre Pakete und Live-Sender",
+    "Films & Séries" to "Filme & Serien",
+    "Affiches, résumés, casting et épisodes" to "Poster, Zusammenfassungen, Besetzung und Episoden",
+    "Sport en direct" to "Live-Sport",
+    "Les matchs repérés dans vos chaînes" to "In Ihren Sendern erkannte Spiele",
+    "Vos contenus préférés en un geste" to "Ihre Lieblingsinhalte mit einem Tipp",
+    "Le guide des programmes (EPG)" to "Der Programmführer (EPG)",
+    "Toutes vos sources" to "Alle Ihre Quellen",
+    "Ajoutez votre serveur, choisissez et regardez." to "Server hinzufügen, auswählen und ansehen.",
+    "Rapide" to "Schnell",
+    "Catalogue chargé par catégorie, sans ralentir." to "Katalog nach Kategorie geladen, ohne Verzögerung.",
+    "Prêt pour la TV" to "TV-bereit",
+    "Télécommande, focus coloré et Android TV." to "Fernbedienung, farbiger Fokus und Android TV.",
+    "Conçu pour Android TV, tablette et téléphone · Mises à jour intégrées" to
+        "Für Android TV, Tablet und Smartphone entwickelt · Integrierte Updates",
+    "Fermer" to "Schließen",
+    "Impossible de charger cette catégorie :\n%s" to "Diese Kategorie konnte nicht geladen werden:\n%s",
+    "Erreur : %s" to "Fehler: %s",
+    "Aucun épisode disponible." to "Keine Episode verfügbar.",
+
+    // Player
+    "Réessayer" to "Erneut versuchen",
+    "Retour" to "Zurück",
+    "Le serveur a répondu HTTP %s" to "Der Server antwortete mit HTTP %s",
+    "Lecture impossible (%s)" to "Wiedergabe fehlgeschlagen (%s)",
+
+    // Server
+    "← Retour" to "← Zurück",
+    "Serveurs" to "Server",
+    "▣ Code QR" to "▣ QR-Code",
+    "+ Ajouter" to "+ Hinzufügen",
+    "Aucun serveur. Ajoutez un serveur Xtream, Stalker ou M3U." to
+        "Kein Server. Fügen Sie einen Xtream-, Stalker- oder M3U-Server hinzu.",
+    "+ Ajouter manuellement" to "+ Manuell hinzufügen",
+    "▣ Scanner un code QR" to "▣ QR-Code scannen",
+    "Modifier" to "Bearbeiten",
+    "Supprimer" to "Löschen",
+
+    // Server bearbeiten
+    "Ajouter un serveur" to "Server hinzufügen",
+    "Modifier le serveur" to "Server bearbeiten",
+    "Type : %s" to "Typ: %s",
+    "Nom du serveur" to "Servername",
+    "Hôte (ex: http://exemple.tv:8080)" to "Host (z. B. http://beispiel.tv:8080)",
+    "Nom d'utilisateur" to "Benutzername",
+    "Mot de passe" to "Passwort",
+    "URL du portail (ex: http://portail.tv/c/)" to "Portal-URL (z. B. http://portal.tv/c/)",
+    "Adresse MAC (00:1A:79:XX:XX:XX)" to "MAC-Adresse (00:1A:79:XX:XX:XX)",
+    "URL de la playlist M3U" to "M3U-Playlist-URL",
+    "URL EPG XMLTV (optionnel)" to "XMLTV-EPG-URL (optional)",
+    "Connexion OK" to "Verbindung OK",
+    "Champs incomplets ou invalides" to "Unvollständige oder ungültige Felder",
+    "Test en cours…" to "Test läuft…",
+    " · expire le %s" to " · läuft ab am %s",
+    " · %s entrées" to " · %s Einträge",
+    " · %s connexion(s) max" to " · max. %s Verbindung(en)",
+    "Échec : %s" to "Fehlgeschlagen: %s",
+    "Tester la connexion" to "Verbindung testen",
+    "Enregistrer" to "Speichern",
+
+    // QR-Code
+    "Ajouter par code QR" to "Per QR-Code hinzufügen",
+    "Scannez le QR fourni par votre fournisseur IPTV" to
+        "Scannen Sie den QR-Code Ihres IPTV-Anbieters",
+    "Placez le code QR dans le cadre" to "Legen Sie den QR-Code in den Rahmen",
+    "Aucune caméra détectée sur cet appareil." to "Keine Kamera auf diesem Gerät erkannt.",
+    "Autorisez la caméra pour scanner un code QR." to "Erlauben Sie den Kamerazugriff, um einen QR-Code zu scannen.",
+    "Vous pouvez aussi importer une capture d'écran ou une photo du code." to
+        "Sie können auch einen Screenshot oder ein Foto des Codes importieren.",
+    "Autoriser la caméra" to "Kamera erlauben",
+    "Analyse…" to "Analyse…",
+    "Choisir une image" to "Bild auswählen",
+    "Analyse de l'image…" to "Bild wird analysiert…",
+    "Saisir manuellement" to "Manuell eingeben",
+    "Serveur détecté" to "Server erkannt",
+    "Ajouter" to "Hinzufügen",
+    "Scanner à nouveau" to "Erneut scannen",
+    "Accès caméra refusé. Utilisez « Choisir une image »." to
+        "Kamerazugriff verweigert. Verwenden Sie „Bild auswählen“.",
+    "Code QR illisible." to "QR-Code unlesbar.",
+    "Aucun code QR détecté dans cette image." to "Kein QR-Code in diesem Bild erkannt.",
+    "Image illisible : %s" to "Bild unlesbar: %s",
+    "Caméra indisponible : %s" to "Kamera nicht verfügbar: %s",
+    "Hôte : %s" to "Host: %s",
+    "Utilisateur : %s" to "Benutzer: %s",
+    "Mot de passe : ••••" to "Passwort: ••••",
+    "Portail : %s" to "Portal: %s",
+    "MAC : %s" to "MAC: %s",
+    "Playlist : %s" to "Playlist: %s",
+    "EPG : %s" to "EPG: %s",
+
+    // Webportal
+    "Ajouter des serveurs" to "Server hinzufügen",
+    "Scannez le code avec un téléphone, une tablette ou une TV Android" to
+        "Scannen Sie den Code mit Smartphone, Tablet oder Android TV",
+    "Lien copié" to "Link kopiert",
+    "Scanner un QR de fournisseur" to "Anbieter-QR scannen",
+    "Réseau local indisponible" to "Lokales Netzwerk nicht verfügbar",
+    "Connectez cet appareil au Wi-Fi ou à Ethernet, puis réessayez. Le téléphone qui scanne le code doit être sur le même réseau." to
+        "Verbinden Sie dieses Gerät mit WLAN oder Ethernet und versuchen Sie es erneut. Das Smartphone, das den Code scannt, muss im selben Netzwerk sein.",
+    "Vous pouvez aussi utiliser « Saisir manuellement »." to
+        "Sie können auch „Manuell eingeben“ verwenden.",
+    "Portail actif sur le réseau local" to "Portal im lokalen Netzwerk aktiv",
+    "Scannez ce code QR puis remplissez le formulaire depuis l'autre appareil." to
+        "Scannen Sie diesen QR-Code und füllen Sie das Formular auf dem anderen Gerät aus.",
+    "Copier le lien" to "Link kopieren",
+    "1. Scannez le QR avec un téléphone, une tablette ou une TV Android.\n2. Choisissez Xtream, Stalker ou M3U et saisissez vos identifiants.\n3. Validez : le serveur apparaît ici et devient actif." to
+        "1. Scannen Sie den QR-Code mit Smartphone, Tablet oder Android TV.\n2. Wählen Sie Xtream, Stalker oder M3U und geben Sie Ihre Zugangsdaten ein.\n3. Bestätigen: Der Server erscheint hier und wird aktiv.",
+    "Code QR du portail d'ajout de serveurs" to "QR-Code des Server-Hinzufügen-Portals",
+
+    // Splash
+    "Lecteur IPTV — Xtream · Stalker · M3U" to "IPTV-Player — Xtream · Stalker · M3U",
+
+    // Update
+    "Installer la mise à jour" to "Update installieren",
+    "Cette mise à jour est obligatoire pour continuer." to "Dieses Update ist erforderlich, um fortzufahren.",
+    "Plus tard (24 h)" to "Später (24 h)",
+    "Ignorer cette version" to "Diese Version ignorieren",
+    "Téléchargement de l'APK…" to "APK wird heruntergeladen…",
+    "Connexion au serveur…" to "Verbindung zum Server…",
+    "Ne fermez pas l'application pendant le téléchargement." to
+        "Schließen Sie die App während des Downloads nicht.",
+    "Le fichier est téléchargé et vérifié. Android va afficher sa propre confirmation d'installation." to
+        "Die Datei wurde heruntergeladen und geprüft. Android zeigt seine eigene Installationsbestätigung an.",
+    "Installer maintenant" to "Jetzt installieren",
+    "Mise à jour prête" to "Update bereit",
+    "Mise à jour interrompue" to "Update unterbrochen",
+    "Mise à jour disponible" to "Update verfügbar",
+    "CortinaZone %s · installée : v%s" to "CortinaZone %s · installiert: v%s",
+    "NOUVEAUTÉS" to "NEUIGKEITEN",
+    "Améliorations et corrections diverses." to "Diverse Verbesserungen und Fehlerbehebungen.",
+    "Mo" to "MB",
+    "Ko" to "KB",
+    "Ouvrez les réglages et autorisez l'installation pour CortinaZone." to
+        "Öffnen Sie die Einstellungen und erlauben Sie die Installation für CortinaZone.",
+    "Impossible d'ouvrir l'installateur Android." to "Android-Installer konnte nicht geöffnet werden.",
+    "Autorisez « Installer des applis inconnues » pour CortinaZone, puis réessayez." to
+        "Erlauben Sie „Unbekannte Apps installieren“ für CortinaZone und versuchen Sie es erneut.",
+    "Téléchargement impossible." to "Download fehlgeschlagen.",
+    "nouvelle version" to "neue Version",
+
+    // Live / Wiedergabe
+    "● EN DIRECT" to "● LIVE",
+    "▶  Regarder" to "▶  Ansehen",
+    "● LIVE" to "● LIVE",
+
+    // Update-Fehler
+    "Impossible de remplacer l'ancien fichier téléchargé." to "Die zuvor heruntergeladene Datei konnte nicht ersetzt werden.",
+    "Téléchargement refusé (%s)." to "Download verweigert (%s).",
+    "Réponse vide." to "Leere Antwort.",
+    "Fichier corrompu (contrôle SHA-256 échoué)." to "Beschädigte Datei (SHA-256-Prüfung fehlgeschlagen).",
+    "Le fichier publié ne correspond pas à la version annoncée (APK : %s, attendu : %s). Vérifiez l'APK sur GitHub, puis réessayez." to
+        "Die veröffentlichte Datei entspricht nicht der angekündigten Version (APK: %s, erwartet: %s). Prüfen Sie die APK auf GitHub und versuchen Sie es erneut.",
 )

@@ -12,6 +12,7 @@ enum class Lang(
     FR("fr", "Français", false),
     EN("en", "English", false),
     ES("es", "Español", false),
+    DE("de", "Deutsch", false),
     AR("ar", "العربية", true);
 
     companion object {
@@ -50,6 +51,7 @@ fun t(fr: String): String {
         Lang.FR -> FR
         Lang.EN -> EN
         Lang.ES -> ES
+        Lang.DE -> DE
         Lang.AR -> AR
     }
     return table[fr] ?: fr
