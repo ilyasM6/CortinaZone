@@ -44,6 +44,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.cortinazone.app.BuildConfig
@@ -51,6 +53,7 @@ import com.cortinazone.app.domain.model.Channel
 import com.cortinazone.app.domain.model.Episode
 import com.cortinazone.app.domain.model.SeriesItem
 import com.cortinazone.app.domain.model.VodItem
+import com.cortinazone.app.domain.model.favoriteKey
 import com.cortinazone.app.ui.catalog.CatalogViewModel
 import com.cortinazone.app.ui.components.tvFocusBorder
 import com.cortinazone.app.ui.favorites.FavoritesScreen
@@ -64,6 +67,7 @@ import com.cortinazone.app.ui.theme.Surface1
 import com.cortinazone.app.ui.theme.TextSoft
 import com.cortinazone.app.ui.tv.TvScreen
 import com.cortinazone.app.ui.upcoming.UpcomingScreen
+import com.cortinazone.app.ui.vod.MovieDetailOverlay
 import com.cortinazone.app.ui.vod.VodScreen
 import com.cortinazone.app.util.exitApplication
 
@@ -82,6 +86,7 @@ fun MainShell(
 ) {
     val state by vm.ui.collectAsStateWithLifecycle()
     val episodes by vm.episodes.collectAsStateWithLifecycle()
+    val movieDetail by vm.movieDetail.collectAsStateWithLifecycle()
     var selectedName by rememberSaveable { mutableStateOf(AppDestination.HOME.name) }
     var showExitDialog by remember { mutableStateOf(false) }
     val context = LocalContext.current
@@ -93,12 +98,16 @@ fun MainShell(
     BackHandler(enabled = selected != AppDestination.HOME) {
         selectedName = AppDestination.HOME.name
     }
+    BackHandler(enabled = movieDetail != null) {
+        vm.closeMovie()
+    }
 
     val content: @Composable () -> Unit = {
         when (selected) {
             AppDestination.HOME -> InicioScreen(
                 state = state,
                 onPlayChannel = onPlayChannel,
+                onOpenMovie = vm::openMovie,
                 onOpenTv = { select(AppDestination.TV) },
                 onOpenVod = { select(AppDestination.VOD) },
                 onOpenSports = { select(AppDestination.SPORTS) },
@@ -123,7 +132,7 @@ fun MainShell(
             AppDestination.VOD -> VodScreen(
                 state = state,
                 episodes = episodes,
-                onPlayMovie = onPlayMovie,
+                onPlayMovie = vm::openMovie,
                 onPlayEpisode = onPlaySeriesEpisode,
                 onOpenSeries = vm::openSeries,
                 onCloseSeries = vm::closeSeries,
@@ -136,7 +145,7 @@ fun MainShell(
             AppDestination.FAVORITES -> FavoritesScreen(
                 state = state,
                 onPlayChannel = onPlayChannel,
-                onPlayMovie = onPlayMovie,
+                onPlayMovie = vm::openMovie,
                 onOpenVod = { select(AppDestination.VOD) },
                 onToggleFavorite = vm::toggleFavorite,
             )
@@ -150,37 +159,59 @@ fun MainShell(
         }
     }
 
-    if (compact) {
-        Column(Modifier.fillMaxSize().background(NightBlue).statusBarsPadding()) {
-            Box(Modifier.weight(1f).fillMaxWidth()) { content() }
-            NavigationBar(
-                containerColor = Surface1,
-                modifier = Modifier.navigationBarsPadding(),
-            ) {
-                AppDestination.entries.forEach { dest ->
-                    NavigationBarItem(
-                        selected = dest == selected,
-                        onClick = { select(dest) },
-                        icon = { Icon(dest.icon, contentDescription = dest.label()) },
-                        label = { Text(dest.shortLabel(), fontSize = 9.sp, maxLines = 1) },
-                    )
+    Box(Modifier.fillMaxSize()) {
+        if (compact) {
+            Column(Modifier.fillMaxSize().background(NightBlue).statusBarsPadding()) {
+                Box(Modifier.weight(1f).fillMaxWidth()) { content() }
+                NavigationBar(
+                    containerColor = Surface1,
+                    modifier = Modifier.navigationBarsPadding(),
+                ) {
+                    AppDestination.entries.forEach { dest ->
+                        NavigationBarItem(
+                            selected = dest == selected,
+                            onClick = { select(dest) },
+                            icon = { Icon(dest.icon, contentDescription = dest.label()) },
+                            label = { Text(dest.shortLabel(), fontSize = 9.sp, maxLines = 1) },
+                        )
+                    }
                 }
             }
+        } else {
+            Row(
+                Modifier
+                    .fillMaxSize()
+                    .background(NightBlue)
+                    .statusBarsPadding()
+                    .navigationBarsPadding(),
+            ) {
+                NavigationRailMenu(
+                    selected = selected,
+                    onSelect = select,
+                    onExit = { showExitDialog = true },
+                )
+                Box(Modifier.weight(1f).fillMaxHeight()) { content() }
+            }
         }
-    } else {
-        Row(
-            Modifier
-                .fillMaxSize()
-                .background(NightBlue)
-                .statusBarsPadding()
-                .navigationBarsPadding(),
-        ) {
-            NavigationRailMenu(
-                selected = selected,
-                onSelect = select,
-                onExit = { showExitDialog = true },
-            )
-            Box(Modifier.weight(1f).fillMaxHeight()) { content() }
+
+        val detail = movieDetail
+        if (detail != null) {
+            Dialog(
+                onDismissRequest = vm::closeMovie,
+                properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
+            ) {
+                MovieDetailOverlay(
+                    movie = detail.movie,
+                    loading = detail.loading,
+                    isFavorite = detail.movie.favoriteKey() in state.favorites,
+                    onPlay = {
+                        vm.closeMovie()
+                        onPlayMovie(detail.movie)
+                    },
+                    onToggleFavorite = { vm.toggleFavorite(detail.movie.favoriteKey()) },
+                    onClose = vm::closeMovie,
+                )
+            }
         }
     }
 

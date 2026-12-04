@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.cortinazone.app.domain.model.Category
 import com.cortinazone.app.domain.model.Channel
+import com.cortinazone.app.domain.model.VodItem
 import com.cortinazone.app.ui.catalog.CatalogUiState
 import com.cortinazone.app.ui.components.MatchHero
 import com.cortinazone.app.ui.components.TileCard
@@ -48,6 +49,7 @@ import com.cortinazone.app.ui.theme.TextSoft
 fun InicioScreen(
     state: CatalogUiState,
     onPlayChannel: (Channel) -> Unit,
+    onOpenMovie: (VodItem) -> Unit,
     onOpenTv: () -> Unit,
     onOpenVod: () -> Unit,
     onOpenSports: () -> Unit,
@@ -133,7 +135,7 @@ fun InicioScreen(
                                 imageUrl = movie.posterUrl,
                                 aspectRatio = 2f / 3f,
                                 modifier = Modifier.width(118.dp),
-                                onClick = { onOpenVod() },
+                                onClick = { onOpenMovie(movie) },
                             )
                         }
                     }

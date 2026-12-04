@@ -61,6 +61,13 @@ data class EpisodesState(
     val error: String? = null,
 )
 
+/** Fiche film : affichée immédiatement, puis enrichie avec le résumé/casting du serveur. */
+data class MovieDetailState(
+    val movie: VodItem,
+    val loading: Boolean = false,
+    val error: String? = null,
+)
+
 class CatalogViewModel(
     private val servers: ServerRepository,
     private val providers: ProviderFactory,
@@ -72,6 +79,11 @@ class CatalogViewModel(
 
     private val _episodes = MutableStateFlow<EpisodesState?>(null)
     val episodes: StateFlow<EpisodesState?> = _episodes.asStateFlow()
+
+    private val _movieDetail = MutableStateFlow<MovieDetailState?>(null)
+    val movieDetail: StateFlow<MovieDetailState?> = _movieDetail.asStateFlow()
+
+    private var movieDetailJob: Job? = null
 
     private var vodJob: Job? = null
     private var seriesJob: Job? = null
@@ -215,9 +227,35 @@ class CatalogViewModel(
         _episodes.value = null
     }
 
+    /** Ouvre la fiche d'un film (affiche + résumé) avant lecture. */
+    fun openMovie(movie: VodItem) {
+        movieDetailJob?.cancel()
+        _movieDetail.value = MovieDetailState(movie = movie, loading = true)
+        movieDetailJob = viewModelScope.launch {
+            val server = servers.activeServer.first()
+            if (server == null) {
+                _movieDetail.value = MovieDetailState(movie = movie, loading = false)
+                return@launch
+            }
+            val result = providers.create(server).movieDetails(movie)
+            _movieDetail.value = MovieDetailState(
+                movie = result.getOrDefault(movie),
+                loading = false,
+                error = result.exceptionOrNull()?.message,
+            )
+        }
+    }
+
+    fun closeMovie() {
+        movieDetailJob?.cancel()
+        _movieDetail.value = null
+    }
+
     private suspend fun load(server: ServerProfile?) {
         vodJob?.cancel()
         seriesJob?.cancel()
+        movieDetailJob?.cancel()
+        _movieDetail.value = null
         _ui.update {
             it.copy(
                 loading = true,
@@ -358,8 +396,39 @@ class CatalogViewModel(
             Channel(id = "demo-ch-$i", serverId = "demo", name = name, categoryId = cat, number = i + 1)
         }
         val sports = buildSports(channels, categories)
-        val movies = (1..12).map {
-            VodItem(id = "demo-m-$it", serverId = "demo", title = "Film $it", year = "2026", rating = 6.5f + (it % 4))
+        val demoTitles = listOf(
+            "Black Harbor", "Le Dernier Rivage", "Nuit Blanche", "La Ligne Rouge",
+            "Ocean Drive", "Station 9", "L'Ombre du Port", "Minuit à Marseille",
+            "Le Silence des Vagues", "Contre-Courant", "Horizon Perdu", "Dernier Espoir",
+        )
+        val demoPlots = listOf(
+            "Chaque nuit, un cargo arrive au port de Black Harbor. Une inspectrice découvre un carnet qui annonce les départs du lendemain…",
+            "Après une tempête, un gardien de phare recueille un naufragé amnésique. Peu à peu, les secrets du village refont surface.",
+            "Une nuit sans électricité, sept inconnus se retrouvent bloqués dans un hôtel isolé. L'un d'eux n'est pas venu par hasard.",
+            "Un ancien pilote est rappelé pour une dernière mission humanitaire. Sur place, la ligne rouge entre devoir et survie disparaît.",
+            "Un chauffeur de nuit à Ocean Drive prend une passagère qui ne veut pas dire où elle va. La course devient une fuite.",
+            "À la station 9, une équipe de secours reçoit un appel impossible : la victime est déjà morte depuis un an.",
+            "Dans les docks, une avocate défend un jeune homme accusé d'un crime qu'il jure n'avoir pas commis. L'ombre du port cache la vérité.",
+            "Minuit à Marseille, un flic incorruptible et une journaliste enquêtent sur un réseau qui remonte bien plus haut qu'ils ne pensaient.",
+            "Sur une île battue par les vagues, deux sœurs se retrouvent pour vendre la maison familiale et rouvrent une blessure jamais refermée.",
+            "Une océanographe découvre que les courants cachent un message. Contre-courant, elle remonte la piste jusqu'à un secret d'État.",
+            "Après le crash, un survivant cherche un horizon perdu. Chaque pas le rapproche d'une vérité qu'il aurait préféré oublier.",
+            "Dernier espoir : une poignée de résistants tente l'impossible pour sauver une ville au bord du gouffre.",
+        )
+        val demoGenres = listOf("Thriller", "Action", "Drame", "Aventure")
+        val movies = (1..12).map { i ->
+            VodItem(
+                id = "demo-m-$i",
+                serverId = "demo",
+                title = demoTitles[i - 1],
+                year = "2026",
+                rating = 6.5f + (i % 4),
+                plot = demoPlots[i - 1],
+                genre = demoGenres[(i - 1) % demoGenres.size],
+                duration = "${1 + (i % 2)} h ${5 + (i * 4) % 55} min",
+                cast = "Nadia Rook, Mare Vane, Tomas Bell",
+                director = if (i % 2 == 0) "Mare Vane" else "Nadia Rook",
+            )
         }
         val series = (1..8).map {
             SeriesItem(id = "demo-s-$it", serverId = "demo", title = "Série $it", year = "2025")

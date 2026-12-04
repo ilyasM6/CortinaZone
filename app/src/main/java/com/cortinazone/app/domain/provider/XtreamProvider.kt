@@ -82,6 +82,24 @@ class XtreamProvider(
         }
     }
 
+    override suspend fun movieDetails(movie: VodItem): Result<VodItem> = safeCall {
+        val obj = JSONObject(http.getString(api("get_vod_info", "vod_id" to movie.id)))
+        val info = obj.optJSONObject("info") ?: obj
+        val released = info.str("releasedate") ?: info.str("release_date")
+        movie.copy(
+            title = info.str("name") ?: movie.title,
+            posterUrl = info.str("movie_image") ?: movie.posterUrl,
+            backdropUrl = backdropUrl(info.opt("backdrop_path")) ?: movie.backdropUrl,
+            plot = info.str("plot") ?: info.str("description") ?: movie.plot,
+            year = released?.take(4) ?: info.str("year") ?: movie.year,
+            rating = info.str("rating")?.toFloatOrNull() ?: movie.rating,
+            genre = info.str("genre") ?: movie.genre,
+            duration = info.str("duration") ?: movie.duration,
+            cast = info.str("cast") ?: info.str("actors") ?: movie.cast,
+            director = info.str("director") ?: movie.director,
+        )
+    }
+
     override suspend fun series(categoryId: String?): Result<List<SeriesItem>> = safeCall {
         val url = if (categoryId == null) api("get_series")
         else api("get_series", "category_id" to categoryId)
@@ -171,6 +189,14 @@ class XtreamProvider(
         String(Base64.decode(s, Base64.DEFAULT), Charsets.UTF_8)
     } catch (e: IllegalArgumentException) {
         s
+    }
+
+    private fun backdropUrl(v: Any?): String? = when (v) {
+        is String -> v.takeIf { it.isNotBlank() && it != "null" }
+        is JSONArray -> (0 until v.length())
+            .mapNotNull { i -> v.optString(i).takeIf { it.isNotBlank() && it != "null" } }
+            .firstOrNull()
+        else -> null
     }
 
     private companion object {

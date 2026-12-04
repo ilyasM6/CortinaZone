@@ -104,6 +104,15 @@ internal val EN: Map<String, String> = mapOf(
         "Movies and series from the catalog (loaded by category)",
     "Aucun film dans cette catégorie." to "No movie in this category.",
     "Aucune série dans cette catégorie." to "No series in this category.",
+
+    // Movie detail
+    "FILM" to "MOVIE",
+    "Chargement du résumé…" to "Loading synopsis…",
+    "Résumé indisponible pour ce film." to "Synopsis unavailable for this movie.",
+    "Distribution" to "Cast",
+    "Réalisation" to "Director",
+    "Ajouter aux favoris" to "Add to favorites",
+    "Regarder" to "Watch",
     "Fermer" to "Close",
     "Impossible de charger cette catégorie :\n%s" to "Unable to load this category:\n%s",
     "Erreur : %s" to "Error: %s",
@@ -311,6 +320,15 @@ internal val ES: Map<String, String> = mapOf(
         "Películas y series del catálogo (cargadas por categoría)",
     "Aucun film dans cette catégorie." to "Ninguna película en esta categoría.",
     "Aucune série dans cette catégorie." to "Ninguna serie en esta categoría.",
+
+    // Ficha de película
+    "FILM" to "PELÍCULA",
+    "Chargement du résumé…" to "Cargando sinopsis…",
+    "Résumé indisponible pour ce film." to "Sinopsis no disponible para esta película.",
+    "Distribution" to "Reparto",
+    "Réalisation" to "Dirección",
+    "Ajouter aux favoris" to "Añadir a favoritos",
+    "Regarder" to "Ver",
     "Fermer" to "Cerrar",
     "Impossible de charger cette catégorie :\n%s" to "No se puede cargar esta categoría:\n%s",
     "Erreur : %s" to "Error: %s",
@@ -509,6 +527,15 @@ internal val AR: Map<String, String> = mapOf(
         "أفلام ومسلسلات من الكتالوج (تُحمَّل حسب الفئة)",
     "Aucun film dans cette catégorie." to "لا يوجد فيلم في هذه الفئة.",
     "Aucune série dans cette catégorie." to "لا يوجد مسلسل في هذه الفئة.",
+
+    // بطاقة الفيلم
+    "FILM" to "فيلم",
+    "Chargement du résumé…" to "جارٍ تحميل الملخص…",
+    "Résumé indisponible pour ce film." to "الملخص غير متوفر لهذا الفيلم.",
+    "Distribution" to "طاقم التمثيل",
+    "Réalisation" to "الإخراج",
+    "Ajouter aux favoris" to "إضافة إلى المفضلة",
+    "Regarder" to "مشاهدة",
     "Fermer" to "إغلاق",
     "Impossible de charger cette catégorie :\n%s" to "تعذر تحميل هذه الفئة:\n%s",
     "Erreur : %s" to "خطأ: %s",
