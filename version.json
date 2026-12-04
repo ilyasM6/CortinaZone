@@ -1,7 +1,7 @@
 {
-    "versionCode":  19,
-    "versionName":  "0.6.0",
-    "apkUrl":  "https://github.com/ilyasM6/CortinaZone/releases/latest/download/CortinaZone.apk",
-    "changelog":  "• Nouvel écran « À propos de CortinaZone » accessible depuis Réglages → Application\n• Résumé complet de l\u0027application : lecteur IPTV Android, Xtream / Stalker / M3U, direct, films, séries et sport\n• Cartes de fonctionnalités : chaînes en direct, films \u0026 séries, sport, favoris, programme TV, sources\n• Compatibilités et langues disponibles (Français, English, Español, العربية)\n• Interface plein écran avec focus D-pad orange et retour télécommande\n• Traductions ajoutées en English, Español et العربية\n• Conserve les fiches film (v0.5.8) et série (v0.5.9)",
-    "mandatory":  false
+    "versionCode": 19,
+    "versionName": "0.6.0",
+    "apkUrl": "https://github.com/ilyasM6/CortinaZone/releases/latest/download/CortinaZone.apk",
+    "changelog": "• Nouvel écran « À propos de CortinaZone » accessible depuis Réglages → Application\n• Résumé complet de l'application : lecteur IPTV Android, Xtream / Stalker / M3U, direct, films, séries et sport\n• Cartes de fonctionnalités : chaînes en direct, films & séries, sport, favoris, programme TV, sources\n• Compatibilités et langues disponibles (Français, English, Español, العربية)\n• Interface plein écran avec focus D-pad orange et retour télécommande\n• Traductions ajoutées en English, Español et العربية\n• Conserve les fiches film (v0.5.8) et série (v0.5.9)",
+    "mandatory": false
 }
