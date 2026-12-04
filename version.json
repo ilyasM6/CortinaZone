@@ -1,7 +1,7 @@
 {
-    "versionCode":  20,
-    "versionName":  "0.6.1",
-    "apkUrl":  "https://github.com/ilyasM6/CortinaZone/releases/latest/download/CortinaZone.apk",
-    "changelog":  "• Correction du bouton « Retour » de l\u0027écran À propos (il fonctionne désormais au clic et avec la touche Retour de la télécommande)\n• Suppression du texte « CODE 19 » sous la version dans À propos\n• Ajout de la langue allemande (Deutsch) : menus, réglages, fiches film/série et écran À propos traduits\n• Le sélecteur de langue propose maintenant Français, English, Español, Deutsch et العربية\n• Badge Deutsch ajouté dans l\u0027écran À propos\n• Résumé de l\u0027application mis à jour pour mentionner l\u0027allemand dans les 5 langues\n• Conserve les fiches film (v0.5.8) et série (v0.5.9)",
-    "mandatory":  false
+    "versionCode": 20,
+    "versionName": "0.6.1",
+    "apkUrl": "https://github.com/ilyasM6/CortinaZone/releases/latest/download/CortinaZone.apk",
+    "changelog": "• Correction du bouton « Retour » de l'écran À propos (il fonctionne désormais au clic et avec la touche Retour de la télécommande)\n• Suppression du texte « CODE 19 » sous la version dans À propos\n• Ajout de la langue allemande (Deutsch) : menus, réglages, fiches film/série et écran À propos traduits\n• Le sélecteur de langue propose maintenant Français, English, Español, Deutsch et العربية\n• Badge Deutsch ajouté dans l'écran À propos\n• Résumé de l'application mis à jour pour mentionner l'allemand dans les 5 langues\n• Conserve les fiches film (v0.5.8) et série (v0.5.9)",
+    "mandatory": false
 }
