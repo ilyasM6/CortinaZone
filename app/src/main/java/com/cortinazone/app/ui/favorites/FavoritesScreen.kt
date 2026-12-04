@@ -27,6 +27,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.cortinazone.app.domain.model.Channel
+import com.cortinazone.app.domain.model.SeriesItem
 import com.cortinazone.app.domain.model.VodItem
 import com.cortinazone.app.domain.model.favoriteKey
 import com.cortinazone.app.ui.catalog.CatalogUiState
@@ -43,6 +44,7 @@ fun FavoritesScreen(
     state: CatalogUiState,
     onPlayChannel: (Channel) -> Unit,
     onPlayMovie: (VodItem) -> Unit,
+    onOpenSeries: (SeriesItem) -> Unit,
     onOpenVod: () -> Unit,
     onToggleFavorite: (String) -> Unit,
 ) {
@@ -135,7 +137,7 @@ fun FavoritesScreen(
                                     imageUrl = serie.posterUrl,
                                     aspectRatio = 2f / 3f,
                                     modifier = Modifier.width(118.dp),
-                                    onClick = onOpenVod,
+                                    onClick = { onOpenSeries(serie) },
                                 )
                                 RemoveFavoriteButton(onClick = { onToggleFavorite(serie.favoriteKey()) })
                             }

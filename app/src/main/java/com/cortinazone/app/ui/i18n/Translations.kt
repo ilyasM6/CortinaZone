@@ -113,6 +113,14 @@ internal val EN: Map<String, String> = mapOf(
     "Réalisation" to "Director",
     "Ajouter aux favoris" to "Add to favorites",
     "Regarder" to "Watch",
+
+    // Series detail
+    "SÉRIE" to "SERIES",
+    "Chargement des épisodes…" to "Loading episodes…",
+    "Résumé indisponible pour cette série." to "Synopsis unavailable for this series.",
+    "Saison %d" to "Season %d",
+    "%d saison(s)" to "%d season(s)",
+    "%d épisode(s)" to "%d episode(s)",
     "Fermer" to "Close",
     "Impossible de charger cette catégorie :\n%s" to "Unable to load this category:\n%s",
     "Erreur : %s" to "Error: %s",
@@ -329,6 +337,14 @@ internal val ES: Map<String, String> = mapOf(
     "Réalisation" to "Dirección",
     "Ajouter aux favoris" to "Añadir a favoritos",
     "Regarder" to "Ver",
+
+    // Ficha de serie
+    "SÉRIE" to "SERIE",
+    "Chargement des épisodes…" to "Cargando episodios…",
+    "Résumé indisponible pour cette série." to "Sinopsis no disponible para esta serie.",
+    "Saison %d" to "Temporada %d",
+    "%d saison(s)" to "%d temporada(s)",
+    "%d épisode(s)" to "%d episodio(s)",
     "Fermer" to "Cerrar",
     "Impossible de charger cette catégorie :\n%s" to "No se puede cargar esta categoría:\n%s",
     "Erreur : %s" to "Error: %s",
@@ -536,6 +552,14 @@ internal val AR: Map<String, String> = mapOf(
     "Réalisation" to "الإخراج",
     "Ajouter aux favoris" to "إضافة إلى المفضلة",
     "Regarder" to "مشاهدة",
+
+    // بطاقة المسلسل
+    "SÉRIE" to "مسلسل",
+    "Chargement des épisodes…" to "جارٍ تحميل الحلقات…",
+    "Résumé indisponible pour cette série." to "الملخص غير متوفر لهذا المسلسل.",
+    "Saison %d" to "الموسم %d",
+    "%d saison(s)" to "%d موسم",
+    "%d épisode(s)" to "%d حلقة",
     "Fermer" to "إغلاق",
     "Impossible de charger cette catégorie :\n%s" to "تعذر تحميل هذه الفئة:\n%s",
     "Erreur : %s" to "خطأ: %s",

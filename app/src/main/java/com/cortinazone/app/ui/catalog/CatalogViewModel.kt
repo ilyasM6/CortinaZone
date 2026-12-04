@@ -54,10 +54,11 @@ data class CatalogUiState(
     val series: List<SeriesItem> = emptyList(),
 )
 
-data class EpisodesState(
-    val seriesId: String,
+/** Fiche série : infos + liste des épisodes, affichée avant lecture. */
+data class SeriesDetailState(
+    val series: SeriesItem,
     val loading: Boolean = true,
-    val items: List<Episode> = emptyList(),
+    val episodes: List<Episode> = emptyList(),
     val error: String? = null,
 )
 
@@ -77,12 +78,13 @@ class CatalogViewModel(
     private val _ui = MutableStateFlow(CatalogUiState())
     val ui: StateFlow<CatalogUiState> = _ui.asStateFlow()
 
-    private val _episodes = MutableStateFlow<EpisodesState?>(null)
-    val episodes: StateFlow<EpisodesState?> = _episodes.asStateFlow()
+    private val _seriesDetail = MutableStateFlow<SeriesDetailState?>(null)
+    val seriesDetail: StateFlow<SeriesDetailState?> = _seriesDetail.asStateFlow()
 
     private val _movieDetail = MutableStateFlow<MovieDetailState?>(null)
     val movieDetail: StateFlow<MovieDetailState?> = _movieDetail.asStateFlow()
 
+    private var seriesDetailJob: Job? = null
     private var movieDetailJob: Job? = null
 
     private var vodJob: Job? = null
@@ -205,26 +207,74 @@ class CatalogViewModel(
         }
     }
 
+    /** Ouvre la fiche d'une série (infos + épisodes) avant lecture. */
     fun openSeries(series: SeriesItem) {
-        viewModelScope.launch {
-            _episodes.value = EpisodesState(series.id, loading = true)
+        seriesDetailJob?.cancel()
+        _seriesDetail.value = SeriesDetailState(series = series, loading = true)
+
+        if (_ui.value.demo) {
+            _seriesDetail.value = SeriesDetailState(
+                series = series,
+                loading = false,
+                episodes = demoEpisodes(series),
+            )
+            return
+        }
+
+        seriesDetailJob = viewModelScope.launch {
             val server = servers.activeServer.first()
             if (server == null) {
-                _episodes.value = EpisodesState(series.id, loading = false, error = "Aucun serveur actif")
+                _seriesDetail.value = SeriesDetailState(
+                    series = series,
+                    loading = false,
+                    error = "Aucun serveur actif",
+                )
                 return@launch
             }
-            val result = providers.create(server).episodes(series.id)
-            _episodes.value = EpisodesState(
-                seriesId = series.id,
+            val provider = providers.create(server)
+            val details = provider.seriesDetails(series).getOrDefault(series)
+            val result = provider.episodes(series.id)
+            _seriesDetail.value = SeriesDetailState(
+                series = details,
                 loading = false,
-                items = result.getOrDefault(emptyList()).sortedWith(compareBy({ it.season }, { it.number })),
+                episodes = result.getOrDefault(emptyList())
+                    .sortedWith(compareBy({ it.season }, { it.number })),
                 error = result.exceptionOrNull()?.message,
             )
         }
     }
 
     fun closeSeries() {
-        _episodes.value = null
+        seriesDetailJob?.cancel()
+        _seriesDetail.value = null
+    }
+
+    /** Épisodes de démonstration (2 saisons de 6) pour tester la fiche sans serveur. */
+    private fun demoEpisodes(series: SeriesItem): List<Episode> {
+        val plots = listOf(
+            "Un nouvel indice refait surface et oblige l'équipe à revoir ses certitudes.",
+            "Une rencontre inattendue change la donne et rapproche les protagonistes du but.",
+            "Le passé resurgit au pire moment : personne n'est vraiment à l'abri.",
+            "Une décision difficile divise le groupe alors que le temps presse.",
+            "La vérité éclate au grand jour et personne n'en sortira indemne.",
+            "Un final sous tension où chaque choix peut tout faire basculer.",
+        )
+        val base = series.id.hashCode() and 0x7fffffff
+        return (1..2).flatMap { season ->
+            (1..6).map { n ->
+                val index = (base + season * 10 + n) % plots.size
+                Episode(
+                    id = "demo-ep-${series.id}-$season-$n",
+                    seriesId = series.id,
+                    season = season,
+                    number = n,
+                    title = "Épisode $n",
+                    plot = plots[index],
+                    duration = "${38 + (n * 3) % 20} min",
+                    airDate = "2026-0$season-${(n * 4 + 3).toString().padStart(2, '0')}",
+                )
+            }
+        }
     }
 
     /** Ouvre la fiche d'un film (affiche + résumé) avant lecture. */
@@ -254,6 +304,8 @@ class CatalogViewModel(
     private suspend fun load(server: ServerProfile?) {
         vodJob?.cancel()
         seriesJob?.cancel()
+        seriesDetailJob?.cancel()
+        _seriesDetail.value = null
         movieDetailJob?.cancel()
         _movieDetail.value = null
         _ui.update {
@@ -430,8 +482,34 @@ class CatalogViewModel(
                 director = if (i % 2 == 0) "Mare Vane" else "Nadia Rook",
             )
         }
-        val series = (1..8).map {
-            SeriesItem(id = "demo-s-$it", serverId = "demo", title = "Série $it", year = "2025")
+        val seriesTitles = listOf(
+            "Les Veilleurs", "Port de Nuit", "Signal Perdu", "La Maison du Large",
+            "Brigade 7", "Les Éclipses", "Rive Gauche", "Dernier Réseau",
+        )
+        val seriesPlots = listOf(
+            "Une unité de veille nocturne surveille la ville pendant que tout le monde dort. Un appel anonyme va bouleverser leur routine.",
+            "Dans un port qui ne dort jamais, une famille de dockers tente de garder la tête hors de l'eau face à un trafic qui la dépasse.",
+            "Après la disparition d'un satellite, une ingénieure capte un signal qu'elle seule semble entendre. Et il connaît son nom.",
+            "Trois générations de femmes se retrouvent dans une maison au bord de l'océan pour un été qui révèle les secrets de la famille.",
+            "Une brigade d'intervention enchaîne les missions impossibles. Entre fraternité et tensions, chaque nuit peut être la dernière.",
+            "Lors d'une éclipse, huit habitants d'un village isolé se réveillent avec un don qu'ils n'ont pas demandé.",
+            "Sur la rive gauche, un libraire et une avocate se croisent chaque matin sans se parler. Un dossier les réunira.",
+            "Un réseau de hackers démantelé refait surface sous une nouvelle identité. La seule personne capable de l'arrêter a disparu.",
+        )
+        val seriesGenres = listOf("Thriller", "Drame", "Science-fiction", "Aventure")
+        val series = (1..8).map { i ->
+            SeriesItem(
+                id = "demo-s-$i",
+                serverId = "demo",
+                title = seriesTitles[i - 1],
+                year = "2025",
+                rating = 7.0f + (i % 3) * 0.4f,
+                plot = seriesPlots[i - 1],
+                genre = seriesGenres[(i - 1) % seriesGenres.size],
+                duration = "${40 + (i * 2) % 12} min",
+                cast = "Nadia Rook, Mare Vane, Tomas Bell",
+                director = if (i % 2 == 0) "Mare Vane" else "Nadia Rook",
+            )
         }
         val vodCategories = listOf(Category("demo-vod-0", "Películas", ContentType.VOD))
         val seriesCategories = listOf(Category("demo-series-0", "Series", ContentType.SERIES))

@@ -104,16 +104,43 @@ class XtreamProvider(
         val url = if (categoryId == null) api("get_series")
         else api("get_series", "category_id" to categoryId)
         parseArray(http.getString(url)).mapObjects {
+            val released = it.str("releaseDate") ?: it.str("releasedate")
             SeriesItem(
                 id = it.optString("series_id"),
                 serverId = xt.id,
                 title = it.optString("name"),
                 posterUrl = it.str("cover"),
+                backdropUrl = backdropUrl(it.opt("backdrop_path")),
                 categoryId = it.str("category_id"),
-                year = it.str("year") ?: it.str("releaseDate")?.take(4),
+                year = it.str("year") ?: released?.take(4),
+                rating = it.str("rating")?.toFloatOrNull() ?: it.str("rating_5based")?.toFloatOrNull(),
                 plot = it.str("plot"),
+                genre = it.str("genre"),
+                duration = it.str("episode_run_time") ?: it.str("duration"),
+                cast = it.str("cast") ?: it.str("actors"),
+                director = it.str("director"),
             )
         }
+    }
+
+    override suspend fun seriesDetails(series: SeriesItem): Result<SeriesItem> = safeCall {
+        val obj = JSONObject(http.getString(api("get_series_info", "series_id" to series.id)))
+        val info = obj.optJSONObject("info") ?: obj
+        val released = info.str("releaseDate") ?: info.str("releasedate") ?: info.str("release_date")
+        series.copy(
+            title = info.str("name") ?: series.title,
+            posterUrl = info.str("cover") ?: series.posterUrl,
+            backdropUrl = backdropUrl(info.opt("backdrop_path")) ?: series.backdropUrl,
+            plot = info.str("plot") ?: info.str("description") ?: series.plot,
+            year = released?.take(4) ?: info.str("year") ?: series.year,
+            rating = info.str("rating")?.toFloatOrNull()
+                ?: info.str("rating_5based")?.toFloatOrNull()
+                ?: series.rating,
+            genre = info.str("genre") ?: series.genre,
+            duration = info.str("episode_run_time") ?: info.str("duration") ?: series.duration,
+            cast = info.str("cast") ?: info.str("actors") ?: series.cast,
+            director = info.str("director") ?: series.director,
+        )
     }
 
     override suspend fun episodes(seriesId: String): Result<List<Episode>> = safeCall {
@@ -123,12 +150,21 @@ class XtreamProvider(
         fun addSeason(seasonHint: Int, arr: JSONArray) {
             for (i in 0 until arr.length()) {
                 val e = arr.optJSONObject(i) ?: continue
+                val info = e.optJSONObject("info")
+                val number = e.optInt("episode_num", i + 1)
                 out += Episode(
                     id = e.optString("id"),
                     seriesId = seriesId,
                     season = e.optInt("season", seasonHint),
-                    number = e.optInt("episode_num", i + 1),
-                    title = e.optString("title"),
+                    number = number,
+                    title = e.optString("title").ifBlank {
+                        info?.str("name") ?: "Épisode $number"
+                    },
+                    plot = info?.str("plot") ?: e.str("plot"),
+                    duration = info?.str("duration") ?: e.str("duration"),
+                    imageUrl = info?.str("movie_image") ?: e.str("movie_image"),
+                    airDate = info?.str("releasedate") ?: e.str("releasedate"),
+                    rating = info?.str("rating")?.toFloatOrNull(),
                     containerExtension = e.str("container_extension"),
                 )
             }

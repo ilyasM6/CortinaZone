@@ -6,14 +6,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyGridScope
@@ -21,12 +16,10 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -42,11 +35,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.cortinazone.app.domain.model.Category
-import com.cortinazone.app.domain.model.Episode
 import com.cortinazone.app.domain.model.SeriesItem
 import com.cortinazone.app.domain.model.VodItem
 import com.cortinazone.app.ui.catalog.CatalogUiState
-import com.cortinazone.app.ui.catalog.EpisodesState
 import com.cortinazone.app.ui.components.TileCard
 import com.cortinazone.app.ui.components.tvFocusBorder
 import com.cortinazone.app.ui.i18n.t
@@ -63,11 +54,8 @@ import com.cortinazone.app.ui.theme.TextSoft
 @Composable
 fun VodScreen(
     state: CatalogUiState,
-    episodes: EpisodesState?,
     onPlayMovie: (VodItem) -> Unit,
-    onPlayEpisode: (SeriesItem, Episode) -> Unit,
     onOpenSeries: (SeriesItem) -> Unit,
-    onCloseSeries: () -> Unit,
     onEnsureVod: () -> Unit,
     onSelectVodCategory: (String) -> Unit,
     onEnsureSeries: () -> Unit,
@@ -151,17 +139,6 @@ fun VodScreen(
             }
         }
     }
-
-    val openSeries = episodes?.let { es -> state.series.firstOrNull { it.id == es.seriesId } }
-    if (episodes != null && openSeries != null) {
-        AlertDialog(
-            onDismissRequest = onCloseSeries,
-            confirmButton = { TextButton(onClick = onCloseSeries) { Text(t("Fermer")) } },
-            title = { Text(openSeries.title, color = Color.White) },
-            text = { EpisodesList(episodes, onPlayEpisode = { onPlayEpisode(openSeries, it); onCloseSeries() }) },
-            containerColor = Surface1,
-        )
-    }
 }
 
 @Composable
@@ -236,39 +213,3 @@ private fun VodContent(
     }
 }
 
-@Composable
-private fun EpisodesList(episodes: EpisodesState, onPlayEpisode: (Episode) -> Unit) {
-    when {
-        episodes.loading -> Box(Modifier.fillMaxWidth().padding(24.dp), Alignment.Center) {
-            CircularProgressIndicator(color = AccentOrange)
-        }
-
-        episodes.error != null -> Text(tf("Erreur : %s", episodes.error), color = TextSoft)
-
-        episodes.items.isEmpty() -> Text(t("Aucun épisode disponible."), color = TextSoft)
-
-        else -> LazyColumn(Modifier.heightIn(max = 380.dp)) {
-            items(episodes.items, key = { "ep-" + it.id }) { ep ->
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .tvFocusBorder()
-                        .clickable { onPlayEpisode(ep) }
-                        .padding(vertical = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        "S%02d E%02d".format(ep.season, ep.number),
-                        color = AccentOrange,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.width(72.dp),
-                    )
-                    Spacer(Modifier.width(8.dp))
-                    Text(ep.title, color = Color.White, fontSize = 14.sp, modifier = Modifier.weight(1f))
-                    Text("▶", color = TextSoft, fontSize = 14.sp)
-                }
-            }
-        }
-    }
-}

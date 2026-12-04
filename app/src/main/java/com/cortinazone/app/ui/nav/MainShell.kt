@@ -68,6 +68,7 @@ import com.cortinazone.app.ui.theme.TextSoft
 import com.cortinazone.app.ui.tv.TvScreen
 import com.cortinazone.app.ui.upcoming.UpcomingScreen
 import com.cortinazone.app.ui.vod.MovieDetailOverlay
+import com.cortinazone.app.ui.vod.SeriesDetailOverlay
 import com.cortinazone.app.ui.vod.VodScreen
 import com.cortinazone.app.util.exitApplication
 
@@ -85,7 +86,7 @@ fun MainShell(
     vm: CatalogViewModel = viewModel(factory = CatalogViewModel.Factory),
 ) {
     val state by vm.ui.collectAsStateWithLifecycle()
-    val episodes by vm.episodes.collectAsStateWithLifecycle()
+    val seriesDetail by vm.seriesDetail.collectAsStateWithLifecycle()
     val movieDetail by vm.movieDetail.collectAsStateWithLifecycle()
     var selectedName by rememberSaveable { mutableStateOf(AppDestination.HOME.name) }
     var showExitDialog by remember { mutableStateOf(false) }
@@ -101,6 +102,9 @@ fun MainShell(
     BackHandler(enabled = movieDetail != null) {
         vm.closeMovie()
     }
+    BackHandler(enabled = seriesDetail != null) {
+        vm.closeSeries()
+    }
 
     val content: @Composable () -> Unit = {
         when (selected) {
@@ -108,6 +112,7 @@ fun MainShell(
                 state = state,
                 onPlayChannel = onPlayChannel,
                 onOpenMovie = vm::openMovie,
+                onOpenSeries = vm::openSeries,
                 onOpenTv = { select(AppDestination.TV) },
                 onOpenVod = { select(AppDestination.VOD) },
                 onOpenSports = { select(AppDestination.SPORTS) },
@@ -131,11 +136,8 @@ fun MainShell(
 
             AppDestination.VOD -> VodScreen(
                 state = state,
-                episodes = episodes,
                 onPlayMovie = vm::openMovie,
-                onPlayEpisode = onPlaySeriesEpisode,
                 onOpenSeries = vm::openSeries,
-                onCloseSeries = vm::closeSeries,
                 onEnsureVod = vm::ensureVod,
                 onSelectVodCategory = vm::selectVodCategory,
                 onEnsureSeries = vm::ensureSeries,
@@ -146,6 +148,7 @@ fun MainShell(
                 state = state,
                 onPlayChannel = onPlayChannel,
                 onPlayMovie = vm::openMovie,
+                onOpenSeries = vm::openSeries,
                 onOpenVod = { select(AppDestination.VOD) },
                 onToggleFavorite = vm::toggleFavorite,
             )
@@ -210,6 +213,28 @@ fun MainShell(
                     },
                     onToggleFavorite = { vm.toggleFavorite(detail.movie.favoriteKey()) },
                     onClose = vm::closeMovie,
+                )
+            }
+        }
+
+        val seriesInfo = seriesDetail
+        if (seriesInfo != null) {
+            Dialog(
+                onDismissRequest = vm::closeSeries,
+                properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
+            ) {
+                SeriesDetailOverlay(
+                    series = seriesInfo.series,
+                    episodes = seriesInfo.episodes,
+                    loading = seriesInfo.loading,
+                    error = seriesInfo.error,
+                    isFavorite = seriesInfo.series.favoriteKey() in state.favorites,
+                    onPlayEpisode = { episode ->
+                        vm.closeSeries()
+                        onPlaySeriesEpisode(seriesInfo.series, episode)
+                    },
+                    onToggleFavorite = { vm.toggleFavorite(seriesInfo.series.favoriteKey()) },
+                    onClose = vm::closeSeries,
                 )
             }
         }

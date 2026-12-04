@@ -1,7 +1,7 @@
 {
-    "versionCode": 17,
-    "versionName": "0.5.8",
-    "apkUrl": "https://github.com/ilyasM6/CortinaZone/releases/latest/download/CortinaZone.apk",
-    "changelog": "• Fiche film avant lecture : affiche, titre, année, durée, genre et note\n• Résumé du film, distribution et réalisation (récupérés depuis le serveur Xtream)\n• Boutons Regarder / Ajouter aux favoris / Retour, navigation télécommande avec focus coloré\n• La fiche s'ouvre depuis A la carte, l'Accueil et les Favoris\n• Navigation TV : indication colorée (contour orange) sur chaque bouton, chaîne et option au focus D-pad\n• Logos des chaînes : taille uniforme (112 dp) sur la tuile\n• Traductions Français, English, Español, العربية",
-    "mandatory": false
+    "versionCode":  18,
+    "versionName":  "0.5.9",
+    "apkUrl":  "https://github.com/ilyasM6/CortinaZone/releases/latest/download/CortinaZone.apk",
+    "changelog":  "• Fiche série avant lecture : affiche, bandeau visuel, titre, année, genre, durée et note\n• Résumé, distribution et réalisation de la série (serveur Xtream et portail Stalker)\n• Onglets de saisons et liste des épisodes avec vignette, code S01 E01, titre, résumé, durée, date et note\n• Boutons Regarder (S01 E01) / Ajouter aux favoris / Retour, focus D-pad orange\n• La fiche s\u0027ouvre depuis A la carte, l\u0027Accueil et les Favoris\n• Mode démonstration : 8 séries avec 2 saisons de 6 épisodes pour tester la fiche\n• Conserve la fiche film de la v0.5.8\n• Traductions Français, English, Español, العربية",
+    "mandatory":  false
 }

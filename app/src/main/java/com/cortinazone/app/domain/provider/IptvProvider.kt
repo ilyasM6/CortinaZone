@@ -16,6 +16,8 @@ interface IptvProvider {
     /** Complète un film avec son résumé/casting (Xtream : get_vod_info). Par défaut : renvoie le film tel quel. */
     suspend fun movieDetails(movie: VodItem): Result<VodItem> = Result.success(movie)
     suspend fun series(categoryId: String? = null): Result<List<SeriesItem>>
+    /** Complète une série avec son résumé/casting (Xtream : get_series_info). Par défaut : renvoie la série telle quelle. */
+    suspend fun seriesDetails(series: SeriesItem): Result<SeriesItem> = Result.success(series)
     suspend fun episodes(seriesId: String): Result<List<Episode>>
     suspend fun epg(channelId: String): Result<List<EpgEntry>>
 

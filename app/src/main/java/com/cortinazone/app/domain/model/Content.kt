@@ -46,9 +46,16 @@ data class SeriesItem(
     val serverId: String,
     val title: String,
     val posterUrl: String? = null,
+    val backdropUrl: String? = null,
     val categoryId: String? = null,
     val year: String? = null,
+    val rating: Float? = null,
     val plot: String? = null,
+    val genre: String? = null,
+    /** Durée moyenne d'un épisode (ex. « 45 min »). */
+    val duration: String? = null,
+    val cast: String? = null,
+    val director: String? = null,
 )
 
 data class Episode(
@@ -57,6 +64,11 @@ data class Episode(
     val season: Int,
     val number: Int,
     val title: String,
+    val plot: String? = null,
+    val duration: String? = null,
+    val imageUrl: String? = null,
+    val airDate: String? = null,
+    val rating: Float? = null,
     val containerExtension: String? = null,
     val directUrl: String? = null,
     val cmd: String? = null,
