@@ -1,7 +1,7 @@
 {
-    "versionCode":  21,
-    "versionName":  "0.6.2",
-    "apkUrl":  "https://github.com/ilyasM6/CortinaZone/releases/latest/download/CortinaZone.apk",
-    "changelog":  "• Ajout de la signature Said M.S en haut à droite du menu principal\n• Signature recadrée et affichée en vert, taille réduite (26 dp sur tablette/TV, 20 dp sur téléphone)\n• Alignement vertical avec le titre de l\u0027écran et rendu pixel net\n• Conserve les corrections v0.6.1 : bouton Retour fonctionnel, suppression de CODE 19 et langue allemande\n• Conserve les fiches film (v0.5.8) et série (v0.5.9)",
-    "mandatory":  false
+    "versionCode": 21,
+    "versionName": "0.6.2",
+    "apkUrl": "https://github.com/ilyasM6/CortinaZone/releases/latest/download/CortinaZone.apk",
+    "changelog": "• Ajout de la signature Said M.S en haut à droite du menu principal\n• Signature recadrée et affichée en vert, taille réduite (26 dp sur tablette/TV, 20 dp sur téléphone)\n• Alignement vertical avec le titre de l'écran et rendu pixel net\n• Conserve les corrections v0.6.1 : bouton Retour fonctionnel, suppression de CODE 19 et langue allemande\n• Conserve les fiches film (v0.5.8) et série (v0.5.9)",
+    "mandatory": false
 }
