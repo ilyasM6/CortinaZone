@@ -60,6 +60,7 @@ import com.cortinazone.app.ui.favorites.FavoritesScreen
 import com.cortinazone.app.ui.home.InicioScreen
 import com.cortinazone.app.ui.i18n.t
 import com.cortinazone.app.ui.settings.SettingsScreen
+import com.cortinazone.app.ui.settings.AboutOverlay
 import com.cortinazone.app.ui.sports.SportsScreen
 import com.cortinazone.app.ui.theme.AccentOrange
 import com.cortinazone.app.ui.theme.NightBlue
@@ -90,6 +91,7 @@ fun MainShell(
     val movieDetail by vm.movieDetail.collectAsStateWithLifecycle()
     var selectedName by rememberSaveable { mutableStateOf(AppDestination.HOME.name) }
     var showExitDialog by remember { mutableStateOf(false) }
+    var showAbout by remember { mutableStateOf(false) }
     val context = LocalContext.current
     val selected = AppDestination.valueOf(selectedName)
     val compact = widthClass == WindowWidthSizeClass.Compact
@@ -157,6 +159,7 @@ fun MainShell(
                 state = state,
                 onOpenServers = onOpenServers,
                 onRefresh = vm::refresh,
+                onOpenAbout = { showAbout = true },
                 onRequestExit = { showExitDialog = true },
             )
         }
@@ -236,6 +239,15 @@ fun MainShell(
                     onToggleFavorite = { vm.toggleFavorite(seriesInfo.series.favoriteKey()) },
                     onClose = vm::closeSeries,
                 )
+            }
+        }
+
+        if (showAbout) {
+            Dialog(
+                onDismissRequest = { showAbout = false },
+                properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
+            ) {
+                AboutOverlay(onClose = { showAbout = false })
             }
         }
     }

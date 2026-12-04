@@ -44,6 +44,7 @@ fun SettingsScreen(
     state: CatalogUiState,
     onOpenServers: () -> Unit,
     onRefresh: () -> Unit,
+    onOpenAbout: () -> Unit,
     onRequestExit: () -> Unit,
 ) {
     Column(
@@ -136,6 +137,13 @@ fun SettingsScreen(
                 )
             }
             Spacer(Modifier.height(14.dp))
+            OutlinedButton(
+                onClick = onOpenAbout,
+                modifier = Modifier.fillMaxWidth().tvFocusBorder(),
+            ) {
+                Text(t("À propos de CortinaZone"))
+            }
+            Spacer(Modifier.height(10.dp))
             OutlinedButton(
                 onClick = onRequestExit,
                 modifier = Modifier.fillMaxWidth().tvFocusBorder(),
