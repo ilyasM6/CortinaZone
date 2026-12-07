@@ -1,5 +1,9 @@
 package com.cortinazone.app.ui.nav
 
+import android.app.UiModeManager
+import android.content.pm.PackageManager
+import android.content.res.Configuration
+import android.view.KeyEvent
 import androidx.compose.foundation.background
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.border
@@ -30,6 +34,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -38,9 +44,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -49,12 +60,14 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.cortinazone.app.BuildConfig
+import com.cortinazone.app.LocalTvKeyHandler
 import com.cortinazone.app.domain.model.Channel
 import com.cortinazone.app.domain.model.Episode
 import com.cortinazone.app.domain.model.SeriesItem
 import com.cortinazone.app.domain.model.VodItem
 import com.cortinazone.app.domain.model.favoriteKey
 import com.cortinazone.app.ui.catalog.CatalogViewModel
+import com.cortinazone.app.ui.components.requestTvFocus
 import com.cortinazone.app.ui.components.tvFocusBorder
 import com.cortinazone.app.ui.favorites.FavoritesScreen
 import com.cortinazone.app.ui.home.InicioScreen
@@ -80,7 +93,8 @@ import com.cortinazone.app.util.exitApplication
 @Composable
 fun MainShell(
     widthClass: WindowWidthSizeClass,
-    onPlayChannel: (Channel) -> Unit,
+    resumeTick: Int = 0,
+    onPlayChannel: (Channel, List<Channel>) -> Unit,
     onPlayMovie: (VodItem) -> Unit,
     onPlaySeriesEpisode: (SeriesItem, Episode) -> Unit,
     onOpenServers: () -> Unit,
@@ -96,6 +110,27 @@ fun MainShell(
     val selected = AppDestination.valueOf(selectedName)
     val compact = widthClass == WindowWidthSizeClass.Compact
 
+    // Sur Android TV, aucun élément n'a le focus au démarrage : la télécommande
+    // semble alors ne rien faire. On place le focus sur l'onglet actif du rail.
+    // Certaines boxes Android TV (Mi Box S…) signalent un mode UI « normal » via
+    // l'UiModeManager / le détecteur LEANBACK : on se base donc sur la présence du
+    // layout rail (écran large) pour garantir le focus D-pad dès le démarrage.
+    val isTelevision = remember(context) {
+        val pm = context.packageManager
+        pm.hasSystemFeature(PackageManager.FEATURE_LEANBACK) ||
+            context.getSystemService(UiModeManager::class.java)?.currentModeType ==
+            Configuration.UI_MODE_TYPE_TELEVISION
+    }
+    val startFocus = remember { FocusRequester() }
+    LaunchedEffect(selected, isTelevision, compact) {
+        // Le rail (1re colonne) garde le focus sur l'accueil et au retour (Back).
+        // Pour les autres écrans, c'est l'écran ouvert qui place le focus sur son
+        // premier élément interactif (Paquetes, catégories, réglages…).
+        if ((isTelevision || !compact) && selected == AppDestination.HOME) {
+            requestTvFocus(startFocus)
+        }
+    }
+
     val select: (AppDestination) -> Unit = { selectedName = it.name }
 
     BackHandler(enabled = selected != AppDestination.HOME) {
@@ -107,6 +142,21 @@ fun MainShell(
     BackHandler(enabled = seriesDetail != null) {
         vm.closeSeries()
     }
+
+    // Fallback TV : toute touche D-pad / OK (KEYCODE_DPAD_*, KEYCODE_OK = KEYCODE_DPAD_CENTER)
+    // qui n'a pas été consommée par le focus interne (Compose) est déléguée au
+    // FocusManager Compose via moveFocus, puis consommée (évite les "Unhandled key").
+    val focusManager = LocalFocusManager.current
+    val tvKeyHandler: (Int) -> Boolean = { keyCode ->
+        when (keyCode) {
+            KeyEvent.KEYCODE_DPAD_DOWN -> { runCatching { focusManager.moveFocus(FocusDirection.Down) }; true }
+            KeyEvent.KEYCODE_DPAD_UP -> { runCatching { focusManager.moveFocus(FocusDirection.Up) }; true }
+            KeyEvent.KEYCODE_DPAD_LEFT -> { runCatching { focusManager.moveFocus(FocusDirection.Left) }; true }
+            KeyEvent.KEYCODE_DPAD_RIGHT -> { runCatching { focusManager.moveFocus(FocusDirection.Right) }; true }
+            else -> false
+        }
+    }
+    CompositionLocalProvider(LocalTvKeyHandler provides tvKeyHandler) {
 
     val content: @Composable () -> Unit = {
         when (selected) {
@@ -127,6 +177,7 @@ fun MainShell(
 
             AppDestination.TV -> TvScreen(
                 state = state,
+                resumeTick = resumeTick,
                 onPlayChannel = onPlayChannel,
                 onToggleFavorite = vm::toggleFavorite,
             )
@@ -195,6 +246,7 @@ fun MainShell(
                     selected = selected,
                     onSelect = select,
                     onExit = { showExitDialog = true },
+                    startFocus = startFocus,
                 )
                 Box(Modifier.weight(1f).fillMaxHeight()) { content() }
             }
@@ -251,6 +303,7 @@ fun MainShell(
             }
         }
     }
+    }
 
     if (showExitDialog) {
         AlertDialog(
@@ -282,6 +335,7 @@ private fun NavigationRailMenu(
     selected: AppDestination,
     onSelect: (AppDestination) -> Unit,
     onExit: () -> Unit,
+    startFocus: FocusRequester? = null,
 ) {
     Column(
         Modifier
@@ -302,7 +356,12 @@ private fun NavigationRailMenu(
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             AppDestination.entries.forEach { dest ->
-                RailItem(dest = dest, selected = dest == selected, onClick = { onSelect(dest) })
+                RailItem(
+                    dest = dest,
+                    selected = dest == selected,
+                    onClick = { onSelect(dest) },
+                    focusRequester = if (dest == selected) startFocus else null,
+                )
             }
         }
         Spacer(Modifier.height(8.dp))
@@ -347,13 +406,19 @@ private fun NavigationRailMenu(
 }
 
 @Composable
-private fun RailItem(dest: AppDestination, selected: Boolean, onClick: () -> Unit) {
+private fun RailItem(
+    dest: AppDestination,
+    selected: Boolean,
+    onClick: () -> Unit,
+    focusRequester: FocusRequester? = null,
+) {
     var focused by remember { mutableStateOf(false) }
     val active = selected || focused
     val tint = if (active) AccentOrange else TextSoft
     Row(
         Modifier
             .fillMaxWidth()
+            .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .clip(RoundedCornerShape(10.dp))
             .background(
                 when {

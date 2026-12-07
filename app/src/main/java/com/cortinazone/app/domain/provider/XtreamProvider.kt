@@ -203,8 +203,9 @@ class XtreamProvider(
         }
         val user = Uri.encode(xt.username)
         val pass = Uri.encode(xt.password)
+        val streamUrl = "$base/$folder/$user/$pass/${ref.id}.$ext"
         StreamRequest(
-            url = "$base/$folder/$user/$pass/${ref.id}.$ext",
+            url = streamUrl,
             isLive = ref.kind == ContentType.LIVE,
         )
     }

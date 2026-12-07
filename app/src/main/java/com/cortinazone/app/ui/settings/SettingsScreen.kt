@@ -20,8 +20,12 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -30,6 +34,7 @@ import androidx.compose.ui.unit.sp
 import com.cortinazone.app.BuildConfig
 import com.cortinazone.app.domain.model.type
 import com.cortinazone.app.ui.catalog.CatalogUiState
+import com.cortinazone.app.ui.components.requestTvFocus
 import com.cortinazone.app.ui.components.tvFocusBorder
 import com.cortinazone.app.ui.i18n.I18n
 import com.cortinazone.app.ui.i18n.Lang
@@ -47,6 +52,10 @@ fun SettingsScreen(
     onOpenAbout: () -> Unit,
     onRequestExit: () -> Unit,
 ) {
+    // Focus D-pad sur la première action utile à l'ouverture de l'écran.
+    val firstFocus = remember { FocusRequester() }
+    LaunchedEffect(Unit) { requestTvFocus(firstFocus) }
+
     Column(
         Modifier
             .fillMaxSize()
@@ -78,7 +87,10 @@ fun SettingsScreen(
             }
             Spacer(Modifier.height(12.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Button(onClick = onOpenServers, modifier = Modifier.tvFocusBorder()) { Text(t("Gérer les serveurs")) }
+                Button(
+                    onClick = onOpenServers,
+                    modifier = Modifier.focusRequester(firstFocus).tvFocusBorder(),
+                ) { Text(t("Gérer les serveurs")) }
                 OutlinedButton(onClick = onRefresh, modifier = Modifier.tvFocusBorder()) { Text(t("Actualiser")) }
             }
         }

@@ -57,7 +57,7 @@ import com.cortinazone.app.ui.theme.TextSoft
 @Composable
 fun InicioScreen(
     state: CatalogUiState,
-    onPlayChannel: (Channel) -> Unit,
+    onPlayChannel: (Channel, List<Channel>) -> Unit,
     onOpenMovie: (VodItem) -> Unit,
     onOpenSeries: (SeriesItem) -> Unit,
     onOpenTv: () -> Unit,
@@ -82,7 +82,7 @@ fun InicioScreen(
             item(key = "hero") {
                 val hero = state.hero
                 if (hero != null) {
-                    MatchHero(hero = hero, onPlay = { hero.channel?.let(onPlayChannel) })
+                    MatchHero(hero = hero, onPlay = { hero.channel?.let { onPlayChannel(it, state.channels) } })
                 } else {
                     Box(Modifier.fillMaxWidth().padding(horizontal = 24.dp), Alignment.Center) {
                         Text(t("Aucun programme en direct pour le moment."), color = TextSoft)
@@ -118,7 +118,7 @@ fun InicioScreen(
                                 imageUrl = ch.logoUrl,
                                 isLive = true,
                                 modifier = Modifier.width(170.dp),
-                                onClick = { onPlayChannel(ch) },
+                                onClick = { onPlayChannel(ch, state.channels.take(30)) },
                             )
                         }
                     }

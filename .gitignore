@@ -15,3 +15,6 @@
 *.keystore
 github_token.txt
 github_repo.txt
+/tv_shots/
+/tv_list_pkg.txt
+/_test.txt

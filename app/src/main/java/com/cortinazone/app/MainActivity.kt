@@ -1,6 +1,7 @@
 package com.cortinazone.app
 
 import android.os.Bundle
+import android.view.KeyEvent
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -13,6 +14,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
@@ -23,7 +25,43 @@ import com.cortinazone.app.ui.splash.SplashScreen
 import com.cortinazone.app.ui.theme.CortinaTheme
 import com.cortinazone.app.ui.update.UpdateDialog
 
+/**
+ * Permet à la couche de navigation Compose (MainShell) de déléguer les touches
+ * TV D-pad / OK qui n'ont pas été consommées par le focus interne (fallback).
+ */
+val LocalTvKeyHandler = staticCompositionLocalOf<(Int) -> Boolean> { { _: Int -> false } }
+
 class MainActivity : ComponentActivity() {
+    private var tvKeyHandler: ((Int) -> Boolean)? = null
+
+    fun setTvKeyHandler(handler: ((Int) -> Boolean)?) {
+        tvKeyHandler = handler
+    }
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        // Fallback TV : si la touche D-pad / OK (KEYCODE_DPAD_*, KEYCODE_OK = KEYCODE_DPAD_CENTER)
+        // n'a pas été consommée par la fenêtre (et donc par le focus Compose), on la délégue
+        // au routeur TV (moveFocus sur le FocusManager Compose).
+        if (event.keyCode in TV_REMOTE_FALLBACK_KEY_CODES) {
+            if (event.action == KeyEvent.ACTION_DOWN) {
+                if (super.dispatchKeyEvent(event)) return true
+                if (tvKeyHandler?.invoke(event.keyCode) == true) return true
+                return false
+            }
+        }
+        return super.dispatchKeyEvent(event)
+    }
+
+    private companion object {
+        private val TV_REMOTE_FALLBACK_KEY_CODES = setOf(
+            KeyEvent.KEYCODE_DPAD_LEFT,
+            KeyEvent.KEYCODE_DPAD_RIGHT,
+            KeyEvent.KEYCODE_DPAD_UP,
+            KeyEvent.KEYCODE_DPAD_DOWN,
+            KeyEvent.KEYCODE_DPAD_CENTER,
+        )
+    }
+
     @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,6 +71,7 @@ class MainActivity : ComponentActivity() {
             val lang = I18n.lang.value
             CompositionLocalProvider(
                 LocalLayoutDirection provides if (lang.rtl) LayoutDirection.Rtl else LayoutDirection.Ltr,
+                LocalTvKeyHandler provides { keyCode: Int -> tvKeyHandler?.invoke(keyCode) ?: false },
             ) {
                 CortinaTheme {
                     val sizeClass = calculateWindowSizeClass(this)

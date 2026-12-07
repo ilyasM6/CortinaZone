@@ -5,10 +5,13 @@ import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.AP
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import com.cortinazone.app.AppContainer
 import com.cortinazone.app.CortinaApp
 import com.cortinazone.app.data.ServerRepository
+import com.cortinazone.app.domain.model.Channel
 import com.cortinazone.app.domain.model.NowPlaying
 import com.cortinazone.app.domain.model.StreamRequest
+import com.cortinazone.app.domain.model.playableRef
 import com.cortinazone.app.domain.provider.ProviderFactory
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -24,13 +27,28 @@ sealed interface PlayerUiState {
 class PlayerViewModel(
     private val servers: ServerRepository,
     private val providers: ProviderFactory,
-    val nowPlaying: NowPlaying?,
+    private val container: AppContainer,
 ) : ViewModel() {
+
+    /** Chaîne / film / épisode en cours de lecture. */
+    var nowPlaying: NowPlaying? = container.nowPlaying
+        private set
+
+    /** Chaînes du bouquet courant : sert à la liste de zapping du lecteur. */
+    val queue: List<Channel> = container.liveQueue
 
     private val _state = MutableStateFlow<PlayerUiState>(PlayerUiState.Loading)
     val state: StateFlow<PlayerUiState> = _state.asStateFlow()
 
     init { load() }
+
+    /** Change de chaîne sans quitter le lecteur (liste de zapping). */
+    fun playChannel(channel: Channel) {
+        val np = NowPlaying(channel.playableRef(), channel.name)
+        container.nowPlaying = np
+        nowPlaying = np
+        load()
+    }
 
     /** (Re)résout le lien de lecture : utile pour Stalker, dont les liens expirent. */
     fun load() {
@@ -61,7 +79,7 @@ class PlayerViewModel(
         val Factory = viewModelFactory {
             initializer {
                 val app = this[APPLICATION_KEY] as CortinaApp
-                PlayerViewModel(app.container.servers, app.container.providers, app.container.nowPlaying)
+                PlayerViewModel(app.container.servers, app.container.providers, app.container)
             }
         }
     }

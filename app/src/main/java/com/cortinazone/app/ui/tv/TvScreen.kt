@@ -16,18 +16,26 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -38,6 +46,7 @@ import com.cortinazone.app.domain.model.Channel
 import com.cortinazone.app.domain.model.favoriteKey
 import com.cortinazone.app.ui.catalog.CatalogUiState
 import com.cortinazone.app.ui.components.TileCard
+import com.cortinazone.app.ui.components.requestTvFocus
 import com.cortinazone.app.ui.components.tvFocusBorder
 import com.cortinazone.app.ui.i18n.t
 import com.cortinazone.app.ui.i18n.tf
@@ -51,7 +60,8 @@ import com.cortinazone.app.ui.theme.TextSoft
 @Composable
 fun TvScreen(
     state: CatalogUiState,
-    onPlayChannel: (Channel) -> Unit,
+    resumeTick: Int = 0,
+    onPlayChannel: (Channel, List<Channel>) -> Unit,
     onToggleFavorite: (String) -> Unit,
 ) {
     var selectedCat by rememberSaveable { mutableStateOf<String?>(null) }
@@ -59,7 +69,37 @@ fun TvScreen(
     val visible = state.channels.filter { selectedCat == null || it.categoryId == selectedCat }
     val activeName = categories.firstOrNull { it.id == selectedCat }?.name ?: t("Toutes les chaînes")
 
-    Row(Modifier.fillMaxSize()) {
+    // Navigation télécommande : on arrive du rail sur la colonne « Paquetes »,
+    // OK ouvre le bouquet et place le focus sur la première chaîne.
+    val bouquetFocusByKey = remember { mutableMapOf<String, FocusRequester>() }
+    val channelFocus = remember { FocusRequester() }
+    var focusChannelTick by remember { mutableIntStateOf(0) }
+    var tvHasFocus by remember { mutableStateOf(false) }
+
+    // Au retour dans l'app (ex. RETOUR depuis le lecteur), on remet le focus sur
+    // le bouquet sélectionné pour retrouver immédiatement la colonne « Paquetes ».
+    // Compose peut replacer le focus sur le rail juste après notre demande : on
+    // réaffirme donc le focus tant qu'il n'est pas revenu dans l'écran TV.
+    LaunchedEffect(resumeTick) {
+        val key = selectedCat ?: "all"
+        val requester = bouquetFocusByKey.getOrPut(key) { FocusRequester() }
+        requestTvFocus(requester)
+        if (resumeTick == 0) return@LaunchedEffect
+        repeat(40) {
+            withFrameNanos { }
+            if (tvHasFocus) return@LaunchedEffect
+            runCatching { requester.requestFocus() }
+        }
+    }
+    LaunchedEffect(focusChannelTick) {
+        if (focusChannelTick > 0 && visible.isNotEmpty()) requestTvFocus(channelFocus)
+    }
+
+    Row(
+        Modifier
+            .fillMaxSize()
+            .onFocusChanged { tvHasFocus = it.hasFocus },
+    ) {
         Column(
             Modifier
                 .width(238.dp)
@@ -80,7 +120,11 @@ fun TvScreen(
                         name = t("Toutes les chaînes"),
                         count = state.channels.size,
                         selected = selectedCat == null,
-                        onClick = { selectedCat = null },
+                        modifier = Modifier.focusRequester(bouquetFocusByKey.getOrPut("all") { FocusRequester() }),
+                        onClick = {
+                            selectedCat = null
+                            focusChannelTick++
+                        },
                     )
                 }
                 items(categories, key = { it.id }) { cat ->
@@ -88,7 +132,11 @@ fun TvScreen(
                         name = cat.name,
                         count = state.channels.count { it.categoryId == cat.id },
                         selected = selectedCat == cat.id,
-                        onClick = { selectedCat = cat.id },
+                        modifier = Modifier.focusRequester(bouquetFocusByKey.getOrPut(cat.id) { FocusRequester() }),
+                        onClick = {
+                            selectedCat = cat.id
+                            focusChannelTick++
+                        },
                     )
                 }
             }
@@ -119,14 +167,16 @@ fun TvScreen(
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    items(visible, key = { it.id }) { ch ->
+                    itemsIndexed(visible, key = { _, ch -> ch.id }) { index, ch ->
                         Column {
                             TileCard(
                                 title = ch.name,
                                 imageUrl = ch.logoUrl,
                                 isLive = true,
-                                modifier = Modifier.fillMaxWidth(),
-                                onClick = { onPlayChannel(ch) },
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .then(if (index == 0) Modifier.focusRequester(channelFocus) else Modifier),
+                                onClick = { onPlayChannel(ch, visible) },
                             )
                             Row(Modifier.fillMaxWidth().padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
                                 ch.number?.let {
@@ -144,6 +194,9 @@ fun TvScreen(
                                     modifier = Modifier
                                         .clip(RoundedCornerShape(6.dp))
                                         .tvFocusBorder(shape = RoundedCornerShape(6.dp))
+                                        // L'étoile reste tactile mais ne capte plus le D-pad :
+                                        // la navigation télécommande passe de tuile en tuile.
+                                        .focusProperties { canFocus = false }
                                         .clickable { onToggleFavorite(ch.favoriteKey()) }
                                         .padding(horizontal = 6.dp, vertical = 2.dp),
                                 )
@@ -161,10 +214,11 @@ private fun BouquetRow(
     name: String,
     count: Int,
     selected: Boolean,
+    modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
     Row(
-        Modifier
+        modifier
             .fillMaxWidth()
             .padding(horizontal = 10.dp, vertical = 2.dp)
             .clip(RoundedCornerShape(8.dp))

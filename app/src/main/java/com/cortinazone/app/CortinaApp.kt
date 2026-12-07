@@ -7,6 +7,7 @@ import coil.disk.DiskCache
 import coil.memory.MemoryCache
 import com.cortinazone.app.data.FavoritesRepository
 import com.cortinazone.app.data.ServerRepository
+import com.cortinazone.app.domain.model.Channel
 import com.cortinazone.app.domain.model.NowPlaying
 import com.cortinazone.app.domain.provider.ProviderFactory
 import com.cortinazone.app.update.UpdateManager
@@ -29,6 +30,12 @@ class AppContainer(app: Application) {
 
     /** Élément à lire, posé avant de naviguer vers l'écran du lecteur. */
     @Volatile var nowPlaying: NowPlaying? = null
+
+    /**
+     * Chaînes du bouquet en cours de lecture. Le lecteur s'en sert pour afficher
+     * la liste de zapping (touche OK / flèche haut) et changer de chaîne.
+     */
+    @Volatile var liveQueue: List<Channel> = emptyList()
 }
 
 class CortinaApp : Application(), ImageLoaderFactory {

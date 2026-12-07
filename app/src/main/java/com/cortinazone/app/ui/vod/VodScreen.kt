@@ -13,8 +13,9 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Tab
@@ -24,11 +25,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -39,6 +43,7 @@ import com.cortinazone.app.domain.model.SeriesItem
 import com.cortinazone.app.domain.model.VodItem
 import com.cortinazone.app.ui.catalog.CatalogUiState
 import com.cortinazone.app.ui.components.TileCard
+import com.cortinazone.app.ui.components.requestTvFocus
 import com.cortinazone.app.ui.components.tvFocusBorder
 import com.cortinazone.app.ui.i18n.t
 import com.cortinazone.app.ui.i18n.tf
@@ -62,6 +67,21 @@ fun VodScreen(
     onSelectSeriesCategory: (String) -> Unit,
 ) {
     var tab by rememberSaveable { mutableStateOf(0) }
+    var focusPosters by remember { mutableStateOf(false) }
+    val categoryFocus = remember { FocusRequester() }
+    val posterFocus = remember { FocusRequester() }
+
+    LaunchedEffect(tab, state.vodCategories, state.seriesCategories) {
+        val cats = if (tab == 0) state.vodCategories else state.seriesCategories
+        if (cats.isNotEmpty()) requestTvFocus(categoryFocus)
+    }
+
+    LaunchedEffect(tab, state.vodLoading, state.seriesLoading, state.movies, state.series, focusPosters) {
+        if (!focusPosters) return@LaunchedEffect
+        val items = if (tab == 0) state.movies else state.series
+        val loading = if (tab == 0) state.vodLoading else state.seriesLoading
+        if (!loading && items.isNotEmpty() && requestTvFocus(posterFocus)) focusPosters = false
+    }
 
     LaunchedEffect(tab, state.vodCategories.isEmpty(), state.seriesCategories.isEmpty(), state.demo) {
         if (tab == 0) onEnsureVod() else onEnsureSeries()
@@ -80,13 +100,19 @@ fun VodScreen(
         ) {
             Tab(
                 selected = tab == 0,
-                onClick = { tab = 0 },
+                onClick = {
+                    tab = 0
+                    focusPosters = false
+                },
                 modifier = Modifier.tvFocusBorder(),
                 text = { Text(t("Películas")) },
             )
             Tab(
                 selected = tab == 1,
-                onClick = { tab = 1 },
+                onClick = {
+                    tab = 1
+                    focusPosters = false
+                },
                 modifier = Modifier.tvFocusBorder(),
                 text = { Text(t("Series")) },
             )
@@ -95,14 +121,18 @@ fun VodScreen(
         Box(Modifier.weight(1f).fillMaxWidth()) {
             Column(Modifier.fillMaxSize()) {
                 if (tab == 0) {
-                    CategoryStrip(state.vodCategories, state.vodCategoryId, onSelectVodCategory)
+                    CategoryStrip(state.vodCategories, state.vodCategoryId, categoryFocus, onSelect = {
+                        onSelectVodCategory(it)
+                        focusPosters = true
+                    })
                     VodContent(
                         loading = state.vodLoading,
                         error = state.vodError,
                         count = state.movies.size,
                         emptyText = t("Aucun film dans cette catégorie."),
-                    ) {
-                        items(state.movies, key = { "m-" + it.id }) { movie ->
+                        firstItemModifier = Modifier.focusRequester(posterFocus),
+                    ) { firstItem ->
+                        itemsIndexed(state.movies, key = { _, m -> "m-" + m.id }) { index, movie ->
                             TileCard(
                                 title = movie.title,
                                 subtitle = listOfNotNull(
@@ -111,26 +141,30 @@ fun VodScreen(
                                 ).joinToString(" · ").ifBlank { null },
                                 imageUrl = movie.posterUrl,
                                 aspectRatio = 2f / 3f,
-                                modifier = Modifier.fillMaxWidth(),
+                                modifier = Modifier.fillMaxWidth().then(if (index == 0) firstItem else Modifier),
                                 onClick = { onPlayMovie(movie) },
                             )
                         }
                     }
                 } else {
-                    CategoryStrip(state.seriesCategories, state.seriesCategoryId, onSelectSeriesCategory)
+                    CategoryStrip(state.seriesCategories, state.seriesCategoryId, categoryFocus, onSelect = {
+                        onSelectSeriesCategory(it)
+                        focusPosters = true
+                    })
                     VodContent(
                         loading = state.seriesLoading,
                         error = state.seriesError,
                         count = state.series.size,
                         emptyText = t("Aucune série dans cette catégorie."),
-                    ) {
-                        items(state.series, key = { "s-" + it.id }) { serie ->
+                        firstItemModifier = Modifier.focusRequester(posterFocus),
+                    ) { firstItem ->
+                        itemsIndexed(state.series, key = { _, s -> "s-" + s.id }) { index, serie ->
                             TileCard(
                                 title = serie.title,
                                 subtitle = serie.year,
                                 imageUrl = serie.posterUrl,
                                 aspectRatio = 2f / 3f,
-                                modifier = Modifier.fillMaxWidth(),
+                                modifier = Modifier.fillMaxWidth().then(if (index == 0) firstItem else Modifier),
                                 onClick = { onOpenSeries(serie) },
                             )
                         }
@@ -145,6 +179,7 @@ fun VodScreen(
 private fun CategoryStrip(
     categories: List<Category>,
     selectedId: String?,
+    firstFocus: FocusRequester? = null,
     onSelect: (String) -> Unit,
 ) {
     if (categories.isEmpty()) return
@@ -153,7 +188,7 @@ private fun CategoryStrip(
         contentPadding = PaddingValues(horizontal = 24.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        items(categories, key = { "cat-" + it.id }) { cat ->
+        itemsIndexed(categories, key = { _, cat -> "cat-" + cat.id }) { index, cat ->
             val selected = cat.id == selectedId
             Text(
                 cat.name,
@@ -163,6 +198,7 @@ private fun CategoryStrip(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier
+                    .then(if (index == 0 && firstFocus != null) Modifier.focusRequester(firstFocus) else Modifier)
                     .clip(RoundedCornerShape(18.dp))
                     .background(if (selected) AccentOrange else Surface1)
                     .tvFocusBorder(shape = RoundedCornerShape(18.dp))
@@ -179,7 +215,8 @@ private fun VodContent(
     error: String?,
     count: Int,
     emptyText: String,
-    content: LazyGridScope.() -> Unit,
+    firstItemModifier: Modifier = Modifier,
+    content: LazyGridScope.(Modifier) -> Unit,
 ) {
     Box(Modifier.fillMaxSize()) {
         when {
@@ -207,8 +244,9 @@ private fun VodContent(
                 contentPadding = PaddingValues(start = 24.dp, end = 24.dp, top = 6.dp, bottom = 28.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
-                content = content,
-            )
+            ) {
+                content(firstItemModifier)
+            }
         }
     }
 }

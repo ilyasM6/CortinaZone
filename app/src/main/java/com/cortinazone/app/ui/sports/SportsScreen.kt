@@ -9,11 +9,15 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -21,6 +25,7 @@ import androidx.compose.ui.unit.sp
 import com.cortinazone.app.domain.model.Channel
 import com.cortinazone.app.domain.model.SportEvent
 import com.cortinazone.app.ui.components.MatchPosterCard
+import com.cortinazone.app.ui.components.requestTvFocus
 import com.cortinazone.app.ui.i18n.t
 import com.cortinazone.app.ui.i18n.tf
 import com.cortinazone.app.ui.theme.TextSoft
@@ -29,8 +34,13 @@ import com.cortinazone.app.ui.theme.TextSoft
 @Composable
 fun SportsScreen(
     events: List<SportEvent>,
-    onPlayChannel: (Channel) -> Unit,
+    onPlayChannel: (Channel, List<Channel>) -> Unit,
 ) {
+    val firstFocus = remember { FocusRequester() }
+    LaunchedEffect(events.isNotEmpty()) {
+        if (events.isNotEmpty()) requestTvFocus(firstFocus)
+    }
+
     Column(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 14.dp, bottom = 10.dp)) {
             Text(t("Deporte en directo"), color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Bold)
@@ -58,11 +68,13 @@ fun SportsScreen(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                items(events, key = { it.id }) { event ->
+                itemsIndexed(events, key = { _, event -> event.id }) { index, event ->
                     MatchPosterCard(
                         event = event,
-                        onPlay = { event.channels.firstOrNull()?.let(onPlayChannel) },
-                        modifier = Modifier.fillMaxWidth(),
+                        onPlay = { event.channels.firstOrNull()?.let { onPlayChannel(it, event.channels) } },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .then(if (index == 0) Modifier.focusRequester(firstFocus) else Modifier),
                     )
                 }
             }

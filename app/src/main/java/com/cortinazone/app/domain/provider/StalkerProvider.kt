@@ -5,10 +5,13 @@ import com.cortinazone.app.data.safeCall
 import com.cortinazone.app.data.strOrNull
 import com.cortinazone.app.domain.model.*
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.OkHttpClient
+import okhttp3.Request
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -301,14 +304,54 @@ class StalkerProvider(
             "forced_storage" to "undefined", "disable_ad" to "0", "download" to "0",
         ) as? JSONObject
         val raw = res?.strOrNull("cmd") ?: cmd
-        val url = Regex("https?://\\S+").find(raw)?.value ?: error("Aucune URL de flux reçue du portail")
-        if (url.contains("://localhost")) error("Lien non résolu par le portail (abonnement ou MAC non autorisé ?)")
+        val playUrl = Regex("https?://\\S+").find(raw)?.value ?: error("Aucune URL de flux reçue du portail")
+        if (playUrl.contains("://localhost")) error("Lien non résolu par le portail (abonnement ou MAC non autorisé ?)")
+
+        val (url, bypassVpn) = resolvePlayUrl(playUrl)
+        if (url.contains("://localhost")) {
+            error("Lien non résolu par le portail (abonnement ou MAC non autorisé ?)")
+        }
         StreamRequest(
             url = url,
             headers = mapOf("User-Agent" to userAgent, "X-User-Agent" to "Model: MAG250; Link: WiFi"),
             isLive = ref.kind == ContentType.LIVE,
+            bypassVpn = bypassVpn,
         )
     }
+
+    /**
+     * Certains portails répondent 302 vers le vrai serveur de diffusion (souvent
+     * une IP distincte que le fournisseur refuse si le VPN est actif). On résout
+     * la redirection ici, via le réseau par défaut (VPN) : le lecteur ne joindra
+     * plus que le serveur final et pourra basculer sur le réseau sous-jacent.
+     */
+    private suspend fun resolvePlayUrl(playUrl: String): Pair<String, Boolean> =
+        withContext(Dispatchers.IO) {
+            val noRedirects = client.newBuilder()
+                .followRedirects(false)
+                .followSslRedirects(false)
+                .build()
+            val request = Request.Builder()
+                .url(playUrl)
+                .header("User-Agent", userAgent)
+                .header("X-User-Agent", "Model: MAG250; Link: WiFi")
+                .build()
+
+            val location = runCatching {
+                noRedirects.newCall(request).execute().use { resp ->
+                    resp.header("Location")?.let { loc ->
+                        resp.request.url.resolve(loc)?.toString() ?: loc
+                    }
+                }
+            }.getOrNull()
+
+            if (location.isNullOrBlank()) return@withContext playUrl to false
+
+            val portalHost = runCatching { root.toHttpUrl().host }.getOrDefault("")
+            val targetHost = runCatching { location.toHttpUrl().host }.getOrDefault("")
+            val bypass = portalHost.isNotBlank() && targetHost.isNotBlank() && targetHost != portalHost
+            location to bypass
+        }
 
     // ---- utilitaires ----
 

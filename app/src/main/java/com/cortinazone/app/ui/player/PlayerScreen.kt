@@ -5,9 +5,16 @@ package com.cortinazone.app.ui.player
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
+import android.view.KeyEvent
 import android.view.View
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.OutlinedButton
@@ -15,12 +22,19 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
@@ -32,17 +46,24 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
+import androidx.media3.datasource.DataSource
 import androidx.media3.datasource.DefaultHttpDataSource
 import androidx.media3.datasource.HttpDataSource
+import androidx.media3.datasource.okhttp.OkHttpDataSource
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.ui.PlayerView
+import com.cortinazone.app.domain.model.Channel
+import com.cortinazone.app.domain.model.ContentType
 import com.cortinazone.app.domain.model.StreamRequest
 import com.cortinazone.app.ui.components.tvFocusBorder
 import com.cortinazone.app.ui.i18n.t
 import com.cortinazone.app.ui.i18n.tf
 import com.cortinazone.app.ui.theme.AccentOrange
 import com.cortinazone.app.ui.theme.TextSoft
+import com.cortinazone.app.util.NetworkBypass
+import okhttp3.OkHttpClient
+import java.util.concurrent.TimeUnit
 
 @Composable
 fun PlayerScreen(
@@ -51,6 +72,11 @@ fun PlayerScreen(
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     ImmersiveMode()
+
+    // Liste des chaînes du bouquet courant : ouverte avec OK ou la flèche haut.
+    var showChannels by remember { mutableStateOf(false) }
+    val queue = vm.queue
+    val canZap = queue.isNotEmpty() && vm.nowPlaying?.ref?.kind == ContentType.LIVE
 
     Box(Modifier.fillMaxSize().background(Color.Black)) {
         when (val s = state) {
@@ -61,6 +87,8 @@ fun PlayerScreen(
                 VideoSurface(
                     request = s.request,
                     title = vm.nowPlaying?.title,
+                    canZap = canZap,
+                    onShowChannels = { showChannels = true },
                     onError = vm::onPlaybackError,
                 )
 
@@ -78,26 +106,57 @@ fun PlayerScreen(
                 }
         }
     }
+
+    if (showChannels && canZap) {
+        ChannelListOverlay(
+            channels = queue,
+            currentId = vm.nowPlaying?.ref?.id,
+            // La liste reste ouverte après OK : on peut enchaîner ↑/↓ + OK
+            // pour zapper plusieurs chaînes. « Retour » ferme le panneau.
+            onSelect = { ch -> vm.playChannel(ch) },
+            onClose = { showChannels = false },
+        )
+    }
 }
 
 @Composable
 private fun VideoSurface(
     request: StreamRequest,
     title: String?,
+    canZap: Boolean,
+    onShowChannels: () -> Unit,
     onError: (String) -> Unit,
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     var controllerVisible by remember { mutableStateOf(true) }
 
+    // Valeurs toujours à jour lues depuis la vue Android (focus hors Compose).
+    val canZapState = rememberUpdatedState(canZap)
+    val showChannelsState = rememberUpdatedState(onShowChannels)
+
     val player = remember(request) {
         val ua = request.headers["User-Agent"]
-        val dataSource = DefaultHttpDataSource.Factory()
-            .setAllowCrossProtocolRedirects(true)
-            .setConnectTimeoutMs(15_000)
-            .setReadTimeoutMs(30_000)
-            .setDefaultRequestProperties(request.headers - "User-Agent")
-            .apply { if (ua != null) setUserAgent(ua) }
+        val network = if (request.bypassVpn) NetworkBypass.underlyingNetwork(context) else null
+        val dataSource: DataSource.Factory = if (network != null) {
+            // Le fournisseur refuse le VPN sur son serveur de diffusion : on
+            // sort uniquement les connexions du lecteur par le Wi-Fi / mobile.
+            val client = OkHttpClient.Builder()
+                .socketFactory(NetworkBypass.BoundSocketFactory(network))
+                .connectTimeout(15, TimeUnit.SECONDS)
+                .readTimeout(30, TimeUnit.SECONDS)
+                .build()
+            OkHttpDataSource.Factory(client)
+                .setDefaultRequestProperties(request.headers - "User-Agent")
+                .apply { if (ua != null) setUserAgent(ua) }
+        } else {
+            DefaultHttpDataSource.Factory()
+                .setAllowCrossProtocolRedirects(true)
+                .setConnectTimeoutMs(15_000)
+                .setReadTimeoutMs(30_000)
+                .setDefaultRequestProperties(request.headers - "User-Agent")
+                .apply { if (ua != null) setUserAgent(ua) }
+        }
 
         ExoPlayer.Builder(context)
             .setMediaSourceFactory(DefaultMediaSourceFactory(context).setDataSourceFactory(dataSource))
@@ -139,7 +198,25 @@ private fun VideoSurface(
         AndroidView(
             modifier = Modifier.fillMaxSize(),
             factory = { ctx ->
-                PlayerView(ctx).apply {
+                object : PlayerView(ctx) {
+                    /**
+                     * Télécommande : OK et flèche haut ouvrent la liste des chaînes
+                     * du bouquet au lieu des commandes de lecture.
+                     */
+                    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+                        if (canZapState.value && event.action == KeyEvent.ACTION_DOWN) {
+                            when (event.keyCode) {
+                                KeyEvent.KEYCODE_DPAD_UP,
+                                KeyEvent.KEYCODE_DPAD_CENTER,
+                                KeyEvent.KEYCODE_ENTER -> {
+                                    showChannelsState.value()
+                                    return true
+                                }
+                            }
+                        }
+                        return super.dispatchKeyEvent(event)
+                    }
+                }.apply {
                     this.player = player
                     useController = true
                     controllerShowTimeoutMs = 4000
@@ -155,13 +232,114 @@ private fun VideoSurface(
             },
             update = { it.player = player },
         )
-        if (controllerVisible && title != null) {
-            Text(
-                title,
-                color = Color.White,
-                fontSize = 16.sp,
-                modifier = Modifier.align(Alignment.TopStart).padding(24.dp),
-            )
+        if (controllerVisible) {
+            Column(Modifier.align(Alignment.TopStart).padding(24.dp)) {
+                if (title != null) {
+                    Text(title, color = Color.White, fontSize = 16.sp)
+                }
+                Text(
+                    t("RETOUR : bouquets · OK : liste des chaînes"),
+                    color = TextSoft,
+                    fontSize = 12.sp,
+                )
+            }
+        }
+    }
+}
+
+/**
+ * Panneau de zapping : liste des chaînes du bouquet courant.
+ * S'ouvre avec OK / flèche haut, se navigue au D-pad, se valide avec OK.
+ */
+@Composable
+private fun ChannelListOverlay(
+    channels: List<Channel>,
+    currentId: String?,
+    onSelect: (Channel) -> Unit,
+    onClose: () -> Unit,
+) {
+    val currentIndex = channels.indexOfFirst { it.id == currentId }.let { if (it < 0) 0 else it }
+    val listState = rememberLazyListState(initialFirstVisibleItemIndex = currentIndex)
+    val focus = remember { FocusRequester() }
+
+    BackHandler(onBack = onClose)
+    LaunchedEffect(currentIndex) {
+        runCatching { focus.requestFocus() }
+    }
+
+    Dialog(
+        onDismissRequest = onClose,
+        properties = DialogProperties(
+            usePlatformDefaultWidth = false,
+            decorFitsSystemWindows = false,
+        ),
+    ) {
+        BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.55f))) {
+            val panelWidth = (maxWidth * 0.44f).coerceIn(300.dp, 480.dp)
+            Column(
+                Modifier
+                    .align(Alignment.CenterEnd)
+                    .fillMaxHeight()
+                    .width(panelWidth)
+                    .background(Color(0xF20C1424))
+                    .padding(vertical = 18.dp),
+            ) {
+                Text(
+                    t("Chaînes"),
+                    color = Color.White,
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(horizontal = 20.dp),
+                )
+                Text(
+                    t("OK : regarder · ↑/↓ : chaînes · Retour : fermer"),
+                    color = TextSoft,
+                    fontSize = 12.sp,
+                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
+                )
+
+                LazyColumn(
+                    state = listState,
+                    modifier = Modifier.weight(1f).padding(top = 8.dp),
+                ) {
+                    itemsIndexed(channels, key = { _, ch -> ch.id }) { index, ch ->
+                        val isCurrent = ch.id == currentId
+                        Row(
+                            Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 10.dp, vertical = 2.dp)
+                                .then(
+                                    if (index == currentIndex) Modifier.focusRequester(focus)
+                                    else Modifier
+                                )
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(
+                                    if (isCurrent) AccentOrange.copy(alpha = 0.18f)
+                                    else Color.Transparent
+                                )
+                                .tvFocusBorder(shape = RoundedCornerShape(8.dp))
+                                .clickable { onSelect(ch) }
+                                .padding(horizontal = 12.dp, vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                ch.number?.toString() ?: "•",
+                                color = if (isCurrent) AccentOrange else TextSoft,
+                                fontSize = 12.sp,
+                                modifier = Modifier.width(38.dp),
+                            )
+                            Text(
+                                ch.name,
+                                color = if (isCurrent) AccentOrange else Color.White,
+                                fontSize = 15.sp,
+                                fontWeight = if (isCurrent) FontWeight.SemiBold else FontWeight.Normal,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    }
+                }
+            }
         }
     }
 }

@@ -108,6 +108,8 @@ data class StreamRequest(
     val url: String,
     val headers: Map<String, String> = emptyMap(),
     val isLive: Boolean = true,
+    /** Force la lecture à sortir par le réseau sous-jacent (contourne le VPN). */
+    val bypassVpn: Boolean = false,
 )
 
 /** Match sportif pour l'écran « Deporte en directo » (déduit des noms de chaînes). */

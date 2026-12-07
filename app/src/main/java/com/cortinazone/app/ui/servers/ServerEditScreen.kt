@@ -9,6 +9,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -54,6 +56,10 @@ fun ServerEditScreen(serverId: String?, onDone: () -> Unit) {
     var testing by remember { mutableStateOf(false) }
     var testMsg by remember { mutableStateOf<String?>(null) }
     var testOk by remember { mutableStateOf(false) }
+
+    // TV : focus initial sur « Annuler » pour que le D-pad fonctionne sans clavier.
+    val cancelFocus = remember { FocusRequester() }
+    LaunchedEffect(Unit) { runCatching { cancelFocus.requestFocus() } }
 
     fun build(): ServerProfile? {
         val id = existing?.id ?: UUID.randomUUID().toString()
@@ -153,7 +159,7 @@ fun ServerEditScreen(serverId: String?, onDone: () -> Unit) {
                 else { container.servers.upsert(srv); onDone() }
             }, modifier = Modifier.tvFocusBorder()) { Text(t("Enregistrer")) }
 
-            TextButton(onClick = onDone, modifier = Modifier.tvFocusBorder()) { Text(t("Annuler")) }
+            TextButton(onClick = onDone, modifier = Modifier.tvFocusBorder().focusRequester(cancelFocus)) { Text(t("Annuler")) }
         }
     }
 }

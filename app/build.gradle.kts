@@ -11,10 +11,11 @@ android {
 
     defaultConfig {
         applicationId = "com.cortinazone.app"
-        minSdk = 24
-        targetSdk = 35
-        versionCode = 21
-        versionName = "0.6.2"
+        minSdk = 23
+        // Baissee pour etre installable sur les boxes Android TV anciennes (Mi Box S p212 / Android 6.0.1).
+        targetSdk = 23
+        versionCode = 24
+        versionName = "0.6.5"
     }
 
     buildTypes {
@@ -55,6 +56,7 @@ dependencies {
 
     implementation("androidx.media3:media3-exoplayer:1.4.1")
     implementation("androidx.media3:media3-exoplayer-hls:1.4.1")
+    implementation("androidx.media3:media3-datasource-okhttp:1.4.1")
     implementation("androidx.media3:media3-ui:1.4.1")
 
     // Lecture de code QR (caméra + import d'image)

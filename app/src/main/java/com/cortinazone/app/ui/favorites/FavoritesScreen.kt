@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
@@ -20,8 +21,12 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -32,6 +37,7 @@ import com.cortinazone.app.domain.model.VodItem
 import com.cortinazone.app.domain.model.favoriteKey
 import com.cortinazone.app.ui.catalog.CatalogUiState
 import com.cortinazone.app.ui.components.TileCard
+import com.cortinazone.app.ui.components.requestTvFocus
 import com.cortinazone.app.ui.components.tvFocusBorder
 import com.cortinazone.app.ui.i18n.t
 import com.cortinazone.app.ui.i18n.tf
@@ -42,7 +48,7 @@ import com.cortinazone.app.ui.theme.TextSoft
 @Composable
 fun FavoritesScreen(
     state: CatalogUiState,
-    onPlayChannel: (Channel) -> Unit,
+    onPlayChannel: (Channel, List<Channel>) -> Unit,
     onPlayMovie: (VodItem) -> Unit,
     onOpenSeries: (SeriesItem) -> Unit,
     onOpenVod: () -> Unit,
@@ -52,6 +58,11 @@ fun FavoritesScreen(
     val movies = state.movies.filter { it.favoriteKey() in state.favorites }
     val series = state.series.filter { it.favoriteKey() in state.favorites }
     val total = channels.size + movies.size + series.size
+
+    val firstFocus = remember { FocusRequester() }
+    LaunchedEffect(total, channels.size, movies.size, series.size) {
+        if (total > 0) requestTvFocus(firstFocus)
+    }
 
     Column(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 14.dp, bottom = 10.dp)) {
@@ -82,14 +93,16 @@ fun FavoritesScreen(
                         contentPadding = PaddingValues(horizontal = 24.dp),
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
-                        items(channels, key = { "fc-" + it.id }) { ch ->
+                        itemsIndexed(channels, key = { _, ch -> "fc-" + ch.id }) { index, ch ->
                             Box {
                                 TileCard(
                                     title = ch.name,
                                     imageUrl = ch.logoUrl,
                                     isLive = true,
-                                    modifier = Modifier.width(170.dp),
-                                    onClick = { onPlayChannel(ch) },
+                                    modifier = Modifier
+                                        .width(170.dp)
+                                        .then(if (index == 0) Modifier.focusRequester(firstFocus) else Modifier),
+                                    onClick = { onPlayChannel(ch, channels) },
                                 )
                                 RemoveFavoriteButton(onClick = { onToggleFavorite(ch.favoriteKey()) })
                             }
@@ -105,14 +118,22 @@ fun FavoritesScreen(
                         contentPadding = PaddingValues(horizontal = 24.dp),
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
-                        items(movies, key = { "fm-" + it.id }) { movie ->
+                        itemsIndexed(movies, key = { _, movie -> "fm-" + movie.id }) { index, movie ->
                             Box {
                                 TileCard(
                                     title = movie.title,
                                     subtitle = movie.year,
                                     imageUrl = movie.posterUrl,
                                     aspectRatio = 2f / 3f,
-                                    modifier = Modifier.width(118.dp),
+                                    modifier = Modifier
+                                        .width(118.dp)
+                                        .then(
+                                            if (index == 0 && channels.isEmpty() && movies.isNotEmpty()) {
+                                                Modifier.focusRequester(firstFocus)
+                                            } else {
+                                                Modifier
+                                            },
+                                        ),
                                     onClick = { onPlayMovie(movie) },
                                 )
                                 RemoveFavoriteButton(onClick = { onToggleFavorite(movie.favoriteKey()) })
@@ -129,14 +150,22 @@ fun FavoritesScreen(
                         contentPadding = PaddingValues(horizontal = 24.dp),
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
-                        items(series, key = { "fs-" + it.id }) { serie ->
+                        itemsIndexed(series, key = { _, serie -> "fs-" + serie.id }) { index, serie ->
                             Box {
                                 TileCard(
                                     title = serie.title,
                                     subtitle = serie.year,
                                     imageUrl = serie.posterUrl,
                                     aspectRatio = 2f / 3f,
-                                    modifier = Modifier.width(118.dp),
+                                    modifier = Modifier
+                                        .width(118.dp)
+                                        .then(
+                                            if (index == 0 && channels.isEmpty() && movies.isEmpty()) {
+                                                Modifier.focusRequester(firstFocus)
+                                            } else {
+                                                Modifier
+                                            },
+                                        ),
                                     onClick = { onOpenSeries(serie) },
                                 )
                                 RemoveFavoriteButton(onClick = { onToggleFavorite(serie.favoriteKey()) })

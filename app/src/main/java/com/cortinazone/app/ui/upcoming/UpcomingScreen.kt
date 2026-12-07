@@ -13,14 +13,17 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -29,6 +32,7 @@ import androidx.compose.ui.unit.sp
 import com.cortinazone.app.domain.model.Channel
 import com.cortinazone.app.domain.model.EpgEntry
 import com.cortinazone.app.ui.catalog.CatalogUiState
+import com.cortinazone.app.ui.components.requestTvFocus
 import com.cortinazone.app.ui.components.tvFocusBorder
 import com.cortinazone.app.ui.i18n.t
 import com.cortinazone.app.ui.theme.AccentOrange
@@ -43,12 +47,16 @@ import java.util.Locale
 @Composable
 fun UpcomingScreen(
     state: CatalogUiState,
-    onPlayChannel: (Channel) -> Unit,
+    onPlayChannel: (Channel, List<Channel>) -> Unit,
 ) {
     val now = remember { System.currentTimeMillis() }
     val current = state.epg.firstOrNull { now in it.startMillis until it.endMillis }
     val upcoming = state.epg.filter { it.startMillis > now }.sortedBy { it.startMillis }
     val channel = state.epgChannel ?: state.hero?.channel
+    val firstFocus = remember { FocusRequester() }
+    LaunchedEffect(current != null, upcoming.size) {
+        if (current != null || upcoming.isNotEmpty()) requestTvFocus(firstFocus)
+    }
 
     Column(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 14.dp, bottom = 10.dp)) {
@@ -84,7 +92,8 @@ fun UpcomingScreen(
                     ProgrammeRow(
                         entry = entry,
                         highlighted = true,
-                        onClick = { channel?.let(onPlayChannel) },
+                        modifier = Modifier.focusRequester(firstFocus),
+                        onClick = { channel?.let { onPlayChannel(it, listOf(it)) } },
                     )
                 }
             }
@@ -98,11 +107,19 @@ fun UpcomingScreen(
                         modifier = Modifier.padding(top = 14.dp, bottom = 2.dp),
                     )
                 }
-                items(upcoming, key = { "epg-" + it.channelId + "-" + it.startMillis }) { entry ->
+                itemsIndexed(
+                    upcoming,
+                    key = { _, entry -> "epg-" + entry.channelId + "-" + entry.startMillis },
+                ) { index, entry ->
                     ProgrammeRow(
                         entry = entry,
                         highlighted = false,
-                        onClick = { channel?.let(onPlayChannel) },
+                        modifier = if (index == 0 && current == null) {
+                            Modifier.focusRequester(firstFocus)
+                        } else {
+                            Modifier
+                        },
+                        onClick = { channel?.let { onPlayChannel(it, listOf(it)) } },
                     )
                 }
             }
@@ -111,9 +128,14 @@ fun UpcomingScreen(
 }
 
 @Composable
-private fun ProgrammeRow(entry: EpgEntry, highlighted: Boolean, onClick: () -> Unit) {
+private fun ProgrammeRow(
+    entry: EpgEntry,
+    highlighted: Boolean,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
     Row(
-        Modifier
+        modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
             .background(if (highlighted) AccentOrange.copy(alpha = 0.14f) else Surface1.copy(alpha = 0.55f))

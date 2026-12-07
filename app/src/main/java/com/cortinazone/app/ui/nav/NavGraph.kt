@@ -2,10 +2,16 @@ package com.cortinazone.app.ui.nav
 
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.cortinazone.app.CortinaApp
@@ -34,11 +40,20 @@ fun CortinaNavHost(widthClass: WindowWidthSizeClass) {
     val nav = rememberNavController()
     val container = (LocalContext.current.applicationContext as CortinaApp).container
 
+    // Incrémenté chaque fois qu'on revient sur l'écran principal (ex. sortie du
+    // lecteur avec RETOUR) : permet aux écrans de replacer le focus D-pad.
+    val entry by nav.currentBackStackEntryAsState()
+    var mainResumeTick by remember { mutableIntStateOf(0) }
+    val onMain = entry?.destination?.route == Routes.MAIN
+    LaunchedEffect(onMain) { if (onMain) mainResumeTick++ }
+
     NavHost(navController = nav, startDestination = Routes.MAIN) {
         composable(Routes.MAIN) {
             MainShell(
                 widthClass = widthClass,
-                onPlayChannel = { channel ->
+                resumeTick = mainResumeTick,
+                onPlayChannel = { channel, queue ->
+                    container.liveQueue = queue
                     container.nowPlaying = NowPlaying(channel.playableRef(), channel.name)
                     nav.navigate(Routes.PLAYER)
                 },
