@@ -1,9 +1,9 @@
 {
-    "versionCode":  26,
-    "versionName":  "0.6.7",
+    "versionCode":  27,
+    "versionName":  "0.6.8",
     "apkUrl":  "https://github.com/ilyasM6/CortinaZone/releases/latest/download/CortinaZone.apk",
-    "changelog":  "Couleur d\u0027accent bleue dans toute l\u0027application\nNouveau bouton « Mettre à jour l\u0027application » dans Ajustes, au-dessus de « À propos de CortinaZone »\nIl vérifie et propose la mise à jour même si elle a été ignorée ou reportée au démarrage",
+    "changelog":  "Couleur d\u0027accent bleue dans toute l\u0027application\nNouveau bouton « Mettre à jour l\u0027application » dans Ajustes, au-dessus de « À propos de CortinaZone »\nInstallation des mises à jour réparée sur les anciennes box Android 6\nLa vérification forcée ignore « Plus tard » et « Ignorer »",
     "mandatory":  false,
-    "sizeBytes":  48761318,
-    "sha256":  "a955dd0467685d9c914cb74df6a77af6dbf683b1ffd5180f97517583924d7a40"
+    "sizeBytes":  48761309,
+    "sha256":  "529a8c18e47e2ee9454517a4c48ba5d1d8a939f84e6875417900e3d0e4cba206"
 }
