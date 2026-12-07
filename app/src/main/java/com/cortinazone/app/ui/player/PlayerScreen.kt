@@ -59,7 +59,7 @@ import com.cortinazone.app.domain.model.StreamRequest
 import com.cortinazone.app.ui.components.tvFocusBorder
 import com.cortinazone.app.ui.i18n.t
 import com.cortinazone.app.ui.i18n.tf
-import com.cortinazone.app.ui.theme.AccentOrange
+import com.cortinazone.app.ui.theme.AccentBlue
 import com.cortinazone.app.ui.theme.TextSoft
 import com.cortinazone.app.util.NetworkBypass
 import okhttp3.OkHttpClient
@@ -81,7 +81,7 @@ fun PlayerScreen(
     Box(Modifier.fillMaxSize().background(Color.Black)) {
         when (val s = state) {
             PlayerUiState.Loading ->
-                CircularProgressIndicator(Modifier.align(Alignment.Center), color = AccentOrange)
+                CircularProgressIndicator(Modifier.align(Alignment.Center), color = AccentBlue)
 
             is PlayerUiState.Ready ->
                 VideoSurface(
@@ -314,7 +314,7 @@ private fun ChannelListOverlay(
                                 )
                                 .clip(RoundedCornerShape(8.dp))
                                 .background(
-                                    if (isCurrent) AccentOrange.copy(alpha = 0.18f)
+                                    if (isCurrent) AccentBlue.copy(alpha = 0.18f)
                                     else Color.Transparent
                                 )
                                 .tvFocusBorder(shape = RoundedCornerShape(8.dp))
@@ -324,13 +324,13 @@ private fun ChannelListOverlay(
                         ) {
                             Text(
                                 ch.number?.toString() ?: "•",
-                                color = if (isCurrent) AccentOrange else TextSoft,
+                                color = if (isCurrent) AccentBlue else TextSoft,
                                 fontSize = 12.sp,
                                 modifier = Modifier.width(38.dp),
                             )
                             Text(
                                 ch.name,
-                                color = if (isCurrent) AccentOrange else Color.White,
+                                color = if (isCurrent) AccentBlue else Color.White,
                                 fontSize = 15.sp,
                                 fontWeight = if (isCurrent) FontWeight.SemiBold else FontWeight.Normal,
                                 maxLines = 1,

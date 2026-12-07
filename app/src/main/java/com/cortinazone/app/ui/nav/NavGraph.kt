@@ -74,6 +74,7 @@ fun CortinaNavHost(widthClass: WindowWidthSizeClass) {
                     nav.navigate(Routes.PLAYER)
                 },
                 onOpenServers = { nav.navigate(Routes.SERVERS) },
+                onCheckUpdates = { container.updates.check(force = true) },
             )
         }
         composable(Routes.SERVERS) {

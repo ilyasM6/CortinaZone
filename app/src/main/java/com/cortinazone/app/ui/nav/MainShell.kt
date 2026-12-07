@@ -75,7 +75,7 @@ import com.cortinazone.app.ui.i18n.t
 import com.cortinazone.app.ui.settings.SettingsScreen
 import com.cortinazone.app.ui.settings.AboutOverlay
 import com.cortinazone.app.ui.sports.SportsScreen
-import com.cortinazone.app.ui.theme.AccentOrange
+import com.cortinazone.app.ui.theme.AccentBlue
 import com.cortinazone.app.ui.theme.NightBlue
 import com.cortinazone.app.ui.theme.Surface1
 import com.cortinazone.app.ui.theme.TextSoft
@@ -98,6 +98,7 @@ fun MainShell(
     onPlayMovie: (VodItem) -> Unit,
     onPlaySeriesEpisode: (SeriesItem, Episode) -> Unit,
     onOpenServers: () -> Unit,
+    onCheckUpdates: () -> Unit = {},
     vm: CatalogViewModel = viewModel(factory = CatalogViewModel.Factory),
 ) {
     val state by vm.ui.collectAsStateWithLifecycle()
@@ -210,6 +211,7 @@ fun MainShell(
                 state = state,
                 onOpenServers = onOpenServers,
                 onRefresh = vm::refresh,
+                onCheckUpdate = onCheckUpdates,
                 onOpenAbout = { showAbout = true },
                 onRequestExit = { showExitDialog = true },
             )
@@ -346,7 +348,7 @@ private fun NavigationRailMenu(
     ) {
         Text(
             "CortinaZone",
-            color = AccentOrange,
+            color = AccentBlue,
             fontSize = 22.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(start = 8.dp, bottom = 18.dp),
@@ -414,7 +416,7 @@ private fun RailItem(
 ) {
     var focused by remember { mutableStateOf(false) }
     val active = selected || focused
-    val tint = if (active) AccentOrange else TextSoft
+    val tint = if (active) AccentBlue else TextSoft
     Row(
         Modifier
             .fillMaxWidth()
@@ -422,14 +424,14 @@ private fun RailItem(
             .clip(RoundedCornerShape(10.dp))
             .background(
                 when {
-                    focused -> AccentOrange.copy(alpha = 0.30f)
-                    selected -> AccentOrange.copy(alpha = 0.16f)
+                    focused -> AccentBlue.copy(alpha = 0.30f)
+                    selected -> AccentBlue.copy(alpha = 0.16f)
                     else -> Color.Transparent
                 },
             )
             .border(
                 width = if (focused) 2.dp else 0.dp,
-                color = AccentOrange,
+                color = AccentBlue,
                 shape = RoundedCornerShape(10.dp),
             )
             .onFocusChanged { focused = it.isFocused }
@@ -441,7 +443,7 @@ private fun RailItem(
         Spacer(Modifier.width(12.dp))
         Text(
             dest.label(),
-            color = if (active) AccentOrange else Color.White,
+            color = if (active) AccentBlue else Color.White,
             fontSize = 14.sp,
             fontWeight = if (active) FontWeight.Bold else FontWeight.Normal,
             maxLines = 2,

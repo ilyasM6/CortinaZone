@@ -50,7 +50,7 @@ import com.cortinazone.app.ui.components.requestTvFocus
 import com.cortinazone.app.ui.components.tvFocusBorder
 import com.cortinazone.app.ui.i18n.t
 import com.cortinazone.app.ui.i18n.tf
-import com.cortinazone.app.ui.theme.AccentOrange
+import com.cortinazone.app.ui.theme.AccentBlue
 import com.cortinazone.app.ui.theme.Surface1
 import com.cortinazone.app.ui.theme.TextSoft
 
@@ -189,7 +189,7 @@ fun TvScreen(
                                 } ?: Spacer(Modifier.weight(1f))
                                 Text(
                                     "★",
-                                    color = AccentOrange,
+                                    color = AccentBlue,
                                     fontSize = 16.sp,
                                     modifier = Modifier
                                         .clip(RoundedCornerShape(6.dp))
@@ -222,7 +222,7 @@ private fun BouquetRow(
             .fillMaxWidth()
             .padding(horizontal = 10.dp, vertical = 2.dp)
             .clip(RoundedCornerShape(8.dp))
-            .background(if (selected) AccentOrange.copy(alpha = 0.18f) else Color.Transparent)
+            .background(if (selected) AccentBlue.copy(alpha = 0.18f) else Color.Transparent)
             .tvFocusBorder(shape = RoundedCornerShape(8.dp))
             .clickable(onClick = onClick)
             .padding(horizontal = 10.dp, vertical = 9.dp),
@@ -230,7 +230,7 @@ private fun BouquetRow(
     ) {
         Text(
             name,
-            color = if (selected) AccentOrange else Color.White,
+            color = if (selected) AccentBlue else Color.White,
             fontSize = 13.sp,
             fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
             maxLines = 1,

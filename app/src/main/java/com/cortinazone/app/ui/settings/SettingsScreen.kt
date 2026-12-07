@@ -39,7 +39,7 @@ import com.cortinazone.app.ui.components.tvFocusBorder
 import com.cortinazone.app.ui.i18n.I18n
 import com.cortinazone.app.ui.i18n.Lang
 import com.cortinazone.app.ui.i18n.t
-import com.cortinazone.app.ui.theme.AccentOrange
+import com.cortinazone.app.ui.theme.AccentBlue
 import com.cortinazone.app.ui.theme.Surface1
 import com.cortinazone.app.ui.theme.TextSoft
 
@@ -49,6 +49,7 @@ fun SettingsScreen(
     state: CatalogUiState,
     onOpenServers: () -> Unit,
     onRefresh: () -> Unit,
+    onCheckUpdate: () -> Unit,
     onOpenAbout: () -> Unit,
     onRequestExit: () -> Unit,
 ) {
@@ -74,7 +75,7 @@ fun SettingsScreen(
                 .background(Surface1.copy(alpha = 0.55f))
                 .padding(18.dp),
         ) {
-            Text(t("Serveur actif"), color = AccentOrange, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+            Text(t("Serveur actif"), color = AccentBlue, fontSize = 12.sp, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(4.dp))
             Text(
                 state.server?.name ?: t("Aucun serveur — mode démonstration"),
@@ -104,7 +105,7 @@ fun SettingsScreen(
                 .background(Surface1.copy(alpha = 0.55f))
                 .padding(18.dp),
         ) {
-            Text(t("Catalogue"), color = AccentOrange, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+            Text(t("Catalogue"), color = AccentBlue, fontSize = 12.sp, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(8.dp))
             StatRow(t("Bouquets"), state.categories.size)
             StatRow(t("Chaînes"), state.channels.size)
@@ -122,7 +123,7 @@ fun SettingsScreen(
                 .background(Surface1.copy(alpha = 0.55f))
                 .padding(18.dp),
         ) {
-            Text(t("Langue"), color = AccentOrange, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+            Text(t("Langue"), color = AccentBlue, fontSize = 12.sp, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(10.dp))
             LanguageChips()
         }
@@ -136,7 +137,7 @@ fun SettingsScreen(
                 .background(Surface1.copy(alpha = 0.55f))
                 .padding(18.dp),
         ) {
-            Text(t("Application"), color = AccentOrange, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+            Text(t("Application"), color = AccentBlue, fontSize = 12.sp, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(8.dp))
             Text("CortinaZone ${BuildConfig.VERSION_NAME}", color = Color.White, fontSize = 15.sp)
             Text(t("Lecteur IPTV · Xtream, Stalker, M3U"), color = TextSoft, fontSize = 12.sp)
@@ -149,6 +150,13 @@ fun SettingsScreen(
                 )
             }
             Spacer(Modifier.height(14.dp))
+            Button(
+                onClick = onCheckUpdate,
+                modifier = Modifier.fillMaxWidth().tvFocusBorder(),
+            ) {
+                Text(t("Mettre à jour l'application"))
+            }
+            Spacer(Modifier.height(10.dp))
             OutlinedButton(
                 onClick = onOpenAbout,
                 modifier = Modifier.fillMaxWidth().tvFocusBorder(),
@@ -200,7 +208,7 @@ private fun LanguageChips() {
                 fontWeight = if (on) FontWeight.Bold else FontWeight.Normal,
                 modifier = Modifier
                     .clip(RoundedCornerShape(18.dp))
-                    .background(if (on) AccentOrange else Surface1)
+                    .background(if (on) AccentBlue else Surface1)
                     .tvFocusBorder(shape = RoundedCornerShape(18.dp))
                     .clickable { I18n.set(context, lang) }
                     .padding(horizontal = 16.dp, vertical = 9.dp),

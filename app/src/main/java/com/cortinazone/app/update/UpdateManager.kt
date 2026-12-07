@@ -131,8 +131,14 @@ class UpdateManager(private val context: Context, baseHttp: OkHttpClient) {
     val currentVersionName: String
         get() = runCatching { packageInfo().versionName.orEmpty() }.getOrDefault("")
 
-    /** Vérification silencieuse effectuée après l'écran de démarrage. */
-    fun check() {
+    /**
+     * Vérifie la version publiée sur GitHub.
+     *
+     * [force] = true est utilisé par le bouton « Mettre à jour » d'Ajustes :
+     * la vérification a lieu même si cette version avait été ignorée ou
+     * reportée, et l'utilisateur reçoit un retour (à jour, erreur réseau…).
+     */
+    fun check(force: Boolean = false) {
         if (_state.value is UpdateUiState.Downloading) return
         if (VERSION_URL.contains("OWNER/REPO")) return // URL pas encore configurée
 
@@ -143,7 +149,10 @@ class UpdateManager(private val context: Context, baseHttp: OkHttpClient) {
                     .header("Cache-Control", "no-cache")
                     .build()
                 http.newCall(request).execute().use { response ->
-                    if (!response.isSuccessful) return@use
+                    if (!response.isSuccessful) {
+                        if (force) _events.tryEmit(t("Impossible de vérifier les mises à jour. Réessayez plus tard."))
+                        return@use
+                    }
                     val body = response.body?.string().orEmpty()
                     if (body.isBlank()) return@use
                     val manifest = json.decodeFromString<VersionManifest>(body)
@@ -151,16 +160,17 @@ class UpdateManager(private val context: Context, baseHttp: OkHttpClient) {
                     val current = currentVersionCode()
                     if (manifest.versionCode <= current) {
                         _state.value = UpdateUiState.Hidden
+                        if (force) _events.tryEmit(t("CortinaZone est déjà à jour."))
                         return@use
                     }
 
-                    if (manifest.versionCode == prefs.getInt(KEY_IGNORED, 0)) {
+                    if (!force && manifest.versionCode == prefs.getInt(KEY_IGNORED, 0)) {
                         _state.value = UpdateUiState.Hidden
                         return@use
                     }
 
                     // « Plus tard » : ne pas réafficher la même version pendant 24 h.
-                    if (!manifest.mandatory &&
+                    if (!force && !manifest.mandatory &&
                         manifest.versionCode == prefs.getInt(KEY_SNOOZE_CODE, 0) &&
                         System.currentTimeMillis() < prefs.getLong(KEY_SNOOZE_UNTIL, 0L)
                     ) {
@@ -185,6 +195,7 @@ class UpdateManager(private val context: Context, baseHttp: OkHttpClient) {
             } catch (_: Throwable) {
                 // Pas de réseau, dépôt indisponible, JSON invalide : aucune gêne au démarrage.
                 _state.value = UpdateUiState.Hidden
+                if (force) _events.tryEmit(t("Impossible de vérifier les mises à jour. Vérifiez la connexion Internet."))
             }
         }
     }
@@ -299,11 +310,7 @@ class UpdateManager(private val context: Context, baseHttp: OkHttpClient) {
         }
 
         runCatching {
-            val uri = FileProvider.getUriForFile(
-                context,
-                "${context.packageName}.fileprovider",
-                file,
-            )
+            val uri = installUri(file)
             context.startActivity(
                 Intent(Intent.ACTION_VIEW).apply {
                     setDataAndType(uri, "application/vnd.android.package-archive")
@@ -314,6 +321,33 @@ class UpdateManager(private val context: Context, baseHttp: OkHttpClient) {
         }.onFailure {
             _events.tryEmit(t("Impossible d'ouvrir l'installateur Android."))
         }
+    }
+
+    /**
+     * URI remis à l'installateur Android.
+     *
+     * Depuis Android 7 (N), les URI `file://` sont interdits : on passe par le
+     * FileProvider (`content://`). Sur Android 6 et antérieurs (box Mi Box S),
+     * l'installateur ne sait pas ouvrir les URI `content://` : on copie l'APK
+     * sur le stockage externe de l'application et on utilise `file://`.
+     */
+    private fun installUri(file: File): Uri {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            return FileProvider.getUriForFile(
+                context,
+                "${context.packageName}.fileprovider",
+                file,
+            )
+        }
+        val dir = context.getExternalFilesDir(null)?.let { File(it, "updates") }
+            ?: return FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+        dir.mkdirs()
+        dir.listFiles()?.forEach { old ->
+            if (old.isFile && old.name != file.name) old.delete()
+        }
+        val target = File(dir, file.name)
+        file.copyTo(target, overwrite = true)
+        return Uri.fromFile(target)
     }
 
     /** Ferme le dialogue. « Plus tard » repousse la même version de 24 h. */

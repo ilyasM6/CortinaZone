@@ -37,7 +37,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.cortinazone.app.R
 import com.cortinazone.app.ui.i18n.t
-import com.cortinazone.app.ui.theme.AccentOrange
+import com.cortinazone.app.ui.theme.AccentBlue
 import com.cortinazone.app.ui.theme.NightBlue
 import com.cortinazone.app.ui.theme.TextSoft
 import kotlinx.coroutines.delay
@@ -128,7 +128,7 @@ fun SplashScreen(onFinished: () -> Unit) {
                 Modifier
                     .width(if (compact) 56.dp else 78.dp)
                     .height(3.dp)
-                    .background(AccentOrange, RoundedCornerShape(2.dp)),
+                    .background(AccentBlue, RoundedCornerShape(2.dp)),
             )
             Spacer(Modifier.height(if (compact) 26.dp else 34.dp))
             Image(

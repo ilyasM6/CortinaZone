@@ -67,7 +67,7 @@ import com.cortinazone.app.domain.model.XtreamServer
 import com.cortinazone.app.domain.model.type
 import com.cortinazone.app.ui.i18n.t
 import com.cortinazone.app.ui.i18n.tf
-import com.cortinazone.app.ui.theme.AccentOrange
+import com.cortinazone.app.ui.theme.AccentBlue
 import com.cortinazone.app.ui.theme.NightBlue
 import com.cortinazone.app.ui.theme.Surface1
 import com.cortinazone.app.ui.theme.TextSoft
@@ -205,7 +205,7 @@ fun QrScanScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center,
                 ) {
-                    Text("▣", color = AccentOrange, fontSize = 54.sp)
+                    Text("▣", color = AccentBlue, fontSize = 54.sp)
                     Spacer(Modifier.height(14.dp))
                     Text(
                         if (!hasCamera) t("Aucune caméra détectée sur cet appareil.")
@@ -236,7 +236,7 @@ fun QrScanScreen(
                             CircularProgressIndicator(
                                 modifier = Modifier.width(18.dp).height(18.dp),
                                 strokeWidth = 2.dp,
-                                color = AccentOrange,
+                                color = AccentBlue,
                             )
                             Spacer(Modifier.width(10.dp))
                             Text(t("Analyse…"))
@@ -256,7 +256,7 @@ fun QrScanScreen(
                 CircularProgressIndicator(
                     modifier = Modifier.width(16.dp).height(16.dp),
                     strokeWidth = 2.dp,
-                    color = AccentOrange,
+                    color = AccentBlue,
                 )
                 Spacer(Modifier.width(10.dp))
                 Text(t("Analyse de l'image…"), color = TextSoft, fontSize = 12.sp)
@@ -299,7 +299,7 @@ fun QrScanScreen(
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
                         server.type.name,
-                        color = AccentOrange,
+                        color = AccentBlue,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                     )
@@ -490,8 +490,8 @@ private fun ScanReticle() {
             Triple(Offset(left + side, top + side), -1f, -1f),
         )
         for ((p, dx, dy) in corners) {
-            drawLine(AccentOrange, p, Offset(p.x + dx * len, p.y), stroke, cap = androidx.compose.ui.graphics.StrokeCap.Round)
-            drawLine(AccentOrange, p, Offset(p.x, p.y + dy * len), stroke, cap = androidx.compose.ui.graphics.StrokeCap.Round)
+            drawLine(AccentBlue, p, Offset(p.x + dx * len, p.y), stroke, cap = androidx.compose.ui.graphics.StrokeCap.Round)
+            drawLine(AccentBlue, p, Offset(p.x, p.y + dy * len), stroke, cap = androidx.compose.ui.graphics.StrokeCap.Round)
         }
     }
 }

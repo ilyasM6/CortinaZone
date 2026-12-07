@@ -35,7 +35,7 @@ import com.cortinazone.app.update.UpdateUiState
 import com.cortinazone.app.ui.components.tvFocusBorder
 import com.cortinazone.app.ui.i18n.t
 import com.cortinazone.app.ui.i18n.tf
-import com.cortinazone.app.ui.theme.AccentOrange
+import com.cortinazone.app.ui.theme.AccentBlue
 import com.cortinazone.app.ui.theme.Surface1
 import com.cortinazone.app.ui.theme.TextSoft
 
@@ -120,20 +120,20 @@ fun UpdateDialog(
                             LinearProgressIndicator(
                                 progress = progress.coerceIn(0f, 1f),
                                 modifier = Modifier.fillMaxWidth().height(8.dp).clip(CircleShape),
-                                color = AccentOrange,
+                                color = AccentBlue,
                                 trackColor = Surface1,
                             )
                             Spacer(Modifier.height(8.dp))
                             Text(
                                 "${(progress * 100).toInt()} %",
-                                color = AccentOrange,
+                                color = AccentBlue,
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Bold,
                             )
                         } else {
                             LinearProgressIndicator(
                                 modifier = Modifier.fillMaxWidth().height(8.dp).clip(CircleShape),
-                                color = AccentOrange,
+                                color = AccentBlue,
                                 trackColor = Surface1,
                             )
                             Spacer(Modifier.height(8.dp))
@@ -201,10 +201,10 @@ private fun Header(
 ) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(
-            Modifier.size(48.dp).background(AccentOrange.copy(alpha = 0.16f), CircleShape),
+            Modifier.size(48.dp).background(AccentBlue.copy(alpha = 0.16f), CircleShape),
             contentAlignment = Alignment.Center,
         ) {
-            Text("↑", color = AccentOrange, fontSize = 26.sp, fontWeight = FontWeight.Bold)
+            Text("↑", color = AccentBlue, fontSize = 26.sp, fontWeight = FontWeight.Bold)
         }
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
@@ -239,7 +239,7 @@ private fun Changelog(info: UpdateInfo) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     t("NOUVEAUTÉS"),
-                    color = AccentOrange,
+                    color = AccentBlue,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 1.sp,

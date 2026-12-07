@@ -41,7 +41,7 @@ import com.cortinazone.app.domain.model.HeroContent
 import com.cortinazone.app.domain.model.SportEvent
 import com.cortinazone.app.domain.model.splitMatchName
 import com.cortinazone.app.ui.i18n.t
-import com.cortinazone.app.ui.theme.AccentOrange
+import com.cortinazone.app.ui.theme.AccentBlue
 import com.cortinazone.app.ui.theme.LiveRed
 import com.cortinazone.app.ui.theme.NightBlue
 import com.cortinazone.app.ui.theme.Surface1
@@ -197,7 +197,7 @@ fun MatchPosterCard(event: SportEvent, onPlay: () -> Unit, modifier: Modifier = 
         }
         Column(Modifier.padding(12.dp)) {
             event.league?.let {
-                Text(it, color = AccentOrange, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                Text(it, color = AccentBlue, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
             }
             Text(
                 if (event.away != null) "${event.home} vs ${event.away}" else event.home,
@@ -221,7 +221,7 @@ private fun TeamCrest(name: String, crestSize: Dp, font: TextUnit) {
             Modifier
                 .size(crestSize)
                 .clip(CircleShape)
-                .background(Brush.radialGradient(listOf(AccentOrange, Color(0xFF7A4A00)))),
+                .background(Brush.radialGradient(listOf(AccentBlue, Color(0xFF12325C)))),
             contentAlignment = Alignment.Center,
         ) {
             Text(teamInitials(name), color = Color.Black, fontSize = font, fontWeight = FontWeight.Bold)
@@ -245,7 +245,7 @@ private fun TeamCrestSmall(name: String) {
         Modifier
             .size(46.dp)
             .clip(CircleShape)
-            .background(Brush.radialGradient(listOf(AccentOrange, Color(0xFF7A4A00)))),
+            .background(Brush.radialGradient(listOf(AccentBlue, Color(0xFF12325C)))),
         contentAlignment = Alignment.Center,
     ) {
         Text(teamInitials(name), color = Color.Black, fontSize = 15.sp, fontWeight = FontWeight.Bold)

@@ -14,8 +14,8 @@ android {
         minSdk = 23
         // Baissee pour etre installable sur les boxes Android TV anciennes (Mi Box S p212 / Android 6.0.1).
         targetSdk = 23
-        versionCode = 25
-        versionName = "0.6.6"
+        versionCode = 28
+        versionName = "0.6.9"
     }
 
     buildTypes {

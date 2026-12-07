@@ -49,7 +49,7 @@ import androidx.compose.ui.unit.sp
 import com.cortinazone.app.BuildConfig
 import com.cortinazone.app.ui.components.tvFocusBorder
 import com.cortinazone.app.ui.i18n.t
-import com.cortinazone.app.ui.theme.AccentOrange
+import com.cortinazone.app.ui.theme.AccentBlue
 import com.cortinazone.app.ui.theme.Surface1
 import com.cortinazone.app.ui.theme.TextSoft
 
@@ -96,7 +96,7 @@ fun AboutOverlay(
                 .align(Alignment.TopEnd)
                 .size(560.dp)
                 .background(
-                    Brush.radialGradient(listOf(Color(0x33FF9F1C), Color.Transparent)),
+                    Brush.radialGradient(listOf(Color(0x334C9AFF), Color.Transparent)),
                 ),
         )
         Box(
@@ -155,7 +155,7 @@ fun AboutOverlay(
                         Spacer(Modifier.height(4.dp))
                         Text(
                             t("Tout votre contenu IPTV, sur un seul écran."),
-                            color = AccentOrange,
+                            color = AccentBlue,
                             fontSize = if (compact) 12.sp else 15.sp,
                             fontWeight = FontWeight.Bold,
                         )
@@ -167,13 +167,13 @@ fun AboutOverlay(
                         Box(
                             Modifier
                                 .clip(RoundedCornerShape(11.dp))
-                                .background(AccentOrange.copy(alpha = 0.14f))
-                                .border(1.dp, AccentOrange.copy(alpha = 0.55f), RoundedCornerShape(11.dp))
+                                .background(AccentBlue.copy(alpha = 0.14f))
+                                .border(1.dp, AccentBlue.copy(alpha = 0.55f), RoundedCornerShape(11.dp))
                                 .padding(horizontal = 13.dp, vertical = 7.dp),
                         ) {
                             Text(
                                 "v${BuildConfig.VERSION_NAME}",
-                                color = AccentOrange,
+                                color = AccentBlue,
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.ExtraBold,
                             )
@@ -200,7 +200,7 @@ fun AboutOverlay(
                 Spacer(Modifier.height(22.dp))
                 Text(
                     t("FONCTIONNALITÉS"),
-                    color = AccentOrange,
+                    color = AccentBlue,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.ExtraBold,
                     letterSpacing = 2.4.sp,
@@ -330,14 +330,14 @@ private fun FeatureCard(
             Modifier
                 .size(46.dp)
                 .clip(RoundedCornerShape(12.dp))
-                .background(AccentOrange.copy(alpha = 0.14f))
-                .border(1.dp, AccentOrange.copy(alpha = 0.34f), RoundedCornerShape(12.dp)),
+                .background(AccentBlue.copy(alpha = 0.14f))
+                .border(1.dp, AccentBlue.copy(alpha = 0.34f), RoundedCornerShape(12.dp)),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
                 feature.icon,
                 contentDescription = null,
-                tint = AccentOrange,
+                tint = AccentBlue,
                 modifier = Modifier.size(22.dp),
             )
         }
@@ -380,7 +380,7 @@ private fun Pillar(
             Modifier
                 .width(3.dp)
                 .height(42.dp)
-                .background(AccentOrange, RoundedCornerShape(2.dp)),
+                .background(AccentBlue, RoundedCornerShape(2.dp)),
         )
         Spacer(Modifier.width(12.dp))
         Column {

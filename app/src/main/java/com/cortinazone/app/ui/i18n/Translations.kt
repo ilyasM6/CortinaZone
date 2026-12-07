@@ -30,6 +30,13 @@ internal val FR: Map<String, String> = mapOf(
 )
 
 internal val EN: Map<String, String> = mapOf(
+    // Mises à jour
+    "Mettre à jour l'application" to "Update app",
+    "CortinaZone est déjà à jour." to "CortinaZone is already up to date.",
+    "Impossible de vérifier les mises à jour. Réessayez plus tard." to
+        "Unable to check for updates. Try again later.",
+    "Impossible de vérifier les mises à jour. Vérifiez la connexion Internet." to
+        "Unable to check for updates. Check your Internet connection.",
     // Navigation
     "Inicio" to "Home",
     "Deporte en directo" to "Live Sports",
@@ -287,6 +294,13 @@ internal val EN: Map<String, String> = mapOf(
 )
 
 internal val ES: Map<String, String> = mapOf(
+    // Actualizaciones
+    "Mettre à jour l'application" to "Actualizar la aplicación",
+    "CortinaZone est déjà à jour." to "CortinaZone ya está actualizada.",
+    "Impossible de vérifier les mises à jour. Réessayez plus tard." to
+        "No se pudieron comprobar las actualizaciones. Inténtalo más tarde.",
+    "Impossible de vérifier les mises à jour. Vérifiez la connexion Internet." to
+        "No se pudieron comprobar las actualizaciones. Verifica tu conexión a Internet.",
     // Navegación
     "Inicio" to "Inicio",
     "Deporte en directo" to "Deporte en directo",
@@ -527,6 +541,13 @@ internal val ES: Map<String, String> = mapOf(
 )
 
 internal val AR: Map<String, String> = mapOf(
+    // التحديثات
+    "Mettre à jour l'application" to "تحديث التطبيق",
+    "CortinaZone est déjà à jour." to "CortinaZone محدث بالفعل.",
+    "Impossible de vérifier les mises à jour. Réessayez plus tard." to
+        "تعذر التحقق من التحديثات. أعد المحاولة لاحقًا.",
+    "Impossible de vérifier les mises à jour. Vérifiez la connexion Internet." to
+        "تعذر التحقق من التحديثات. تحقق من اتصال الإنترنت.",
     // التنقل
     "Inicio" to "الرئيسية",
     "Deporte en directo" to "رياضة مباشرة",
@@ -767,6 +788,13 @@ internal val AR: Map<String, String> = mapOf(
 )
 
 internal val DE: Map<String, String> = mapOf(
+    // Updates
+    "Mettre à jour l'application" to "App aktualisieren",
+    "CortinaZone est déjà à jour." to "CortinaZone ist bereits aktuell.",
+    "Impossible de vérifier les mises à jour. Réessayez plus tard." to
+        "Updates konnten nicht geprüft werden. Versuche es später erneut.",
+    "Impossible de vérifier les mises à jour. Vérifiez la connexion Internet." to
+        "Updates konnten nicht geprüft werden. Prüfe deine Internetverbindung.",
     // Navigation
     "Inicio" to "Start",
     "Deporte en directo" to "Live-Sport",

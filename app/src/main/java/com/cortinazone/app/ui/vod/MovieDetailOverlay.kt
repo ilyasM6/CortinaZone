@@ -45,7 +45,7 @@ import coil.compose.AsyncImage
 import com.cortinazone.app.domain.model.VodItem
 import com.cortinazone.app.ui.components.tvFocusBorder
 import com.cortinazone.app.ui.i18n.t
-import com.cortinazone.app.ui.theme.AccentOrange
+import com.cortinazone.app.ui.theme.AccentBlue
 import com.cortinazone.app.ui.theme.LiveRed
 import com.cortinazone.app.ui.theme.NightBlue
 import com.cortinazone.app.ui.theme.Surface1
@@ -146,7 +146,7 @@ fun MovieDetailOverlay(
                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         Text(
                             movie.title.take(2).uppercase(),
-                            color = AccentOrange,
+                            color = AccentBlue,
                             fontSize = 52.sp,
                             fontWeight = FontWeight.Black,
                         )
@@ -159,7 +159,7 @@ fun MovieDetailOverlay(
             Column(Modifier.weight(1f)) {
                 Text(
                     t("FILM"),
-                    color = AccentOrange,
+                    color = AccentBlue,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.ExtraBold,
                     letterSpacing = 2.sp,
@@ -197,7 +197,7 @@ fun MovieDetailOverlay(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         CircularProgressIndicator(
                             modifier = Modifier.size(16.dp),
-                            color = AccentOrange,
+                            color = AccentBlue,
                             strokeWidth = 2.dp,
                         )
                         Spacer(Modifier.width(10.dp))

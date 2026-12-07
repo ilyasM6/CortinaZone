@@ -47,7 +47,7 @@ import com.cortinazone.app.ui.components.requestTvFocus
 import com.cortinazone.app.ui.components.tvFocusBorder
 import com.cortinazone.app.ui.i18n.t
 import com.cortinazone.app.ui.i18n.tf
-import com.cortinazone.app.ui.theme.AccentOrange
+import com.cortinazone.app.ui.theme.AccentBlue
 import com.cortinazone.app.ui.theme.NightBlue
 import com.cortinazone.app.ui.theme.Surface1
 import com.cortinazone.app.ui.theme.TextSoft
@@ -96,7 +96,7 @@ fun VodScreen(
         TabRow(
             selectedTabIndex = tab,
             containerColor = NightBlue,
-            contentColor = AccentOrange,
+            contentColor = AccentBlue,
         ) {
             Tab(
                 selected = tab == 0,
@@ -200,7 +200,7 @@ private fun CategoryStrip(
                 modifier = Modifier
                     .then(if (index == 0 && firstFocus != null) Modifier.focusRequester(firstFocus) else Modifier)
                     .clip(RoundedCornerShape(18.dp))
-                    .background(if (selected) AccentOrange else Surface1)
+                    .background(if (selected) AccentBlue else Surface1)
                     .tvFocusBorder(shape = RoundedCornerShape(18.dp))
                     .clickable { onSelect(cat.id) }
                     .padding(horizontal = 14.dp, vertical = 8.dp),
@@ -221,7 +221,7 @@ private fun VodContent(
     Box(Modifier.fillMaxSize()) {
         when {
             loading -> CircularProgressIndicator(
-                color = AccentOrange,
+                color = AccentBlue,
                 modifier = Modifier.align(Alignment.Center),
             )
 

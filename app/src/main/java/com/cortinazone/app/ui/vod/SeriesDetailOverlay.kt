@@ -53,7 +53,7 @@ import com.cortinazone.app.domain.model.SeriesItem
 import com.cortinazone.app.ui.components.tvFocusBorder
 import com.cortinazone.app.ui.i18n.t
 import com.cortinazone.app.ui.i18n.tf
-import com.cortinazone.app.ui.theme.AccentOrange
+import com.cortinazone.app.ui.theme.AccentBlue
 import com.cortinazone.app.ui.theme.LiveRed
 import com.cortinazone.app.ui.theme.NightBlue
 import com.cortinazone.app.ui.theme.Surface1
@@ -166,7 +166,7 @@ fun SeriesDetailOverlay(
                         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                             Text(
                                 series.title.take(2).uppercase(),
-                                color = AccentOrange,
+                                color = AccentBlue,
                                 fontSize = 44.sp,
                                 fontWeight = FontWeight.Black,
                             )
@@ -179,7 +179,7 @@ fun SeriesDetailOverlay(
                 Column(Modifier.weight(1f)) {
                     Text(
                         t("SÉRIE"),
-                        color = AccentOrange,
+                        color = AccentBlue,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.ExtraBold,
                         letterSpacing = 2.sp,
@@ -219,7 +219,7 @@ fun SeriesDetailOverlay(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             CircularProgressIndicator(
                                 modifier = Modifier.size(15.dp),
-                                color = AccentOrange,
+                                color = AccentBlue,
                                 strokeWidth = 2.dp,
                             )
                             Spacer(Modifier.width(10.dp))
@@ -319,7 +319,7 @@ fun SeriesDetailOverlay(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         CircularProgressIndicator(
                             modifier = Modifier.size(18.dp),
-                            color = AccentOrange,
+                            color = AccentBlue,
                             strokeWidth = 2.dp,
                         )
                         Spacer(Modifier.width(12.dp))
@@ -350,7 +350,7 @@ fun SeriesDetailOverlay(
                                     fontWeight = if (active) FontWeight.Bold else FontWeight.Normal,
                                     modifier = Modifier
                                         .clip(RoundedCornerShape(18.dp))
-                                        .background(if (active) AccentOrange else Surface1)
+                                        .background(if (active) AccentBlue else Surface1)
                                         .tvFocusBorder(shape = RoundedCornerShape(18.dp))
                                         .clickable { selectedSeason = season }
                                         .padding(horizontal = 16.dp, vertical = 8.dp),
@@ -409,7 +409,7 @@ private fun EpisodeRow(
             } else {
                 Text(
                     "S%02d E%02d".format(episode.season, episode.number),
-                    color = AccentOrange,
+                    color = AccentBlue,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
                 )
@@ -422,7 +422,7 @@ private fun EpisodeRow(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     "S%02d E%02d".format(episode.season, episode.number),
-                    color = AccentOrange,
+                    color = AccentBlue,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
                 )
@@ -459,7 +459,7 @@ private fun EpisodeRow(
                 Text(it, color = TextSoft, fontSize = 11.sp)
             }
             episode.rating?.let {
-                Text("★ %.1f".format(it), color = AccentOrange, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                Text("★ %.1f".format(it), color = AccentBlue, fontSize = 11.sp, fontWeight = FontWeight.Bold)
             }
         }
 

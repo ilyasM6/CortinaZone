@@ -15,14 +15,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.cortinazone.app.ui.theme.AccentOrange
+import com.cortinazone.app.ui.theme.AccentBlue
 
 /**
  * Contour coloré affiché quand l'élément reçoit le focus D-pad (Android TV).
  * À placer AVANT `.clickable(...)` dans la chaîne de modificateurs.
  */
 fun Modifier.tvFocusBorder(
-    color: Color = AccentOrange,
+    color: Color = AccentBlue,
     width: Dp = 2.dp,
     shape: Shape = RoundedCornerShape(8.dp),
 ): Modifier = composed {

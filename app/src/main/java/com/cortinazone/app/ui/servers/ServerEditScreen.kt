@@ -21,7 +21,7 @@ import com.cortinazone.app.domain.model.*
 import com.cortinazone.app.ui.components.tvFocusBorder
 import com.cortinazone.app.ui.i18n.t
 import com.cortinazone.app.ui.i18n.tf
-import com.cortinazone.app.ui.theme.AccentOrange
+import com.cortinazone.app.ui.theme.AccentBlue
 import com.cortinazone.app.ui.theme.NightBlue
 import com.cortinazone.app.ui.theme.TextSoft
 import kotlinx.coroutines.launch
@@ -119,7 +119,7 @@ fun ServerEditScreen(serverId: String?, onDone: () -> Unit) {
             }
         }
 
-        testMsg?.let { Text(it, color = if (testOk) AccentOrange else Color(0xFFFF6B6B)) }
+        testMsg?.let { Text(it, color = if (testOk) AccentBlue else Color(0xFFFF6B6B)) }
 
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             OutlinedButton(enabled = !testing, modifier = Modifier.tvFocusBorder(), onClick = {

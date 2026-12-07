@@ -31,7 +31,7 @@ import androidx.compose.ui.unit.sp
 import com.cortinazone.app.CortinaApp
 import com.cortinazone.app.ui.components.tvFocusBorder
 import com.cortinazone.app.ui.i18n.t
-import com.cortinazone.app.ui.theme.AccentOrange
+import com.cortinazone.app.ui.theme.AccentBlue
 import com.cortinazone.app.ui.theme.NightBlue
 import com.cortinazone.app.ui.theme.TextSoft
 import kotlinx.coroutines.delay
@@ -171,7 +171,7 @@ private fun PortalQrCard(qr: ImageBitmap?) {
             )
         } else {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(color = AccentOrange)
+                CircularProgressIndicator(color = AccentBlue)
             }
         }
     }
@@ -224,7 +224,7 @@ private fun PortalInfo(
 
             Text(
                 info.shortUrl,
-                color = AccentOrange,
+                color = AccentBlue,
                 fontSize = 21.sp,
                 fontWeight = FontWeight.Bold,
                 fontFamily = FontFamily.Monospace,

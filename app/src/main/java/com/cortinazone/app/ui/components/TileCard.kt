@@ -31,14 +31,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.cortinazone.app.ui.i18n.t
-import com.cortinazone.app.ui.theme.AccentOrange
+import com.cortinazone.app.ui.theme.AccentBlue
 import com.cortinazone.app.ui.theme.LiveRed
 import com.cortinazone.app.ui.theme.Surface1
 import com.cortinazone.app.ui.theme.TextSoft
 
 /**
  * Tuile générique (chaîne, film, série) : image de fond, dégradé lisible,
- * bordure orange au focus D-pad (TV) et agrandissement léger.
+ * bordure bleue au focus D-pad (TV) et agrandissement léger.
  */
 @Composable
 fun TileCard(
@@ -60,9 +60,9 @@ fun TileCard(
             .aspectRatio(aspectRatio)
             .graphicsLayer { scaleX = scale; scaleY = scale }
             .onFocusChanged { focused = it.isFocused }
-            .border(if (focused) 3.dp else 0.dp, AccentOrange, shape)
+            .border(if (focused) 3.dp else 0.dp, AccentBlue, shape)
             .clip(shape)
-            .background(if (focused) AccentOrange.copy(alpha = 0.28f) else Surface1)
+            .background(if (focused) AccentBlue.copy(alpha = 0.28f) else Surface1)
             .clickable(onClick = onClick),
     ) {
         if (imageUrl != null) {
@@ -107,7 +107,7 @@ fun TileCard(
                 Text(t("● LIVE"), color = LiveRed, fontSize = 11.sp, fontWeight = FontWeight.Bold)
             }
             badge?.let {
-                Text(it, color = AccentOrange, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                Text(it, color = AccentBlue, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
             }
             Text(
                 title,
