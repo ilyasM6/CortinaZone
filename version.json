@@ -1,7 +1,9 @@
 {
-  "versionCode": 26,
-  "versionName": "0.6.7-test",
-  "apkUrl": "https://github.com/ilyasM6/CortinaZone/releases/latest/download/CortinaZone.apk",
-  "changelog": "Test technique de la mise a jour.",
-  "mandatory": false
+    "versionCode":  25,
+    "versionName":  "0.6.6",
+    "apkUrl":  "https://github.com/ilyasM6/CortinaZone/releases/latest/download/CortinaZone.apk",
+    "changelog":  "Mise a jour automatique reparee sur les anciens Android (box Mi Box S, TV) : certificats GitHub modernes integres\nLe dialogue de mise a jour s\u0027affiche desormais correctement sur ces appareils\nAucune autre modification visible",
+    "mandatory":  false,
+    "sizeBytes":  48820652,
+    "sha256":  "cab8b2cd1391d106a0bf5d1cf1abb566289eae23a765fec3712ce945ea81a998"
 }
