@@ -1,9 +1,9 @@
 {
-    "versionCode":  28,
-    "versionName":  "0.6.9",
+    "versionCode":  29,
+    "versionName":  "0.6.10",
     "apkUrl":  "https://github.com/ilyasM6/CortinaZone/releases/latest/download/CortinaZone.apk",
-    "changelog":  "Version de validation de la mise a jour dans l\u0027application (couleur bleue, bouton de mise a jour dans Ajustes, installation reparee sur Android 6)",
+    "changelog":  "Installation reparee sur la tablette Xiaomi (Android 16) : la cible Android de l\u0027application passe au niveau requis par les systemes recents",
     "mandatory":  false,
-    "sizeBytes":  48761316,
-    "sha256":  "a23f39c7a7cd9ceb55ade92e10586e51bdb1b524db4e125a85bacd84ed211efa"
+    "sizeBytes":  48761304,
+    "sha256":  "47ab3008563461eecb400214a022a37e0149bc316fbbef2fe2dadb3536c4fd7a"
 }
