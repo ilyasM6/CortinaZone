@@ -12,10 +12,14 @@ android {
     defaultConfig {
         applicationId = "com.cortinazone.app"
         minSdk = 23
-        // Baissee pour etre installable sur les boxes Android TV anciennes (Mi Box S p212 / Android 6.0.1).
-        targetSdk = 23
-        versionCode = 28
-        versionName = "0.6.9"
+        // minSdk 23 : boxes Android TV anciennes (Mi Box S p212 / Android 6.0.1).
+        // targetSdk 24 : Android 16 (tablette Xiaomi) refuse d'installer une appli
+        // qui cible moins de 24 (INSTALL_FAILED_DEPRECATED_SDK_VERSION). 24 reste
+        // assez bas pour conserver le comportement historique (permissions,
+        // cleartext IPTV) sur la box, la TV et la tablette.
+        targetSdk = 24
+        versionCode = 29
+        versionName = "0.6.10"
     }
 
     buildTypes {
