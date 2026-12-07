@@ -121,4 +121,16 @@ l'adresse soit intégrée.
 - Une version « ignorée » ne réapparaît plus aux démarrages suivants ; la
   vérification reprend dès qu'un `versionCode` supérieur est publié.
 - Le serveur local `serve_updates.ps1` reste disponible pour les tests hors
-  ligne, mais n'est plus utilisé par défaut.
+  ligne, mais n'utilise plus l'URL par défaut.
+- **Anciens Android (box Mi Box S sous Android 6, TV sous Android 8…)** : leur
+  magasin de certificats est trop ancien pour GitHub (`Trust anchor for
+  certification path not found`). L'application embarque donc un magasin de CA
+  moderne dans `app/src/main/res/raw/cacert.pem` (bundle Mozilla, via
+  <https://curl.se/ca/cacert.pem>), utilisé uniquement par le client de mise à
+  jour. Pour rafraîchir ce fichier, remplacer `cacert.pem` par la dernière
+  version publiée sur curl.se puis recompiler. Les appareils antérieurs à la
+  v0.6.6 doivent installer cette version **une seule fois manuellement** ;
+  ensuite les mises à jour se proposent normalement.
+- Le fichier `cacert.pem` peut être vérifié en clair : chaque certificat est
+  encadré par `-----BEGIN CERTIFICATE-----`. Le code lit les blocs lui-même
+  (le parseur PEM d'Android 6 ignore ceux précédés de commentaires).
