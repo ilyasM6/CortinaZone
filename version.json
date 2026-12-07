@@ -1,7 +1,9 @@
 {
-    "versionCode": 21,
-    "versionName": "0.6.2",
-    "apkUrl": "https://github.com/ilyasM6/CortinaZone/releases/latest/download/CortinaZone.apk",
-    "changelog": "• Ajout de la signature Said M.S en haut à droite du menu principal\n• Signature recadrée et affichée en vert, taille réduite (26 dp sur tablette/TV, 20 dp sur téléphone)\n• Alignement vertical avec le titre de l'écran et rendu pixel net\n• Conserve les corrections v0.6.1 : bouton Retour fonctionnel, suppression de CODE 19 et langue allemande\n• Conserve les fiches film (v0.5.8) et série (v0.5.9)",
-    "mandatory": false
+    "versionCode":  24,
+    "versionName":  "0.6.5",
+    "apkUrl":  "https://github.com/ilyasM6/CortinaZone/releases/latest/download/CortinaZone.apk",
+    "changelog":  "Navigation telecommande complete sur TV et box (rail, bouquets, chaines)\nZapping continu : la liste des chaines reste ouverte, OK change de chaine\nRETOUR depuis la lecture : retour aux bouquets avec le focus sur le bouquet en cours\nAide a la navigation traduite FR/EN/ES/AR/DE",
+    "mandatory":  false,
+    "sizeBytes":  48754559,
+    "sha256":  "2f54409bb8717c0b5987d61a6b6812c8ca3c2b00da23800c787cbbe6d8721861"
 }
