@@ -1,9 +1,7 @@
 {
-    "versionCode":  24,
-    "versionName":  "0.6.5",
-    "apkUrl":  "https://github.com/ilyasM6/CortinaZone/releases/latest/download/CortinaZone.apk",
-    "changelog":  "Navigation telecommande complete sur TV et box (rail, bouquets, chaines)\nZapping continu : la liste des chaines reste ouverte, OK change de chaine\nRETOUR depuis la lecture : retour aux bouquets avec le focus sur le bouquet en cours\nAide a la navigation traduite FR/EN/ES/AR/DE",
-    "mandatory":  false,
-    "sizeBytes":  48754559,
-    "sha256":  "2f54409bb8717c0b5987d61a6b6812c8ca3c2b00da23800c787cbbe6d8721861"
+  "versionCode": 26,
+  "versionName": "0.6.7-test",
+  "apkUrl": "https://github.com/ilyasM6/CortinaZone/releases/latest/download/CortinaZone.apk",
+  "changelog": "Test technique de la mise a jour.",
+  "mandatory": false
 }
