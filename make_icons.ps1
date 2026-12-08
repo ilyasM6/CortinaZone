@@ -100,6 +100,35 @@ foreach ($d in $densities.Keys) {
     $bg.Dispose()
 }
 
+# ---- Banniere TV (320x180) : les launchers Android TV affichent cette tuile ----
+$bannerW = 320; $bannerH = 180
+$bannerSrc = [System.Drawing.Image]::FromFile($stadium)
+$banner = New-Object System.Drawing.Bitmap($bannerW, $bannerH)
+$bg = [System.Drawing.Graphics]::FromImage($banner)
+$bg.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+$bg.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
+$bg.DrawImage($bannerSrc, (New-Object System.Drawing.Rectangle(0, 0, $bannerW, $bannerH)))
+$bannerSrc.Dispose()
+$shade = New-Object System.Drawing.Drawing2D.LinearGradientBrush(
+    (New-Object System.Drawing.Rectangle(0, 0, $bannerW, $bannerH)),
+    [System.Drawing.Color]::FromArgb(215, 5, 10, 22),
+    [System.Drawing.Color]::FromArgb(40, 5, 10, 22),
+    0)
+$bg.FillRectangle($shade, 0, 0, $bannerW, $bannerH)
+$bg.TextRenderingHint = [System.Drawing.Text.TextRenderingHint]::AntiAliasGridFit
+$titleFont = New-Object System.Drawing.Font("Arial", 30, [System.Drawing.FontStyle]::Bold, [System.Drawing.GraphicsUnit]::Pixel)
+$subFont = New-Object System.Drawing.Font("Arial", 12, [System.Drawing.FontStyle]::Regular, [System.Drawing.GraphicsUnit]::Pixel)
+$white = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::White)
+$red = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 226, 28, 34))
+$softBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 184, 194, 217))
+$bg.DrawString("CZ", $titleFont, $red, 18, 44)
+$bg.DrawString("CortinaZone", $titleFont, $white, 84, 40)
+$bg.DrawString("IPTV - Box, TV, tablette", $subFont, $softBrush, 86, 82)
+$bg.Dispose()
+$bannerPath = Join-Path $drawable "tv_banner.png"
+$banner.Save($bannerPath, [System.Drawing.Imaging.ImageFormat]::Png)
+$banner.Dispose(); $titleFont.Dispose(); $subFont.Dispose(); $white.Dispose(); $red.Dispose(); $softBrush.Dispose(); $shade.Dispose()
+
 # ---- Aperçu de l'icône pour la documentation ----
 $preview = New-Object System.Drawing.Bitmap(1120, 420, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
 $pg = [System.Drawing.Graphics]::FromImage($preview)

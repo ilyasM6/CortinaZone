@@ -73,10 +73,25 @@ fun PlayerScreen(
     val state by vm.state.collectAsStateWithLifecycle()
     ImmersiveMode()
 
-    // Liste des chaînes du bouquet courant : ouverte avec OK ou la flèche haut.
+    // Liste des chaînes du bouquet courant : ouverte avec OK ou les flèches haut/bas.
     var showChannels by remember { mutableStateOf(false) }
+    val playerViewRef = remember { mutableStateOf<PlayerView?>(null) }
     val queue = vm.queue
     val canZap = queue.isNotEmpty() && vm.nowPlaying?.ref?.kind == ContentType.LIVE
+
+    // Après fermeture du panneau, le focus doit revenir au lecteur : sinon la
+    // télécommande n'envoie plus les touches au PlayerView et la liste ne
+    // s'ouvrirait qu'une seule fois. La fermeture du dialogue étant asynchrone,
+    // on réessaie sur plusieurs frames tant que le lecteur n'a pas le focus.
+    LaunchedEffect(showChannels) {
+        if (showChannels) return@LaunchedEffect
+        val view = playerViewRef.value ?: return@LaunchedEffect
+        repeat(40) {
+            withFrameNanos { }
+            if (view.hasFocus()) return@LaunchedEffect
+            view.requestFocus()
+        }
+    }
 
     Box(Modifier.fillMaxSize().background(Color.Black)) {
         when (val s = state) {
@@ -89,6 +104,7 @@ fun PlayerScreen(
                     title = vm.nowPlaying?.title,
                     canZap = canZap,
                     onShowChannels = { showChannels = true },
+                    onPlayerViewCreated = { playerViewRef.value = it },
                     onError = vm::onPlaybackError,
                 )
 
@@ -125,6 +141,7 @@ private fun VideoSurface(
     title: String?,
     canZap: Boolean,
     onShowChannels: () -> Unit,
+    onPlayerViewCreated: (PlayerView) -> Unit,
     onError: (String) -> Unit,
 ) {
     val context = LocalContext.current
@@ -207,6 +224,7 @@ private fun VideoSurface(
                         if (canZapState.value && event.action == KeyEvent.ACTION_DOWN) {
                             when (event.keyCode) {
                                 KeyEvent.KEYCODE_DPAD_UP,
+                                KeyEvent.KEYCODE_DPAD_DOWN,
                                 KeyEvent.KEYCODE_DPAD_CENTER,
                                 KeyEvent.KEYCODE_ENTER -> {
                                     showChannelsState.value()
@@ -227,6 +245,7 @@ private fun VideoSurface(
                     setControllerVisibilityListener(
                         PlayerView.ControllerVisibilityListener { v -> controllerVisible = (v == View.VISIBLE) }
                     )
+                    onPlayerViewCreated(this)
                     post { requestFocus() }   // la télécommande (D-pad) pilote les commandes
                 }
             },
