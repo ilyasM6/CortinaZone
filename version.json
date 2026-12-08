@@ -1,9 +1,9 @@
 {
-    "versionCode":  40,
-    "versionName":  "0.6.21",
+    "versionCode":  41,
+    "versionName":  "0.6.22",
     "apkUrl":  "https://github.com/ilyasM6/CortinaZone/releases/latest/download/CortinaZone.apk",
-    "changelog":  "Serveurs : bouton « Activer » qui teste le serveur avant de l\u0027activer\nServeurs : boutons « Backup » et « Récupérer » pour sauvegarder/restaurer la liste\nBoutons alignes dans l\u0027ordre Code QR, Ajouter, Backup, Récupérer\nAffiches et logos repares sur les anciens Android",
+    "changelog":  "Messages d\u0027erreur plus clairs : une page web renvoyee a la place de la playlist est signalee (domaine bloque par le fournisseur d\u0027acces)\nLe code HTTP est explique : 401/403 acces refuse, 404 introuvable, 502/504 serveur sans reponse",
     "mandatory":  false,
-    "sizeBytes":  49904389,
-    "sha256":  "ba4c913a910648cc498971bcd30dafd82498f4758e714676aaeeff5c1cc59b97"
+    "sizeBytes":  49904394,
+    "sha256":  "82ebdd728be87ca8bc5a796c1cf07e2197eaa55e79f4e6c3f8bf34413a6f35b9"
 }
