@@ -1,9 +1,9 @@
 {
-    "versionCode":  37,
-    "versionName":  "0.6.18",
+    "versionCode":  40,
+    "versionName":  "0.6.21",
     "apkUrl":  "https://github.com/ilyasM6/CortinaZone/releases/latest/download/CortinaZone.apk",
-    "changelog":  "Affiches et logos des films : chargement des images repare sur les anciens Android (box) grace aux certificats modernes embarques",
+    "changelog":  "Serveurs : bouton « Activer » qui teste le serveur avant de l\u0027activer\nServeurs : boutons « Backup » et « Récupérer » pour sauvegarder/restaurer la liste\nBoutons alignes dans l\u0027ordre Code QR, Ajouter, Backup, Récupérer\nAffiches et logos repares sur les anciens Android",
     "mandatory":  false,
-    "sizeBytes":  49888004,
-    "sha256":  "aa4571be9ca5975e32be68eadc21b80589f151245f2ab6d42c4f06c73ab244a7"
+    "sizeBytes":  49904389,
+    "sha256":  "ba4c913a910648cc498971bcd30dafd82498f4758e714676aaeeff5c1cc59b97"
 }
