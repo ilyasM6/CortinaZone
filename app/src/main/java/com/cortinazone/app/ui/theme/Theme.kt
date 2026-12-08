@@ -8,6 +8,7 @@ import androidx.compose.ui.graphics.Color
 val NightBlue = Color(0xFF0A0F1C)
 val Surface1 = Color(0xFF16233F)
 val AccentBlue = Color(0xFF4C9AFF)
+val FocusPink = Color(0xFFFF4D9D)
 val LiveRed = Color(0xFFFF4D4D)
 val TextSoft = Color(0xFFB8C2D9)
 

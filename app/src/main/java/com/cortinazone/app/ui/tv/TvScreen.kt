@@ -1,6 +1,7 @@
 package com.cortinazone.app.ui.tv
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -51,6 +52,7 @@ import com.cortinazone.app.ui.components.tvFocusBorder
 import com.cortinazone.app.ui.i18n.t
 import com.cortinazone.app.ui.i18n.tf
 import com.cortinazone.app.ui.theme.AccentBlue
+import com.cortinazone.app.ui.theme.FocusPink
 import com.cortinazone.app.ui.theme.Surface1
 import com.cortinazone.app.ui.theme.TextSoft
 
@@ -217,26 +219,42 @@ private fun BouquetRow(
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
+    // La surbrillance suit le focus de la télécommande : elle se déplace à chaque
+    // appui sur les flèches et indique donc où se trouve la flèche (rose), tandis
+    // que le bouquet affiché à droite garde un léger repère bleu.
+    var focused by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(8.dp)
     Row(
         modifier
             .fillMaxWidth()
             .padding(horizontal = 10.dp, vertical = 2.dp)
-            .clip(RoundedCornerShape(8.dp))
-            .background(if (selected) AccentBlue.copy(alpha = 0.18f) else Color.Transparent)
-            .tvFocusBorder(shape = RoundedCornerShape(8.dp))
+            .clip(shape)
+            .background(
+                when {
+                    focused -> FocusPink.copy(alpha = 0.32f)
+                    selected -> AccentBlue.copy(alpha = 0.10f)
+                    else -> Color.Transparent
+                },
+            )
+            .border(if (focused) 2.dp else 0.dp, FocusPink, shape)
+            .onFocusChanged { focused = it.isFocused }
             .clickable(onClick = onClick)
             .padding(horizontal = 10.dp, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             name,
-            color = if (selected) AccentBlue else Color.White,
+            color = when {
+                focused -> FocusPink
+                selected -> AccentBlue
+                else -> Color.White
+            },
             fontSize = 13.sp,
-            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+            fontWeight = if (focused || selected) FontWeight.SemiBold else FontWeight.Normal,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
-        Text(count.toString(), color = TextSoft, fontSize = 11.sp)
+        Text(count.toString(), color = if (focused) FocusPink else TextSoft, fontSize = 11.sp)
     }
 }

@@ -76,6 +76,7 @@ import com.cortinazone.app.ui.settings.SettingsScreen
 import com.cortinazone.app.ui.settings.AboutOverlay
 import com.cortinazone.app.ui.sports.SportsScreen
 import com.cortinazone.app.ui.theme.AccentBlue
+import com.cortinazone.app.ui.theme.FocusPink
 import com.cortinazone.app.ui.theme.NightBlue
 import com.cortinazone.app.ui.theme.Surface1
 import com.cortinazone.app.ui.theme.TextSoft
@@ -416,7 +417,11 @@ private fun RailItem(
 ) {
     var focused by remember { mutableStateOf(false) }
     val active = selected || focused
-    val tint = if (active) AccentBlue else TextSoft
+    val tint = when {
+        focused -> FocusPink
+        selected -> AccentBlue
+        else -> TextSoft
+    }
     Row(
         Modifier
             .fillMaxWidth()
@@ -424,14 +429,14 @@ private fun RailItem(
             .clip(RoundedCornerShape(10.dp))
             .background(
                 when {
-                    focused -> AccentBlue.copy(alpha = 0.30f)
+                    focused -> FocusPink.copy(alpha = 0.30f)
                     selected -> AccentBlue.copy(alpha = 0.16f)
                     else -> Color.Transparent
                 },
             )
             .border(
                 width = if (focused) 2.dp else 0.dp,
-                color = AccentBlue,
+                color = FocusPink,
                 shape = RoundedCornerShape(10.dp),
             )
             .onFocusChanged { focused = it.isFocused }
@@ -443,7 +448,11 @@ private fun RailItem(
         Spacer(Modifier.width(12.dp))
         Text(
             dest.label(),
-            color = if (active) AccentBlue else Color.White,
+            color = when {
+                focused -> FocusPink
+                selected -> AccentBlue
+                else -> Color.White
+            },
             fontSize = 14.sp,
             fontWeight = if (active) FontWeight.Bold else FontWeight.Normal,
             maxLines = 2,
