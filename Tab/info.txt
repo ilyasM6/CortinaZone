@@ -1,7 +1,7 @@
-CortinaZone v0.6.20 (versionCode 39) - build provisoire
+CortinaZone v0.6.21 (versionCode 40) - build provisoire
 Appareil : Tab
 Fichier : CortinaZone_Tab.apk
-Taille : 49904372 octets
-SHA-256 : c9cf914345ff067d2262452a76008065e712fbede2ab5491e92fcefd7ff9adea
-Nouveaute : Serveurs - « Activer » (test avant activation), « Backup » et « Récupérer » de la liste des serveurs
+Taille : 49904378 octets
+SHA-256 : 07bf8b393537310346f87a1349ea9bfe999240e6343632d96a3f504cffe17a07
+Nouveaute : Serveurs - « Activer », « Backup » et « Récupérer » ; boutons dans l'ordre Code QR, Ajouter, Backup, Récupérer
 Mise a jour : https://raw.githubusercontent.com/ilyasM6/CortinaZone/main/version.json
