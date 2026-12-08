@@ -1,9 +1,9 @@
 {
-    "versionCode":  35,
-    "versionName":  "0.6.16",
+    "versionCode":  36,
+    "versionName":  "0.6.17",
     "apkUrl":  "https://github.com/ilyasM6/CortinaZone/releases/latest/download/CortinaZone.apk",
-    "changelog":  "Liste des chaines : elle s\u0027ouvre desormais a chaque appui sur haut ou bas (le focus revient au lecteur apres fermeture)\nBanniere de l\u0027application ajoutee pour le launcher Android TV",
+    "changelog":  "Liste des chaines : retour du focus au lecteur apres fermeture, elle se rouvre a chaque appui sur haut ou bas",
     "mandatory":  false,
-    "sizeBytes":  49887993,
-    "sha256":  "3aea2535718de5dfc0b47cb86285835fea8bb96e1d8573fcbb7e49ae33f4b0bf"
+    "sizeBytes":  49887996,
+    "sha256":  "510bbd1b6f5f41d1ceb021b3fef181e984adf463cb46252827bb48746343cf69"
 }
