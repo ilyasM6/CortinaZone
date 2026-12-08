@@ -1,9 +1,9 @@
 {
-    "versionCode":  33,
-    "versionName":  "0.6.14",
+    "versionCode":  34,
+    "versionName":  "0.6.15",
     "apkUrl":  "https://github.com/ilyasM6/CortinaZone/releases/latest/download/CortinaZone.apk",
-    "changelog":  "Le repere de focus (rose) se deplace avec les fleches haut/bas/gauche/droite\nLa liste des bouquets surligne l\u0027element pointe par la telecommande au lieu du bouquet selectionne\nCouleur de focus rose dans toute l\u0027application (rail, tuiles, boutons)",
+    "changelog":  "Mise a jour dans l\u0027application : l\u0027installateur Android est lance directement, y compris sur la TV",
     "mandatory":  false,
-    "sizeBytes":  49794704,
-    "sha256":  "d9020e9055430cc7186db98df8585afa3af61dc5227104bacabcc89e60d0f7e2"
+    "sizeBytes":  49794715,
+    "sha256":  "3d49244ad793326cd139fecab182eb4c54ae8d628a8556522496ee12e0737307"
 }
