@@ -1,9 +1,9 @@
 {
-    "versionCode":  36,
-    "versionName":  "0.6.17",
+    "versionCode":  37,
+    "versionName":  "0.6.18",
     "apkUrl":  "https://github.com/ilyasM6/CortinaZone/releases/latest/download/CortinaZone.apk",
-    "changelog":  "Liste des chaines : retour du focus au lecteur apres fermeture, elle se rouvre a chaque appui sur haut ou bas",
+    "changelog":  "Affiches et logos des films : chargement des images repare sur les anciens Android (box) grace aux certificats modernes embarques",
     "mandatory":  false,
-    "sizeBytes":  49887996,
-    "sha256":  "510bbd1b6f5f41d1ceb021b3fef181e984adf463cb46252827bb48746343cf69"
+    "sizeBytes":  49888004,
+    "sha256":  "aa4571be9ca5975e32be68eadc21b80589f151245f2ab6d42c4f06c73ab244a7"
 }
