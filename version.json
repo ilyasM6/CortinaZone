@@ -1,9 +1,9 @@
 {
-    "versionCode":  32,
-    "versionName":  "0.6.13",
+    "versionCode":  33,
+    "versionName":  "0.6.14",
     "apkUrl":  "https://github.com/ilyasM6/CortinaZone/releases/latest/download/CortinaZone.apk",
-    "changelog":  "Installation des mises a jour reparee sur la tablette Android 16 : l\u0027application tente directement l\u0027installateur Android (journal en cas d\u0027echec)",
+    "changelog":  "Le repere de focus (rose) se deplace avec les fleches haut/bas/gauche/droite\nLa liste des bouquets surligne l\u0027element pointe par la telecommande au lieu du bouquet selectionne\nCouleur de focus rose dans toute l\u0027application (rail, tuiles, boutons)",
     "mandatory":  false,
-    "sizeBytes":  49794711,
-    "sha256":  "7770f68e5286da1b6da476d7fcf1dd556790ee0a1beecc08fc7c1ec1f671a833"
+    "sizeBytes":  49794704,
+    "sha256":  "d9020e9055430cc7186db98df8585afa3af61dc5227104bacabcc89e60d0f7e2"
 }
