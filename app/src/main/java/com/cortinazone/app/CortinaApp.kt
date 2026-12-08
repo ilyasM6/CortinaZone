@@ -11,17 +11,25 @@ import com.cortinazone.app.domain.model.Channel
 import com.cortinazone.app.domain.model.NowPlaying
 import com.cortinazone.app.domain.provider.ProviderFactory
 import com.cortinazone.app.update.UpdateManager
+import com.cortinazone.app.util.TlsTrust
 import com.cortinazone.app.web.LanWebPortal
 import okhttp3.OkHttpClient
 import java.util.concurrent.TimeUnit
 
 /** Conteneur de dépendances simple (suffisant ici ; migrable vers Hilt plus tard). */
 class AppContainer(app: Application) {
-    val http: OkHttpClient = OkHttpClient.Builder()
-        .connectTimeout(15, TimeUnit.SECONDS)
-        .readTimeout(30, TimeUnit.SECONDS)
-        .followRedirects(true)
-        .build()
+    /**
+     * Client partagé : CA système + bundle Mozilla embarqué, pour que les
+     * portails HTTPS et les images (affiches, logos) fonctionnent aussi sur les
+     * anciens Android dont le magasin de CA est figé (box Android 6).
+     */
+    val http: OkHttpClient = TlsTrust.configure(
+        app,
+        OkHttpClient.Builder()
+            .connectTimeout(15, TimeUnit.SECONDS)
+            .readTimeout(30, TimeUnit.SECONDS)
+            .followRedirects(true),
+    ).build()
     val servers = ServerRepository(app)
     val providers = ProviderFactory(http)
     val favorites = FavoritesRepository(app)
@@ -58,6 +66,9 @@ class CortinaApp : Application(), ImageLoaderFactory {
             .coerceIn(8L * 1024 * 1024, 96L * 1024 * 1024)
             .toInt()
         return ImageLoader.Builder(this)
+            // Même client TLS que le reste de l'app : les affiches et logos
+            // passent aussi sur les anciens Android (CA modernes embarqués).
+            .okHttpClient(container.http)
             .memoryCache {
                 MemoryCache.Builder(this)
                     .maxSizeBytes(memoryCacheBytes)
