@@ -1,6 +1,7 @@
-CortinaZone v0.6.18 (versionCode 37)
+CortinaZone v0.6.21 (versionCode 40) - build provisoire
 Appareil : TV
 Fichier : CortinaZone_TV.apk
-Taille : 49888004 octets
-SHA-256 : aa4571be9ca5975e32be68eadc21b80589f151245f2ab6d42c4f06c73ab244a7
+Taille : 49904378 octets
+SHA-256 : 07bf8b393537310346f87a1349ea9bfe999240e6343632d96a3f504cffe17a07
+Nouveaute : Serveurs - « Activer », « Backup » et « Récupérer » ; boutons dans l'ordre Code QR, Ajouter, Backup, Récupérer
 Mise a jour : https://raw.githubusercontent.com/ilyasM6/CortinaZone/main/version.json
