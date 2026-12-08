@@ -18,3 +18,8 @@ github_repo.txt
 /tv_shots/
 /tv_list_pkg.txt
 /_test.txt
+
+# APK par appareil conservees dans le depot
+!/TV/*.apk
+!/Box/*.apk
+!/Tab/*.apk

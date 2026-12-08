@@ -1,0 +1,6 @@
+CortinaZone v0.6.17 (versionCode 36)
+Appareil : Box
+Fichier : CortinaZone_Box.apk
+Taille : 49887996 octets
+SHA-256 : 510bbd1b6f5f41d1ceb021b3fef181e984adf463cb46252827bb48746343cf69
+Mise a jour : https://raw.githubusercontent.com/ilyasM6/CortinaZone/main/version.json
