@@ -290,25 +290,11 @@ class UpdateManager(private val context: Context, baseHttp: OkHttpClient) {
     }
 
     private fun install(file: File) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
-            !context.packageManager.canRequestPackageInstalls()
-        ) {
-            _events.tryEmit(
-                t("Autorisez « Installer des applis inconnues » pour CortinaZone, puis réessayez."),
-            )
-            runCatching {
-                context.startActivity(
-                    Intent(
-                        Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
-                        Uri.parse("package:${context.packageName}"),
-                    ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-                )
-            }.onFailure {
-                _events.tryEmit(t("Ouvrez les réglages et autorisez l'installation pour CortinaZone."))
-            }
-            return
-        }
-
+        // On tente d'abord l'installateur Android. Certains appareils (tablette
+        // Xiaomi sous Android 16) répondent « non autorisé » à
+        // canRequestPackageInstalls() alors que l'autorisation « sources
+        // inconnues » est bien accordée : mieux vaut laisser le système décider.
+        // Si l'installateur ne peut vraiment pas démarrer, on ouvre les réglages.
         runCatching {
             val uri = installUri(file)
             context.startActivity(
@@ -318,8 +304,27 @@ class UpdateManager(private val context: Context, baseHttp: OkHttpClient) {
                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 },
             )
-        }.onFailure {
-            _events.tryEmit(t("Impossible d'ouvrir l'installateur Android."))
+        }.onFailure { error ->
+            android.util.Log.w("CZ_UPDATE", "install intent failed", error)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+                !context.packageManager.canRequestPackageInstalls()
+            ) {
+                _events.tryEmit(
+                    t("Autorisez « Installer des applis inconnues » pour CortinaZone, puis réessayez."),
+                )
+                runCatching {
+                    context.startActivity(
+                        Intent(
+                            Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                            Uri.parse("package:${context.packageName}"),
+                        ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                    )
+                }.onFailure {
+                    _events.tryEmit(t("Ouvrez les réglages et autorisez l'installation pour CortinaZone."))
+                }
+            } else {
+                _events.tryEmit(t("Impossible d'ouvrir l'installateur Android."))
+            }
         }
     }
 
