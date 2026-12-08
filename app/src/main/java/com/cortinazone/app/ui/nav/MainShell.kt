@@ -320,7 +320,7 @@ fun MainShell(
                     },
                     modifier = Modifier.tvFocusBorder(),
                 ) {
-                    Text(t("Quitter"), color = Color(0xFFFF8A8A))
+                    Text(t("Quitter"), color = Color(0xFFFF2B2B))
                 }
             },
             dismissButton = {
@@ -368,12 +368,12 @@ private fun NavigationRailMenu(
         }
         Spacer(Modifier.height(8.dp))
         var exitFocused by remember { mutableStateOf(false) }
-        val exitColor = Color(0xFFFF8A8A)
+        val exitColor = Color(0xFFFF2B2B)
         Row(
             Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(10.dp))
-                .background(if (exitFocused) exitColor.copy(alpha = 0.30f) else Color(0x22FF5A5A))
+                .background(if (exitFocused) exitColor.copy(alpha = 0.35f) else Color(0x33FF2B2B))
                 .border(
                     width = if (exitFocused) 2.dp else 0.dp,
                     color = exitColor,

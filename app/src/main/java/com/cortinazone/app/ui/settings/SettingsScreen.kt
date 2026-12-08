@@ -168,7 +168,7 @@ fun SettingsScreen(
                 onClick = onRequestExit,
                 modifier = Modifier.fillMaxWidth().tvFocusBorder(),
             ) {
-                Text(t("Quitter l'application"), color = Color(0xFFFF8A8A))
+                Text(t("Quitter l'application"), color = Color(0xFFFF2B2B))
             }
         }
 

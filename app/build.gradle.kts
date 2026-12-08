@@ -18,8 +18,8 @@ android {
         // assez bas pour conserver le comportement historique (permissions,
         // cleartext IPTV) sur la box, la TV et la tablette.
         targetSdk = 24
-        versionCode = 29
-        versionName = "0.6.10"
+        versionCode = 30
+        versionName = "0.6.11"
     }
 
     buildTypes {

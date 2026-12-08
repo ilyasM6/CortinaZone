@@ -25,6 +25,19 @@ $g.DrawImage($src, (New-Object System.Drawing.Rectangle(0, 0, $side, $side)),
 $g.Dispose()
 $src.Dispose()
 
+# ---- Lettres « CZ » rouges au centre de l'icône ----
+$g = [System.Drawing.Graphics]::FromImage($sq)
+$g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
+$g.TextRenderingHint = [System.Drawing.Text.TextRenderingHint]::AntiAliasGridFit
+$czFont = New-Object System.Drawing.Font("Arial Black", [int]($side * 0.40), [System.Drawing.FontStyle]::Bold, [System.Drawing.GraphicsUnit]::Pixel)
+$czBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 226, 28, 34))
+$czFormat = New-Object System.Drawing.StringFormat
+$czFormat.Alignment = [System.Drawing.StringAlignment]::Center
+$czFormat.LineAlignment = [System.Drawing.StringAlignment]::Center
+$g.DrawString("CZ", $czFont, $czBrush, (New-Object System.Drawing.RectangleF(0, 0, $side, $side)), $czFormat)
+$g.Dispose()
+$czFont.Dispose(); $czBrush.Dispose(); $czFormat.Dispose()
+
 function New-Resized([System.Drawing.Image]$image, [int]$w, [int]$h) {
     $bmp = New-Object System.Drawing.Bitmap($w, $h)
     $g = [System.Drawing.Graphics]::FromImage($bmp)
