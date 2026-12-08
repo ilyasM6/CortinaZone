@@ -1,9 +1,9 @@
 {
-    "versionCode":  29,
-    "versionName":  "0.6.10",
+    "versionCode":  30,
+    "versionName":  "0.6.11",
     "apkUrl":  "https://github.com/ilyasM6/CortinaZone/releases/latest/download/CortinaZone.apk",
-    "changelog":  "Installation reparee sur la tablette Xiaomi (Android 16) : la cible Android de l\u0027application passe au niveau requis par les systemes recents",
+    "changelog":  "Nouvelle icone de l\u0027application (stade avec le sigle CZ rouge)\nBouton Salir (Quitter) en rouge vif",
     "mandatory":  false,
-    "sizeBytes":  48761304,
-    "sha256":  "47ab3008563461eecb400214a022a37e0149bc316fbbef2fe2dadb3536c4fd7a"
+    "sizeBytes":  49794697,
+    "sha256":  "86acefd6188c1a15d054e65f402eee14c244f76cf052dd56704c0ebc00e33cc6"
 }
