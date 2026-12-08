@@ -1,9 +1,9 @@
 {
-    "versionCode":  30,
-    "versionName":  "0.6.11",
+    "versionCode":  31,
+    "versionName":  "0.6.12",
     "apkUrl":  "https://github.com/ilyasM6/CortinaZone/releases/latest/download/CortinaZone.apk",
-    "changelog":  "Nouvelle icone de l\u0027application (stade avec le sigle CZ rouge)\nBouton Salir (Quitter) en rouge vif",
+    "changelog":  "Installation des mises a jour reparee sur la tablette Android 16 : l\u0027application tente directement l\u0027installateur Android",
     "mandatory":  false,
-    "sizeBytes":  49794697,
-    "sha256":  "86acefd6188c1a15d054e65f402eee14c244f76cf052dd56704c0ebc00e33cc6"
+    "sizeBytes":  49794709,
+    "sha256":  "1a4fe36410aa5a202cf4b8e583e8005147d7c4e08267f2139b1c3ffabd172636"
 }
