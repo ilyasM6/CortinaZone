@@ -1,6 +1,7 @@
-CortinaZone v0.6.18 (versionCode 37)
+CortinaZone v0.6.19 (versionCode 38) - build provisoire
 Appareil : Tab
 Fichier : CortinaZone_Tab.apk
-Taille : 49888004 octets
-SHA-256 : aa4571be9ca5975e32be68eadc21b80589f151245f2ab6d42c4f06c73ab244a7
+Taille : 49904377 octets
+SHA-256 : f420841d3c7083a5df4b19b4dcdb0c9e84cb7acf9778d5a627529754d0e29e0c
+Nouveaute : option « Activer » dans Serveurs (test du serveur avant activation)
 Mise a jour : https://raw.githubusercontent.com/ilyasM6/CortinaZone/main/version.json
