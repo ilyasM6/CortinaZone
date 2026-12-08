@@ -49,10 +49,22 @@ class M3uProvider(
         var name: String? = null
         var attrs: Map<String, String> = emptyMap()
         var extGroup: String? = null
+        var firstLine = true
 
         while (true) {
             val line = (source.readUtf8Line() ?: break).trim()
             if (line.isEmpty()) continue
+            if (firstLine) {
+                firstLine = false
+                // Un portail bloqué renvoie parfois une page HTML avec un code 200 :
+                // on le signale clairement au lieu de « playlist vide ».
+                if (line.startsWith("<")) {
+                    error(
+                        "Le serveur a renvoyé une page web au lieu de la playlist " +
+                            "(domaine bloqué par le fournisseur d'accès ou adresse incorrecte)",
+                    )
+                }
+            }
             when {
                 line.startsWith("#EXTINF", ignoreCase = true) -> {
                     attrs = ATTR.findAll(line).associate { it.groupValues[1].lowercase() to it.groupValues[2] }

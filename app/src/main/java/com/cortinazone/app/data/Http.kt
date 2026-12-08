@@ -18,7 +18,16 @@ suspend fun <T> OkHttpClient.fetch(
         headers.forEach { (k, v) -> header(k, v) }
     }.build()
     newCall(request).execute().use { resp ->
-        if (!resp.isSuccessful) throw IOException("HTTP ${resp.code}")
+        if (!resp.isSuccessful) {
+            // Message lisible : la passerelle du fournisseur explique souvent le vrai problème.
+            val hint = when (resp.code) {
+                401, 403 -> " - accès refusé (identifiants ou autorisation)"
+                404 -> " - adresse introuvable"
+                502, 504 -> " - le serveur ne répond pas (délai dépassé)"
+                else -> ""
+            }
+            throw IOException("HTTP ${resp.code}$hint")
+        }
         block(resp)
     }
 }
