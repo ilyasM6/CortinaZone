@@ -1,9 +1,9 @@
 {
-    "versionCode":  31,
-    "versionName":  "0.6.12",
+    "versionCode":  32,
+    "versionName":  "0.6.13",
     "apkUrl":  "https://github.com/ilyasM6/CortinaZone/releases/latest/download/CortinaZone.apk",
-    "changelog":  "Installation des mises a jour reparee sur la tablette Android 16 : l\u0027application tente directement l\u0027installateur Android",
+    "changelog":  "Installation des mises a jour reparee sur la tablette Android 16 : l\u0027application tente directement l\u0027installateur Android (journal en cas d\u0027echec)",
     "mandatory":  false,
-    "sizeBytes":  49794709,
-    "sha256":  "1a4fe36410aa5a202cf4b8e583e8005147d7c4e08267f2139b1c3ffabd172636"
+    "sizeBytes":  49794711,
+    "sha256":  "7770f68e5286da1b6da476d7fcf1dd556790ee0a1beecc08fc7c1ec1f671a833"
 }
